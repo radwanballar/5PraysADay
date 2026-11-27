@@ -1,0 +1,13 @@
+{
+  "appId": "com.weeklyprayer.tracker",
+  "appName": "متابعة الصلوات الأسبوعية",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2C3E50"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#2C3E50"
+    }
+  }
+}
