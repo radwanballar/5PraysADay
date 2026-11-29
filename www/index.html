@@ -8,8 +8,8 @@
   <meta name="description" content="تطبيق هادئ وبسيط لمتابعة الصلوات الخمس أسبوعياً وحساب نسبة الإنجاز ومستوى الأداء دون إنترنت." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="متابعة الصلوات" />
-  <title>متابعة الصلوات الأسبوعية</title>
+  <meta name="apple-mobile-web-app-title" content="معراج المؤمنين" />
+  <title>معراج المؤمنين</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%232C3E50'/%3E%3Cpath d='M96 38C69 38 48 61 48 90v54h96V90c0-29-21-52-48-52z' fill='none' stroke='%234A7C59' stroke-width='10'/%3E%3Ccircle cx='96' cy='78' r='14' fill='%23D8E8DC'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='64' cy='124' r='5'/%3E%3Ccircle cx='80' cy='124' r='5'/%3E%3Ccircle cx='96' cy='124' r='5'/%3E%3Ccircle cx='112' cy='124' r='5'/%3E%3Ccircle cx='128' cy='124' r='5'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232C3E50'/%3E%3Cpath d='M90 34C65 34 45 55 45 83v51h90V83c0-28-20-49-45-49z' fill='none' stroke='%234A7C59' stroke-width='9'/%3E%3Ccircle cx='90' cy='72' r='13' fill='%23D8E8DC'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='60' cy='116' r='4.5'/%3E%3Ccircle cx='75' cy='116' r='4.5'/%3E%3Ccircle cx='90' cy='116' r='4.5'/%3E%3Ccircle cx='105' cy='116' r='4.5'/%3E%3Ccircle cx='120' cy='116' r='4.5'/%3E%3C/g%3E%3C/svg%3E" />
@@ -2089,7 +2089,7 @@
       <div class="header-top-row">
         <div class="brand-block">
           <div class="kid-greeting kids-only" id="kidGreetingText" style="display:none;"></div>
-          <h1 class="app-title">متابعة الصلوات الأسبوعية</h1>
+          <h1 class="app-title">معراج المؤمنين</h1>
           <div class="week-trigger-row">
             <button type="button" class="week-pill-btn" id="openWeekSwitcherBtn" aria-label="تبديل الأسبوع">
               <span id="headerWeekTitle">الأسبوع 1</span>
@@ -2155,13 +2155,8 @@
 
       <!-- Tab 1: Today -->
       <section id="tab-today" class="tab-view active" aria-label="تسجيل صلوات اليوم">
-        <!-- Visual Progress Models Card (هـ1) -->
-        <div class="progress-model-card" id="progressModelCard">
-          <div class="model-switcher" role="tablist" aria-label="اختيار نموذج التقدّم">
-            <button type="button" class="model-tab-btn" data-model="garden" role="tab" aria-selected="true">الحديقة</button>
-            <button type="button" class="model-tab-btn" data-model="sky" role="tab" aria-selected="false">سماء النجوم</button>
-            <button type="button" class="model-tab-btn" data-model="mosque" role="tab" aria-selected="false">المسجد المنوّر</button>
-          </div>
+        <!-- Cohesive Vector Tree / Garden Progress Card -->
+        <div class="progress-model-card" id="progressModelCard" style="padding: 8px;">
           <div class="progress-svg-wrap" id="progressSvgContainer"></div>
         </div>
 
@@ -3269,17 +3264,32 @@
       }
 
       // ================================================================
-      // ProgressModels Module (هـ1): 3 pure SVG builders from week.scores
+      // Cohesive Vector Tree / Garden Progress Model (35 botanical leaves on branches)
       // Fixed colors (#4A7C59, #A7C9B0, #E8B93A, #F4C95D), viewBox 380x230
       // ================================================================
+      const TREE_LEAF_SLOTS = [
+        // 35 organically clustered leaf positions attached along the canopy & branches (center -> outer)
+        // Row/Day 0 (Sat - inner crown)
+        [190, 92, 0], [174, 98, -28], [206, 98, 28], [182, 80, -14], [198, 80, 14],
+        // Day 1 (Sun - lower-left & lower-right main boughs)
+        [156, 108, -46], [142, 118, -62], [224, 108, 46], [238, 118, 62], [190, 108, 0],
+        // Day 2 (Mon - mid crown left & right)
+        [162, 86, -34], [218, 86, 34], [148, 96, -50], [232, 96, 50], [190, 66, 0],
+        // Day 3 (Tue - upper crown)
+        [172, 66, -22], [208, 66, 22], [156, 72, -38], [224, 72, 38], [190, 52, 0],
+        // Day 4 (Wed - mid-outer canopy)
+        [134, 106, -58], [246, 106, 58], [136, 86, -45], [244, 86, 45], [174, 52, -16],
+        // Day 5 (Thu - outer lush crown)
+        [206, 52, 16], [150, 58, -32], [230, 58, 32], [122, 116, -68], [258, 116, 68],
+        // Day 6 (Fri - outer halo & crown peak)
+        [124, 96, -54], [256, 96, 54], [138, 70, -40], [242, 70, 40], [190, 38, 0]
+      ];
+
       const ProgressModels = {
         garden({ week, stats, changedTarget }) {
           let onTimeCount = 0;
           let loggedCount = 0;
-          const leaves = [];
-          const cx = 190;
-          const cy = 112;
-          const goldenAngle = 137.5 * (Math.PI / 180);
+          const leavesSvg = [];
 
           for (let d = 0; d < 7; d++) {
             for (let p = 0; p < 5; p++) {
@@ -3288,38 +3298,51 @@
               if (val === 5 || val === 3) onTimeCount++;
               if (val === 5 || val === 3 || val === 1) loggedCount++;
 
-              const angle = idx * goldenAngle;
-              const r = 12.5 * Math.sqrt(idx + 1);
-              const x = cx + r * Math.cos(angle);
-              const y = cy + r * Math.sin(angle) * 0.88;
-              const deg = (angle * 180 / Math.PI) + 90;
+              const [lx, ly, rot] = TREE_LEAF_SLOTS[idx];
               const isChanged = changedTarget && changedTarget.dayIdx === d && changedTarget.prayerIdx === p;
               const popCls = isChanged ? ' class="svg-pop"' : '';
 
-              let styleAttr;
               if (val === 5 || val === 3) {
-                styleAttr = 'fill="#4A7C59" stroke="#2D5439" stroke-width="0.8"';
+                // Lush filled botanical leaf with subtle central vein
+                leavesSvg.push(
+                  `<g transform="translate(${lx} ${ly}) rotate(${rot})">` +
+                  `<g${popCls}>` +
+                  `<path d="M0,-12 C6.5,-6 6.5,5 0,11 C-6.5,5 -6.5,-6 0,-12 Z" fill="#4A7C59" stroke="#2F593D" stroke-width="0.9"/>` +
+                  `<path d="M0,-8 L0,9" stroke="#7CB48B" stroke-width="0.9" stroke-linecap="round"/>` +
+                  `</g></g>`
+                );
               } else if (val === 1) {
-                styleAttr = 'fill="#A7C9B0" stroke="#4A7C59" stroke-width="0.8"';
+                // Soft sage leaf for Qada
+                leavesSvg.push(
+                  `<g transform="translate(${lx} ${ly}) rotate(${rot})">` +
+                  `<g${popCls}>` +
+                  `<path d="M0,-11 C6,-5.5 6,4.5 0,10 C-6,4.5 -6,-5.5 0,-11 Z" fill="#A7C9B0" stroke="#4A7C59" stroke-width="0.9"/>` +
+                  `<path d="M0,-7 L0,8" stroke="#6F9F7D" stroke-width="0.8" stroke-linecap="round"/>` +
+                  `</g></g>`
+                );
               } else {
-                styleAttr = 'fill="none" stroke="#A7C9B0" stroke-width="1.1" stroke-dasharray="2.5 2" opacity="0.85"';
+                // Subtle delicate bud outline anchored to the canopy
+                leavesSvg.push(
+                  `<g transform="translate(${lx} ${ly}) rotate(${rot})">` +
+                  `<path d="M0,-9 C4.8,-4.5 4.8,3.8 0,8.2 C-4.8,3.8 -4.8,-4.5 0,-9 Z" fill="#E8F2EA" fill-opacity="0.55" stroke="#9EC2A8" stroke-width="1" stroke-dasharray="2.2 2"/>` +
+                  `</g>`
+                );
               }
-              leaves.push(
-                `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})">` +
-                `<path${popCls} d="M0,-8 C4.5,-4 4.5,4 0,8 C-4.5,4 -4.5,-4 0,-8 Z" ${styleAttr}/></g>`
-              );
             }
           }
 
           const pct = stats.maxPoints > 0 ? (stats.totalPoints / stats.maxPoints) : 0;
           const fruitCoords = [
-            [152, 82], [228, 86], [188, 146], // 3 fruits at 50%
-            [140, 128], [240, 126], [192, 66] // 3 more fruits at 75%
+            [154, 102], [226, 102], [190, 74],   // 3 golden fruits at >= 50%
+            [138, 88], [242, 88], [190, 114]     // 3 more golden fruits at >= 75%
           ];
           const fruitCount = pct >= 0.75 ? 6 : (pct >= 0.50 ? 3 : 0);
           const fruitsSvg = fruitCoords.slice(0, fruitCount).map(([fx, fy]) =>
-            `<g><circle cx="${fx}" cy="${fy}" r="6.5" fill="#E8B93A" stroke="#C6931B" stroke-width="1"/>` +
-            `<circle cx="${fx - 1.8}" cy="${fy - 1.8}" r="2" fill="#F4C95D"/></g>`
+            `<g>` +
+            `<circle cx="${fx}" cy="${fy}" r="6.8" fill="#E8B93A" stroke="#C6931B" stroke-width="1"/>` +
+            `<circle cx="${fx - 2}" cy="${fy - 2}" r="2.2" fill="#F4C95D"/>` +
+            `<path d="M${fx},${fy - 7} Q${fx + 3},${fy - 11} ${fx + 5},${fy - 8}" fill="none" stroke="#3D6B4B" stroke-width="1.2" stroke-linecap="round"/>` +
+            `</g>`
           ).join('');
 
           let stage = 'بذرة';
@@ -3327,199 +3350,105 @@
           else if (loggedCount >= 12) stage = 'شجرة';
           else if (loggedCount >= 1) stage = 'غصن';
 
-          const desc = `نموذج الحديقة: مرحلة ${stage}، ${fmtNum(onTimeCount)} صلاة في وقتها من أصل 35، و${fmtNum(fruitCount)} ثمار ذهبية.`;
+          // Soft canopy glow scales gracefully with progress
+          const canopyOpacity = (0.35 + Math.min(1, loggedCount / 25) * 0.45).toFixed(2);
+          const desc = `حديقة الشجرة: مرحلة ${stage}، ${fmtNum(onTimeCount)} صلاة في وقتها من أصل 35، و${fmtNum(fruitCount)} ثمار ذهبية.`;
 
           return `
             <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
               <desc id="progressModelDesc">${esc(desc)}</desc>
-              <rect x="0" y="0" width="380" height="230" rx="18" fill="#F2F7F3"/>
-              <ellipse cx="190" cy="204" rx="130" ry="16" fill="#DCEADF"/>
-              <path d="M185,204 Q188,165 190,140 Q192,165 195,204 Z" fill="#6D5441"/>
-              ${leaves.join('')}
+              <defs>
+                <linearGradient id="gardenSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E4F2EC"/>
+                  <stop offset="65%" stop-color="#F4FAF6"/>
+                  <stop offset="100%" stop-color="#E2F0E5"/>
+                </linearGradient>
+                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5E4334"/>
+                  <stop offset="50%" stop-color="#7A5A47"/>
+                  <stop offset="100%" stop-color="#583E30"/>
+                </linearGradient>
+                <linearGradient id="hillBackGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C8E2CE"/>
+                  <stop offset="100%" stop-color="#A7C9B0"/>
+                </linearGradient>
+                <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8FBC9C"/>
+                  <stop offset="100%" stop-color="#4A7C59"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Rounded Sky Backdrop -->
+              <rect x="0" y="0" width="380" height="230" rx="18" fill="url(#gardenSkyGrad)"/>
+
+              <!-- Warm Soft Sun & Clouds -->
+              <circle cx="52" cy="44" r="24" fill="#F4C95D" opacity="0.22"/>
+              <circle cx="52" cy="44" r="14" fill="#F4C95D" opacity="0.85"/>
+              <g fill="#FFFFFF" opacity="0.65">
+                <ellipse cx="308" cy="42" rx="22" ry="8"/>
+                <ellipse cx="322" cy="39" rx="15" ry="7"/>
+                <ellipse cx="96" cy="54" rx="18" ry="6"/>
+              </g>
+
+              <!-- Layered Garden Hills -->
+              <path d="M0,194 Q95,168 190,184 Q285,168 380,190 L380,230 L0,230 Z" fill="url(#hillBackGrad)"/>
+              <path d="M0,204 Q110,186 190,196 Q275,186 380,206 L380,230 L0,230 Z" fill="url(#hillFrontGrad)"/>
+
+              <!-- Ground Shadow under Tree -->
+              <ellipse cx="190" cy="204" rx="54" ry="8" fill="#2F593D" opacity="0.24"/>
+
+              <!-- Soft Cohesive Canopy Backdrop Silhouette (unifies leaves into one lush vector tree) -->
+              <g fill="#C6E1CD" opacity="${canopyOpacity}">
+                <circle cx="190" cy="84" r="56"/>
+                <circle cx="146" cy="100" r="36"/>
+                <circle cx="234" cy="100" r="36"/>
+                <circle cx="164" cy="64" r="30"/>
+                <circle cx="216" cy="64" r="30"/>
+              </g>
+
+              <!-- Cohesive Sculpted Tree Trunk & Smooth Curved Branches -->
+              <path d="M174,204 Q183,174 183,136 L197,136 Q197,174 206,204 Q190,208 174,204 Z" fill="url(#trunkGrad)"/>
+              <g fill="none" stroke="#6B4E3D" stroke-linecap="round">
+                <path d="M188,144 Q168,124 140,114" stroke-width="6"/>
+                <path d="M192,144 Q212,124 240,114" stroke-width="6"/>
+                <path d="M189,138 Q174,106 154,84" stroke-width="4.5"/>
+                <path d="M191,138 Q206,106 226,84" stroke-width="4.5"/>
+                <path d="M190,138 L190,72" stroke-width="4.5"/>
+                <path d="M162,122 Q144,108 128,104" stroke-width="3"/>
+                <path d="M218,122 Q236,108 252,104" stroke-width="3"/>
+              </g>
+
+              <!-- 35 Botanical Leaves & Golden Fruits -->
+              ${leavesSvg.join('')}
               ${fruitsSvg}
-              <rect x="266" y="14" width="100" height="28" rx="14" fill="#FFFFFF" stroke="#A7C9B0" stroke-width="1.2"/>
-              <text x="316" y="33" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="13" font-weight="700" fill="#2C3E50">${esc(stage)}</text>
-              <text x="18" y="32" text-anchor="start" font-family="Tajawal, sans-serif" font-size="12" font-weight="700" fill="#4A7C59">${esc(fmtNum(onTimeCount))} / 35</text>
-            </svg>
-          `;
-        },
 
-        sky({ week, changedTarget }) {
-          // 7x5 grid: days from right (d=0 Sat) to left (d=6 Fri); prayers top to bottom (p=0..4)
-          const startX = 330;
-          const colStep = 44;
-          const startY = 48;
-          const rowStep = 34;
-          let onTimeCount = 0;
-          let fullDays = 0;
-          const lines = [];
-          const stars = [];
+              <!-- Small Garden Flowers on the Grass -->
+              <g>
+                <circle cx="88" cy="204" r="3" fill="#F4C95D"/>
+                <circle cx="114" cy="212" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="272" cy="206" r="3" fill="#F4C95D"/>
+                <circle cx="298" cy="212" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+              </g>
 
-          for (let d = 0; d < 7; d++) {
-            const x = startX - d * colStep;
-            const dayFull = isDayCompleteOnTime(week, d);
-            if (dayFull) {
-              fullDays++;
-              lines.push(`<line x1="${x}" y1="${startY}" x2="${x}" y2="${startY + 4 * rowStep}" stroke="#F4C95D" stroke-width="1.4" stroke-opacity="0.6"/>`);
-            }
-            for (let p = 0; p < 5; p++) {
-              const y = startY + p * rowStep;
-              const val = week.scores[d][p];
-              const isChanged = changedTarget && changedTarget.dayIdx === d && changedTarget.prayerIdx === p;
-              const popCls = isChanged ? ' svg-pop' : '';
-
-              if (val === 5 || val === 3) {
-                onTimeCount++;
-                const delay = ((d * 5 + p) % 7) * 0.35;
-                stars.push(
-                  `<g transform="translate(${x} ${y})">` +
-                  `<path class="star-twinkle${popCls}" style="animation-delay:${delay.toFixed(2)}s" d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4 Z" fill="#F4C95D" stroke="#E8B93A" stroke-width="0.7"/>` +
-                  `</g>`
-                );
-              } else if (val === 1) {
-                stars.push(
-                  `<g transform="translate(${x} ${y})">` +
-                  `<path class="${popCls.trim()}" d="M0,-6 L1.6,-1.6 L6,0 L1.6,1.6 L0,6 L-1.6,1.6 L-6,0 L-1.6,-1.6 Z" fill="#A7C9B0" opacity="0.85"/>` +
-                  `</g>`
-                );
-              } else {
-                stars.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="#FFFFFF" opacity="0.22"/>`);
-              }
-            }
-          }
-
-          const dayLabels = DAYS.map((name, d) => {
-            const x = startX - d * colStep;
-            return `<text x="${x}" y="212" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="11" fill="#CBD5E1">${esc(name.replace('ال', ''))}</text>`;
-          }).join('');
-
-          const desc = `نموذج سماء النجوم: ${fmtNum(onTimeCount)} نجمة مضيئة في وقتها، و${fmtNum(fullDays)} أيام مكتملة متصلة.`;
-
-          return `
-            <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
-              <desc id="progressModelDesc">${esc(desc)}</desc>
-              <defs>
-                <linearGradient id="skyBgGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#172436"/>
-                  <stop offset="100%" stop-color="#24374F"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="380" height="230" rx="18" fill="url(#skyBgGrad)"/>
-              <!-- Crescent moon in top-left corner -->
-              <path d="M36,20 A13,13 0 1,0 48,38 A10,10 0 1,1 36,20 Z" fill="#F4C95D"/>
-              ${lines.join('')}
-              ${stars.join('')}
-              ${dayLabels}
-            </svg>
-          `;
-        },
-
-        mosque({ week, stats, dayIdx, todayIdx, isCurrentWeek, changedTarget }) {
-          const dayScores = week.scores[dayIdx];
-          let litWindows = 0;
-          // 5 windows for selected day: Fajr rightmost (p=0) -> Isha leftmost (p=4)
-          const winXs = [258, 224, 190, 156, 122];
-          const windowsSvg = winXs.map((wx, p) => {
-            const val = dayScores[p];
-            const isOnTime = val === 5 || val === 3;
-            if (isOnTime) litWindows++;
-            const fill = isOnTime ? '#F4C95D' : (val === 1 ? '#A7C9B0' : '#3C5064');
-            const stroke = isOnTime ? '#E8B93A' : '#536A80';
-            const isChanged = changedTarget && changedTarget.dayIdx === dayIdx && changedTarget.prayerIdx === p;
-            const popCls = isChanged ? ' class="svg-pop"' : '';
-            return (
-              `<g transform="translate(${wx} 152)">` +
-              `<path${popCls} d="M-11,24 L-11,-4 A11,11 0 0,1 11,-4 L11,24 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>` +
-              `</g>`
-            );
-          }).join('');
-
-          // Left Minaret: 7 bands for the 7 days (d=0 bottom -> d=6 top)
-          const bandBaseY = 178;
-          const bandH = 14;
-          const bandGap = 3;
-          const highlightDay = isCurrentWeek ? todayIdx : dayIdx;
-          const leftBands = [];
-          for (let d = 0; d < 7; d++) {
-            const by = bandBaseY - d * (bandH + bandGap) - bandH;
-            const complete = isDayCompleteOnTime(week, d);
-            const hasPartial = week.scores[d].some(v => v === 5 || v === 3 || v === 1);
-            const fill = complete ? '#E8B93A' : (hasPartial ? '#A7C9B0' : '#94A3B8');
-            const isTodayBand = d === highlightDay;
-            leftBands.push(
-              `<rect x="38" y="${by}" width="26" height="${bandH}" rx="3" fill="${fill}" ` +
-              `stroke="${isTodayBand ? '#FFFFFF' : 'none'}" stroke-width="${isTodayBand ? '2' : '0'}"/>`
-            );
-          }
-
-          // Right Minaret: fills from bottom by weekly points % + star on top at 100%
-          const pct = stats.maxPoints > 0 ? Math.min(1, Math.max(0, stats.totalPoints / stats.maxPoints)) : 0;
-          const shaftTop = 62;
-          const shaftH = 116;
-          const fillH = Math.round(shaftH * pct);
-          const fillY = shaftTop + (shaftH - fillH);
-          const topStar = pct >= 1
-            ? `<path d="M329,22 L332,30 L340,33 L332,36 L329,44 L326,36 L318,33 L326,30 Z" fill="#F4C95D" stroke="#E8B93A" stroke-width="0.8"/>`
-            : '';
-
-          const desc = `نموذج المسجد المنوّر: ${fmtNum(litWindows)} نوافذ مضيئة لصلوات يوم ${DAYS[dayIdx]}، وامتلاء المنارة الأسبوعية بنسبة ${fmtNum(Math.round(pct * 100))} بالمئة.`;
-
-          return `
-            <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
-              <desc id="progressModelDesc">${esc(desc)}</desc>
-              <defs>
-                <linearGradient id="mosqueSky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#223447"/>
-                  <stop offset="100%" stop-color="#314960"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="380" height="230" rx="18" fill="url(#mosqueSky)"/>
-              <!-- Ground -->
-              <rect x="0" y="192" width="380" height="38" rx="0" fill="#1B2A38"/>
-              <!-- Main Dome & Mosque Body -->
-              <path d="M120,108 Q190,34 260,108 Z" fill="#4A7C59"/>
-              <path d="M188,42 L192,42 L190,30 Z" fill="#E8B93A"/>
-              <rect x="94" y="108" width="192" height="84" rx="8" fill="#2C3E50" stroke="#4A7C59" stroke-width="1.5"/>
-              ${windowsSvg}
-              <!-- Left Minaret (7 days) -->
-              <path d="M38,62 L51,42 L64,62 Z" fill="#4A7C59"/>
-              <rect x="34" y="62" width="34" height="130" rx="4" fill="#223140" stroke="#4A7C59" stroke-width="1.2"/>
-              ${leftBands.join('')}
-              <!-- Right Minaret (Weekly Fill) -->
-              <path d="M316,62 L329,42 L342,62 Z" fill="#4A7C59"/>
-              ${topStar}
-              <rect x="312" y="62" width="34" height="130" rx="4" fill="#223140" stroke="#4A7C59" stroke-width="1.2"/>
-              <rect x="316" y="${shaftTop}" width="26" height="${shaftH}" rx="3" fill="#334659"/>
-              ${fillH > 0 ? `<rect x="316" y="${fillY}" width="26" height="${fillH}" rx="3" fill="${pct >= 0.75 ? '#E8B93A' : '#4A7C59'}"/>` : ''}
-              <text x="190" y="216" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="12" font-weight="700" fill="#D8E8DC">نوافذ يوم ${esc(DAYS[dayIdx])}: ${esc(fmtNum(litWindows))} / 5</text>
+              <!-- Stage Pill (top-right) & On-Time Counter (top-left) -->
+              <rect x="268" y="14" width="98" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.92" stroke="#A7C9B0" stroke-width="1.2"/>
+              <text x="317" y="33" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="13" font-weight="700" fill="#2C3E50">${esc(stage)}</text>
+              <rect x="14" y="14" width="66" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.88" stroke="#A7C9B0" stroke-width="1"/>
+              <text x="47" y="31" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="12" font-weight="700" fill="#4A7C59">${esc(fmtNum(onTimeCount))} / 35</text>
             </svg>
           `;
         }
       };
 
-      // Render ONLY the Progress Model card (never full renderAll) (هـ1)
+      // Render ONLY the Garden Tree card (never full renderAll)
       function renderProgressModel(changedTarget) {
         const container = document.getElementById('progressSvgContainer');
         if (!container) return;
         const week = getCurrentWeek();
         const stats = computeWeekStats(week);
-        const modelKey = (state.settings && state.settings.progressModel) || 'garden';
-        const isCurrentWeek = week.startDate === getCurrentCalendarWeekISO();
-        const todayIdx = getTodayDayIndex();
-
-        document.querySelectorAll('.model-tab-btn').forEach(btn => {
-          const isAct = btn.dataset.model === modelKey;
-          btn.classList.toggle('active', isAct);
-          btn.setAttribute('aria-selected', String(isAct));
-        });
-
-        const builder = ProgressModels[modelKey] || ProgressModels.garden;
-        container.innerHTML = builder({
+        container.innerHTML = ProgressModels.garden({
           week,
           stats,
-          dayIdx: selectedDayIndex,
-          todayIdx,
-          isCurrentWeek,
           changedTarget: changedTarget || null
         });
       }
@@ -4730,7 +4659,7 @@
             const [h, m] = state.reminders.evening.time.split(':').map(Number);
             toSchedule.push({
               id: 110,
-              title: 'متابعة الصلوات الأسبوعية',
+              title: 'معراج المؤمنين',
               body: state.reminders.evening.message,
               channelId: NOTIF_CHANNEL_ID,
               smallIcon: NOTIF_SMALL_ICON,
@@ -4761,7 +4690,7 @@
             return;
           }
         } catch (_) {}
-        showToast('افتح إعدادات الهاتف ← التطبيقات ← متابعة الصلوات ← الإشعارات', { duration: 4500 });
+        showToast('افتح إعدادات الهاتف ← التطبيقات ← معراج المؤمنين ← الإشعارات', { duration: 4500 });
       }
 
       // Web Notifications Helper (Web-only) (أ6)
@@ -4841,7 +4770,7 @@
           if (!state.lastFired[fireId]) {
             state.lastFired[fireId] = true;
             saveState();
-            dispatchNotification('متابعة الصلوات الأسبوعية', ev.message);
+            dispatchNotification('معراج المؤمنين', ev.message);
           }
         }
       }
@@ -4975,7 +4904,7 @@
       // Backup & Restore JSON (أ1, أ2, أ11)
       async function exportBackupJSON() {
         const payload = {
-          app: 'متابعة الصلوات الأسبوعية',
+          app: 'معراج المؤمنين',
           schemaVersion: CURRENT_SCHEMA_VERSION,
           version: CURRENT_SCHEMA_VERSION,
           exportedAt: new Date().toISOString(),
@@ -4986,7 +4915,7 @@
           filename,
           mime: 'application/json;charset=utf-8',
           data: JSON.stringify(payload, null, 2),
-          title: 'نسخة احتياطية — متابعة الصلوات'
+          title: 'نسخة احتياطية — معراج المؤمنين'
         });
         if (res.ok) {
           state.lastBackupAt = new Date().toISOString();
@@ -5172,7 +5101,7 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 42px Tajawal, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(firstName ? `متابعة صلوات ${firstName}` : 'متابعة الصلوات الأسبوعية', W - 80, 112);
+        ctx.fillText(firstName ? `معراج المؤمنين — ${firstName}` : 'معراج المؤمنين', W - 80, 112);
 
         ctx.fillStyle = '#CBD5E1';
         ctx.font = '500 26px Tajawal, sans-serif';
@@ -5247,7 +5176,7 @@
 
           ctx.fillStyle = '#94A3B8';
           ctx.font = '500 20px Tajawal, sans-serif';
-          ctx.fillText('تطبيق متابعة الصلوات الأسبوعية', W / 2, 522);
+          ctx.fillText('تطبيق معراج المؤمنين', W / 2, 522);
         } else {
           // Matrix Card
           const cardX = 40;
@@ -5401,7 +5330,7 @@
 
           ctx.fillStyle = '#94A3B8';
           ctx.font = '500 19px Tajawal, sans-serif';
-          ctx.fillText('تطبيق متابعة الصلوات الأسبوعية', W / 2, 1212);
+          ctx.fillText('تطبيق معراج المؤمنين', W / 2, 1212);
         }
 
         lastShareDataUrl = canvas.toDataURL('image/png');
@@ -5480,18 +5409,6 @@
           if (!btn) return;
           selectedDayIndex = Number(btn.dataset.dayIdx);
           renderAll();
-        });
-
-        // Progress Model Switcher (re-renders ONLY the model card, no full renderAll) (هـ1)
-        document.getElementById('progressModelCard').addEventListener('click', e => {
-          const btn = e.target.closest('.model-tab-btn');
-          if (!btn) return;
-          const modelKey = btn.dataset.model;
-          if (!state.settings) state.settings = {};
-          if (state.settings.progressModel === modelKey) return;
-          state.settings.progressModel = modelKey;
-          saveState();
-          renderProgressModel(null);
         });
 
         // Prayer Score Buttons (Tab 1)
@@ -5694,7 +5611,7 @@
             filename,
             mime: 'image/png',
             data,
-            title: 'متابعة الصلوات الأسبوعية',
+            title: 'معراج المؤمنين',
             text: `إنجاز ${getCurrentWeek().title}`,
             preferWebShare: true
           });
@@ -5840,7 +5757,7 @@
         document.getElementById('testNotifBtnWeb').addEventListener('click', async () => {
           const granted = await ensureWebNotificationPermission();
           if (granted) {
-            dispatchNotification('متابعة الصلوات الأسبوعية', 'تذكير تجريبي بمتابعة صلواتك اليومية');
+            dispatchNotification('معراج المؤمنين', 'تذكير تجريبي بمتابعة صلواتك اليومية');
           } else {
             showToast('معاينة التذكير: تذكير تجريبي بمتابعة صلواتك اليومية');
           }
@@ -5865,7 +5782,7 @@
               await LN.schedule({
                 notifications: [{
                   id: 199,
-                  title: 'متابعة الصلوات الأسبوعية',
+                  title: 'معراج المؤمنين',
                   body: 'تذكير تجريبي بمتابعة صلواتك اليومية',
                   channelId: NOTIF_CHANNEL_ID,
                   smallIcon: NOTIF_SMALL_ICON,
