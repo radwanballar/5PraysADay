@@ -3,10 +3,12 @@
   "appName": "متابعة الصلوات الأسبوعية",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#2C3E50"
+    "backgroundColor": "#2C3E50",
+    "adjustMarginsForEdgeToEdge": "force"
   },
   "plugins": {
     "LocalNotifications": {
+      "smallIcon": "ic_stat_prayer",
       "iconColor": "#2C3E50"
     }
   }
