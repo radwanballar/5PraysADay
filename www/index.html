@@ -1751,6 +1751,335 @@
     .hidden-input {
       display: none;
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Kids Mode visibility rules */
+    body.kids-mode .adult-only {
+      display: none !important;
+    }
+
+    body:not(.kids-mode) .kids-only {
+      display: none !important;
+    }
+
+    /* Kids Mode larger buttons (>=56px), bigger friendly text, no red colors (هـ3) */
+    body.kids-mode .score-btn {
+      min-height: 58px;
+      padding: 10px 6px;
+      border-radius: 12px;
+    }
+
+    body.kids-mode .score-btn-num {
+      font-size: 1.15rem;
+    }
+
+    body.kids-mode .score-btn-lbl {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    body.kids-mode .prayer-name {
+      font-size: 1.14rem;
+    }
+
+    body.kids-mode .prayer-card.state-0,
+    body.kids-mode .prayer-status-chip.s0,
+    body.kids-mode .matrix-cell-btn.v0 {
+      background: var(--sn-bg);
+      color: var(--sn-tx);
+      border-color: var(--sn-bd);
+    }
+
+    /* Excused ('x') neutral styling (visible only when enabled by parent/teacher) */
+    .score-excused-row {
+      margin-top: 8px;
+    }
+
+    .score-btn-excused {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 10px;
+      flex-direction: row;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    .score-btn.active-x,
+    .matrix-cell-btn.vx,
+    .prayer-status-chip.sx,
+    .picker-opt-btn.opt-x,
+    .legend-item.lx {
+      background: var(--surface-muted);
+      color: var(--text-main);
+      border-color: var(--border);
+      font-weight: 700;
+    }
+
+    .prayer-card.state-x {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    /* Header Stars & Badges (هـ5) */
+    .stars-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232, 185, 58, 0.22);
+      border: 1px solid rgba(244, 201, 93, 0.5);
+      color: #FFF6D6;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stars-badges-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(244, 201, 93, 0.42);
+      color: #FFF4CC;
+    }
+
+    .badge-chip.weekly-badge {
+      background: rgba(74, 124, 89, 0.36);
+      border-color: rgba(167, 201, 176, 0.5);
+      color: #E8F5EC;
+    }
+
+    .kid-greeting {
+      font-size: 0.84rem;
+      color: #F4C95D;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Progress Models Card (هـ1) — fixed colors, never inverted in dark mode */
+    .progress-model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .model-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .model-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      min-height: 40px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .model-tab-btn.active {
+      background: #4A7C59;
+      border-color: #4A7C59;
+      color: #FFFFFF;
+    }
+
+    .progress-svg-wrap {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .star-twinkle {
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes svgPop {
+      0% { transform: scale(0.75); }
+      55% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+
+    .svg-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(232, 185, 58, 0.75); }
+      100% { box-shadow: 0 0 0 8px rgba(232, 185, 58, 0); }
+    }
+
+    .pulse-ring {
+      animation: pulseRing 0.45s ease-out;
+    }
+
+    /* Sparkle Particle Layer (هـ2) */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 95;
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Kids Daily Summary */
+    .kids-daily-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--s5-bg);
+      border: 1px solid var(--s5-bd);
+      color: var(--s5-tx);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* Parent / Teacher Area (هـ4) */
+    .parent-lock-card {
+      text-align: center;
+      padding: 18px 14px;
+    }
+
+    .parent-lock-icon {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .parent-unlocked-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--s5-bg);
+      border: 1px solid var(--s5-bd);
+      color: var(--s5-tx);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .parent-protected-section {
+      display: none;
+    }
+
+    .parent-protected-section.unlocked {
+      display: block;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.5em;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-main);
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .pin-error-msg {
+      color: var(--s0-tx);
+      font-size: 0.82rem;
+      min-height: 20px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .pin-forgot-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      text-decoration: underline;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: block;
+      margin: 10px auto 0;
+      padding: 4px 8px;
+    }
+
+    .name-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .name-input-row input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body>
@@ -1759,6 +2088,7 @@
     <header class="top-header">
       <div class="header-top-row">
         <div class="brand-block">
+          <div class="kid-greeting kids-only" id="kidGreetingText" style="display:none;"></div>
           <h1 class="app-title">متابعة الصلوات الأسبوعية</h1>
           <div class="week-trigger-row">
             <button type="button" class="week-pill-btn" id="openWeekSwitcherBtn" aria-label="تبديل الأسبوع">
@@ -1768,14 +2098,26 @@
             <span class="week-date-range" id="headerDateRange"></span>
           </div>
         </div>
-        <div class="streak-pill" id="streakBadge" title="أيام متتالية مكتملة الصلوات الخمس دون درجة 0 (اليوم الجاري غير المكتمل لا يكسر السلسلة)">
+
+        <!-- Kids Mode: Stars Balance (هـ5) -->
+        <div class="stars-pill kids-only" id="headerStarsPill" title="رصيد النجوم التراكمي للصلوات في وقتها">
+          <span aria-hidden="true">★</span>
+          <span id="headerStarsText">0 نجمة</span>
+        </div>
+
+        <!-- Adult Mode: Streak Pill (أ4) -->
+        <div class="streak-pill adult-only" id="streakBadge" title="أيام متتالية مكتملة الصلوات الخمس دون درجة 0 (اليوم الجاري غير المكتمل لا يكسر السلسلة)">
           <span class="streak-dot"></span>
           <span id="streakText">سلسلة الالتزام: 0 أيام</span>
         </div>
       </div>
 
-      <div class="metrics-grid">
-        <div class="metric-pill primary-metric" title="مستوى الالتزام الأسبوعي من 175 نقطة — الدرجات اصطلاح للمتابعة والتحفيز">
+      <!-- Kids Mode: Earned Badges Bar (هـ5) -->
+      <div class="stars-badges-bar kids-only" id="headerBadgesBar"></div>
+
+      <!-- Adult Mode Metrics & Progress Bar -->
+      <div class="metrics-grid adult-only">
+        <div class="metric-pill primary-metric" title="مستوى الالتزام الأسبوعي — الدرجات اصطلاح للمتابعة والتحفيز">
           <span class="metric-label">مستوى الالتزام</span>
           <span class="metric-value" id="metricPerformance">0%</span>
         </div>
@@ -1784,12 +2126,12 @@
           <span class="metric-value" id="metricPoints">0 / 175</span>
         </div>
       </div>
-      <div class="header-submetrics">
-        <span id="metricCompletionText" title="نسبة أداء الصلوات الـ 35 (ذات الدرجة أكبر من 0)">الإنجاز الأسبوعي: <strong id="metricCompletion">0%</strong> (<span id="metricCompletionCount">0/35</span>)</span>
+      <div class="header-submetrics adult-only">
+        <span id="metricCompletionText" title="نسبة أداء الصلوات (ذات الدرجة أكبر من 0)">الإنجاز الأسبوعي: <strong id="metricCompletion">0%</strong> (<span id="metricCompletionCount">0/35</span>)</span>
         <span class="sofar-pill" id="soFarPill" title="يُحسب على الأيام المنقضية من هذا الأسبوع + الصلوات المسجّلة اليوم فقط"></span>
       </div>
 
-      <div class="progress-wrap">
+      <div class="progress-wrap adult-only">
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
           <div class="progress-fill" id="progressBarFill"></div>
         </div>
@@ -1813,28 +2155,48 @@
 
       <!-- Tab 1: Today -->
       <section id="tab-today" class="tab-view active" aria-label="تسجيل صلوات اليوم">
+        <!-- Visual Progress Models Card (هـ1) -->
+        <div class="progress-model-card" id="progressModelCard">
+          <div class="model-switcher" role="tablist" aria-label="اختيار نموذج التقدّم">
+            <button type="button" class="model-tab-btn" data-model="garden" role="tab" aria-selected="true">الحديقة</button>
+            <button type="button" class="model-tab-btn" data-model="sky" role="tab" aria-selected="false">سماء النجوم</button>
+            <button type="button" class="model-tab-btn" data-model="mosque" role="tab" aria-selected="false">المسجد المنوّر</button>
+          </div>
+          <div class="progress-svg-wrap" id="progressSvgContainer"></div>
+        </div>
+
         <div class="day-pills-wrap" id="dayPillsContainer"></div>
         <div class="prayer-list" id="prayerCardsContainer"></div>
 
         <div class="daily-summary-card">
-          <div class="daily-completion-hero">
-            <span class="daily-completion-title">نسبة الإنجاز اليومي</span>
-            <span class="daily-completion-val" id="dailyCompletionValue">0% <span class="daily-completion-sub">(0/5)</span></span>
+          <!-- Kids Mode Daily Summary (no percentages, warm & encouraging) -->
+          <div class="kids-daily-summary kids-only">
+            <span>صلوات اليوم في وقتها</span>
+            <span id="kidsDailyStarsValue">★ 0 من 5</span>
           </div>
-          <div class="daily-secondary-row">
-            <div class="daily-stat">
-              <span class="daily-stat-label">مجموع اليوم:</span>
-              <span class="daily-stat-value" id="dailyTotalValue">0 / 25</span>
+
+          <!-- Adult Mode Daily Summary -->
+          <div class="adult-only">
+            <div class="daily-completion-hero">
+              <span class="daily-completion-title">نسبة الإنجاز اليومي</span>
+              <span class="daily-completion-val" id="dailyCompletionValue">0% <span class="daily-completion-sub">(0/5)</span></span>
             </div>
-            <div class="daily-stat">
-              <span class="daily-stat-label">مستوى الالتزام:</span>
-              <span class="daily-stat-value" id="dailyPerfValue">0%</span>
+            <div class="daily-secondary-row">
+              <div class="daily-stat">
+                <span class="daily-stat-label">مجموع اليوم:</span>
+                <span class="daily-stat-value" id="dailyTotalValue">0 / 25</span>
+              </div>
+              <div class="daily-stat">
+                <span class="daily-stat-label">مستوى الالتزام:</span>
+                <span class="daily-stat-value" id="dailyPerfValue">0%</span>
+              </div>
             </div>
+            <p class="disclaimer-note" style="text-align:right; margin-top:8px;">الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.</p>
           </div>
-          <p class="disclaimer-note" style="text-align:right; margin-top:8px;">الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.</p>
+
           <div class="daily-complete-banner" id="dailyCompleteBanner" style="display: none;">
             <span aria-hidden="true">✦</span>
-            <span>أتممت صلوات هذا اليوم في وقتها، بارك الله في وقتك.</span>
+            <span id="dailyCompleteText">اكتمل يومك في وقته، بارك الله فيك</span>
           </div>
         </div>
 
@@ -1859,112 +2221,198 @@
           <p class="disclaimer-note">الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.</p>
         </div>
 
-        <button type="button" class="btn btn-primary" id="shareCardBtn">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>مشاركة إنجاز الأسبوع كصورة</span>
-        </button>
+        <p class="disclaimer-note kids-only" style="margin-top:8px;">مشاركة البطاقة متاحة من منطقة الولي / المعلّم.</p>
       </section>
 
-      <!-- Tab 3: Reminders & History -->
-      <section id="tab-reminders" class="tab-view" aria-label="التذكيرات والسجل">
-        <!-- Settings Card (ب4) -->
+      <!-- Tab 3: History & Parent/Teacher Area -->
+      <section id="tab-reminders" class="tab-view" aria-label="السجل ومنطقة الولي والمعلّم">
+        <!-- Weeks History Card (viewable by student; delete & reset protected by Parent PIN) -->
         <div class="card">
-          <h2 class="section-title">إعدادات المتابعة</h2>
-          <div class="setting-row">
-            <div class="setting-info">
-              <div class="setting-title">تفاضل الجماعة</div>
-              <div class="setting-desc">يُفرّق بين الصلاة جماعة (5) ومنفرداً في وقتها (3). عند تعطيله تصبح الدرجة 5 «في وقتها» وتُخفى درجة 3.</div>
-            </div>
-            <label class="switch" aria-label="تفعيل أو تعطيل تفاضل الجماعة">
-              <input type="checkbox" id="differentiateCongregationToggle" checked />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-row">
-            <div class="setting-info">
-              <div class="setting-title">الوضع الداكن</div>
-              <div class="setting-desc">خيار يدوي ومستقل عن وضع الهاتف؛ تبقى بطاقة المشاركة فاتحة دائماً.</div>
-            </div>
-            <label class="switch" aria-label="تفعيل أو تعطيل الوضع الداكن">
-              <input type="checkbox" id="darkModeToggle" />
-              <span class="slider"></span>
-            </label>
-          </div>
+          <h2 class="section-title">سجل الأسابيع</h2>
+          <p class="section-subtitle">يُنشأ أسبوعك الحالي تلقائياً مع بداية كل أسبوع جديد (السبت)، وتُحفظ الأسابيع السابقة هنا.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="startNewWeekBtn" style="width:100%;">الانتقال إلى الأسبوع الحالي</button>
+          <div class="weeks-list" id="historyWeeksList"></div>
         </div>
 
-        <!-- Reminders Card -->
-        <div class="card">
-          <h2 class="section-title">تذكيرات الصلوات المخصصة</h2>
-          <p class="section-subtitle">اختر الصلوات والأوقات التي تناسبك، ثم فعّل التنبيهات.</p>
-          <div class="mosque-hint">اضبط الوقت حسب تقويم مسجدك؛ هذه التذكيرات للمتابعة والتذكير وليست أذاناً محسوباً.</div>
+        <!-- Parent / Teacher Lock Gate (هـ4) -->
+        <div class="card parent-lock-card" id="parentLockGateCard">
+          <div class="parent-lock-icon" aria-hidden="true">🔒</div>
+          <h2 class="section-title">منطقة الولي / المعلّم</h2>
+          <p class="section-subtitle" id="parentLockDesc">محمية برمز من 4 أرقام لإدارة الإعدادات والتذكيرات والمشاركة والنسخ الاحتياطي والتصفير.</p>
+          <button type="button" class="btn btn-slate" id="openParentAreaBtn">فتح منطقة الولي / المعلّم</button>
+        </div>
 
-          <div class="offline-notif-box web-only">
-            <p class="offline-notif-title">تنبيهات مضمونة خارج التطبيق وبدون إنترنت (iOS و Android)</p>
-            <p class="offline-notif-desc">أضف التذكيرات المختارة أدناه إلى تقويم هاتفك بضغطة واحدة ليصلك تنبيه يومي حتى عند إغلاق التطبيق.</p>
-            <button type="button" class="btn btn-primary" id="exportIcsBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>تفعيل تنبيهات الهاتف (.ics) — <span id="activeRemCountLabel">0 تذكيرات</span></span>
+        <!-- Protected Parent / Teacher Controls (unlocked via 4-digit PIN) -->
+        <div class="parent-protected-section" id="parentProtectedSection">
+          <div class="parent-unlocked-banner">
+            <span>🔓 منطقة الولي / المعلّم مفتوحة</span>
+            <button type="button" class="btn btn-outline btn-sm" id="lockParentAreaBtn">قفل المنطقة</button>
+          </div>
+
+          <!-- Share Weekly Card (moved to Parent/Teacher Area ONLY per ب7) -->
+          <div class="card">
+            <h2 class="section-title">مشاركة إنجاز الأسبوع</h2>
+            <p class="section-subtitle">يمكنك إنشاء بطاقة مصوّرة لمتابعة التقدّم ومشاركتها بأمان مع خيار إخفاء الاسم والتفاصيل.</p>
+            <button type="button" class="btn btn-primary" id="shareCardBtn">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>مشاركة إنجاز الأسبوع كصورة</span>
             </button>
           </div>
 
-          <div class="preset-row" aria-label="اختيارات سريعة للتذكيرات">
-            <button type="button" class="preset-chip" data-preset="evening">تسجيل المساء فقط (21:30)</button>
-            <button type="button" class="preset-chip" data-preset="fajr_evening">الفجر + المساء</button>
-            <button type="button" class="preset-chip" data-preset="all">الصلوات الخمس + المساء</button>
-          </div>
+          <!-- Settings Card (Protected: Kids Mode, First Name, Congregation, Excused, Sound, Haptics, Dark Mode, PIN) -->
+          <div class="card">
+            <h2 class="section-title">إعدادات الولي / المعلّم</h2>
 
-          <div class="reminder-list" id="reminderListContainer"></div>
-
-          <div class="ios-banner web-only">
-            <strong>ملاحظة لمستخدمي آيفون (iOS):</strong>
-            لتثبيت التطبيق على iPhone، افتح الرابط في Safari ثم اضغط على زر المشاركة ⬆️ واختر «إضافة إلى الشاشة الرئيسية». كما تعمل تنبيهات التقويم (.ics) أعلاه مباشرة على آيفون وأندرويد دون إنترنت.
-          </div>
-
-          <!-- Web Notification Status Row -->
-          <div class="perm-row web-only" style="margin-bottom:0;">
-            <span class="perm-status" id="notifPermStatus">إشعارات المتصفح: بانتظار التفعيل</span>
-            <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnWeb">تجربة إشعار</button>
-          </div>
-
-          <!-- Native Notification Status Row -->
-          <div class="native-only">
-            <div class="perm-row" style="margin-bottom:0;">
-              <span class="perm-status" id="nativeNotifStatus">تنبيهات التطبيق: بانتظار التفعيل</span>
-              <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnNative">تجربة إشعار</button>
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">الاسم الأول للطالب (اختياري)</div>
+                <div class="setting-desc">يُحفظ محلياً على الجهاز فقط للترحيب اللطيف، ولا يُرسل لأي جهة.</div>
+                <div class="name-input-row">
+                  <input type="text" id="childFirstNameInput" maxlength="20" placeholder="مثال: أحمد" aria-label="الاسم الأول للطالب" />
+                  <button type="button" class="btn btn-outline btn-sm" id="saveChildNameBtn">حفظ</button>
+                </div>
+              </div>
             </div>
-            <div class="perm-denied-box" id="nativePermDeniedBox">
-              <div>تم رفض إذن الإشعارات من إعدادات الهاتف. لتصلك تذكيرات الصلوات، فعّل الإشعارات للتطبيق من إعدادات جهازك.</div>
-              <button type="button" class="btn btn-outline btn-sm" id="openAppSettingsBtn">فتح إعدادات التطبيق</button>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">وضع الأطفال (الافتراضي)</div>
+                <div class="setting-desc">يُخفي النسب المئوية وزر الدرجة 0 والألوان الحمراء، ويُظهر رصيد النجوم والأوسمة وأزراراً أكبر.</div>
+              </div>
+              <label class="switch" aria-label="تفعيل أو تعطيل وضع الأطفال">
+                <input type="checkbox" id="kidsModeToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">تفاضل الجماعة</div>
+                <div class="setting-desc">يُظهر زري «جماعة» (5) و«منفرداً» (3). عند تعطيله تصبح الدرجة 5 «في وقتها» وتُخفى درجة 3.</div>
+              </div>
+              <label class="switch" aria-label="تفعيل أو تعطيل تفاضل الجماعة">
+                <input type="checkbox" id="differentiateCongregationToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">إظهار خيار «لا تُحتسب» (عذر)</div>
+                <div class="setting-desc">مخفي افتراضياً؛ عند تفعيله يسمح باستثناء صلاة من المقام دون كسر السلسلة.</div>
+              </div>
+              <label class="switch" aria-label="إظهار أو إخفاء خيار لا تُحتسب">
+                <input type="checkbox" id="enableExcusedToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">صوت تشجيع لطيف</div>
+                <div class="setting-desc">نغمة هادئة عند تسجيل صلاة في وقتها (معطّل افتراضياً).</div>
+              </div>
+              <label class="switch" aria-label="تفعيل أو تعطيل الصوت التشجيعي">
+                <input type="checkbox" id="soundEnabledToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">الاهتزاز (الرجّة الخفيفة)</div>
+                <div class="setting-desc">اهتزاز لطيف عند تسجيل صلاة في وقتها (معطّل افتراضياً).</div>
+              </div>
+              <label class="switch" aria-label="تفعيل أو تعطيل الاهتزاز">
+                <input type="checkbox" id="hapticsEnabledToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">الوضع الداكن</div>
+                <div class="setting-desc">خيار يدوي ومستقل عن وضع الهاتف؛ تبقى نماذج التقدّم وصورة المشاركة بألوانها الثابتة.</div>
+              </div>
+              <label class="switch" aria-label="تفعيل أو تعطيل الوضع الداكن">
+                <input type="checkbox" id="darkModeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-title">رمز منطقة الولي / المعلّم</div>
+                <div class="setting-desc">تغيير الرمز المكون من 4 أرقام.</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="changePinBtn">تغيير الرمز</button>
             </div>
           </div>
-        </div>
 
-        <!-- History & Week Management Card -->
-        <div class="card">
-          <h2 class="section-title">سجل الأسابيع وإدارة الأسبوع</h2>
-          <p class="section-subtitle">يُنشأ أسبوعك الحالي تلقائياً مع بداية كل أسبوع جديد (السبت)، وتُحفظ الأسابيع السابقة هنا.</p>
+          <!-- Reminders Card (Protected) -->
+          <div class="card">
+            <h2 class="section-title">تذكيرات الصلوات المخصصة</h2>
+            <p class="section-subtitle">اختر الصلوات والأوقات التي تناسبك، ثم فعّل التنبيهات.</p>
+            <div class="mosque-hint">اضبط الوقت حسب تقويم مسجدك؛ هذه التذكيرات للمتابعة والتذكير وليست أذاناً محسوباً.</div>
 
-          <button type="button" class="btn btn-outline btn-sm" id="startNewWeekBtn" style="width:100%;">التحقق من الأسبوع الحالي / الانتقال إليه</button>
+            <div class="offline-notif-box web-only">
+              <p class="offline-notif-title">تنبيهات مضمونة خارج التطبيق وبدون إنترنت (iOS و Android)</p>
+              <p class="offline-notif-desc">أضف التذكيرات المختارة أدناه إلى تقويم هاتفك بضغطة واحدة ليصلك تنبيه يومي حتى عند إغلاق التطبيق.</p>
+              <button type="button" class="btn btn-primary" id="exportIcsBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>تفعيل تنبيهات الهاتف (.ics) — <span id="activeRemCountLabel">0 تذكيرات</span></span>
+              </button>
+            </div>
 
-          <div class="weeks-list" id="historyWeeksList"></div>
+            <div class="preset-row" aria-label="اختيارات سريعة للتذكيرات">
+              <button type="button" class="preset-chip" data-preset="evening">تسجيل المساء فقط (21:30)</button>
+              <button type="button" class="preset-chip" data-preset="fajr_evening">الفجر + المساء</button>
+              <button type="button" class="preset-chip" data-preset="all">الصلوات الخمس + المساء</button>
+            </div>
 
-          <div class="danger-zone-wrap">
-            <span class="danger-zone-note">إعادة تعيين درجات الأسبوع المعروض فقط:</span>
-            <button type="button" class="btn btn-danger-soft btn-sm" id="resetWeekBtn">تصفير الأسبوع الحالي</button>
+            <div class="reminder-list" id="reminderListContainer"></div>
+
+            <div class="ios-banner web-only">
+              <strong>ملاحظة لمستخدمي آيفون (iOS):</strong>
+              لتثبيت التطبيق على iPhone، افتح الرابط في Safari ثم اضغط على زر المشاركة ⬆️ واختر «إضافة إلى الشاشة الرئيسية». كما تعمل تنبيهات التقويم (.ics) أعلاه مباشرة على آيفون وأندرويد دون إنترنت.
+            </div>
+
+            <!-- Web Notification Status Row -->
+            <div class="perm-row web-only" style="margin-bottom:0;">
+              <span class="perm-status" id="notifPermStatus">إشعارات المتصفح: بانتظار التفعيل</span>
+              <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnWeb">تجربة إشعار</button>
+            </div>
+
+            <!-- Native Notification Status Row -->
+            <div class="native-only">
+              <div class="perm-row" style="margin-bottom:0;">
+                <span class="perm-status" id="nativeNotifStatus">تنبيهات التطبيق: بانتظار التفعيل</span>
+                <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnNative">تجربة إشعار</button>
+              </div>
+              <div class="perm-denied-box" id="nativePermDeniedBox">
+                <div>تم رفض إذن الإشعارات من إعدادات الهاتف. لتصلك تذكيرات الصلوات، فعّل الإشعارات للتطبيق من إعدادات جهازك.</div>
+                <button type="button" class="btn btn-outline btn-sm" id="openAppSettingsBtn">فتح إعدادات التطبيق</button>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <!-- Backup & Restore Card -->
-        <div class="card">
-          <h2 class="section-title">النسخ الاحتياطي والاستعادة</h2>
-          <p class="section-subtitle">احتفظ بنسخة من سجلك عند تغيير الهاتف أو إعادة تثبيت التطبيق.</p>
-          <div class="btn-row-2">
-            <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">تصدير نسخة احتياطية</button>
-            <button type="button" class="btn btn-outline btn-sm" id="importJsonBtn">استعادة نسخة</button>
+          <!-- Reset & Backup Card (Protected) -->
+          <div class="card">
+            <h2 class="section-title">النسخ الاحتياطي وإدارة البيانات</h2>
+            <p class="section-subtitle">احتفظ بنسخة من سجلك عند تغيير الهاتف أو إعادة تثبيت التطبيق.</p>
+            <div class="btn-row-2">
+              <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">تصدير نسخة احتياطية</button>
+              <button type="button" class="btn btn-outline btn-sm" id="importJsonBtn">استعادة نسخة</button>
+            </div>
+            <div class="backup-meta-row" id="lastBackupStatus">آخر نسخة احتياطية: لم يتم التصدير بعد</div>
+            <div class="backup-remind-box" id="backupRemindBox">تذكير لطيف: مرّت 4 أسابيع دون حفظ نسخة احتياطية — يُفضّل تصدير نسخة للاحتياط.</div>
+            <input type="file" accept="application/json,.json" id="importJsonInput" class="hidden-input" />
+
+            <div class="danger-zone-wrap">
+              <span class="danger-zone-note">إعادة تعيين درجات الأسبوع المعروض فقط:</span>
+              <button type="button" class="btn btn-danger-soft btn-sm" id="resetWeekBtn">تصفير الأسبوع الحالي</button>
+            </div>
           </div>
-          <div class="backup-meta-row" id="lastBackupStatus">آخر نسخة احتياطية: لم يتم التصدير بعد</div>
-          <div class="backup-remind-box" id="backupRemindBox">تذكير لطيف: مرّت 4 أسابيع دون حفظ نسخة احتياطية — يُفضّل تصدير نسخة للاحتياط.</div>
-          <input type="file" accept="application/json,.json" id="importJsonInput" class="hidden-input" />
         </div>
       </section>
     </main>
@@ -2002,8 +2450,11 @@
         <button type="button" class="picker-opt-btn opt-1" data-pick="1">
           <span>قضاءً بعد الوقت</span><span>1 نقطة</span>
         </button>
-        <button type="button" class="picker-opt-btn opt-0" data-pick="0">
+        <button type="button" class="picker-opt-btn opt-0" data-pick="0" id="pickerOpt0Btn">
           <span>لم تُسجّل</span><span>0 نقطة</span>
+        </button>
+        <button type="button" class="picker-opt-btn opt-x" data-pick="x" id="pickerOptXBtn" style="display:none;">
+          <span>لا تُحتسب (عذر)</span><span>مستثناة</span>
         </button>
         <button type="button" class="picker-opt-btn opt-clear" data-pick="clear">
           <span>مسح الاختيار</span><span>—</span>
@@ -2088,6 +2539,13 @@
           <span class="slider"></span>
         </label>
       </div>
+      <div class="share-toggle-row">
+        <span>إخفاء الاسم من البطاقة</span>
+        <label class="switch" aria-label="إخفاء الاسم من بطاقة المشاركة">
+          <input type="checkbox" id="hideCardNameToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
       <img id="sharePreviewImg" class="share-preview-img" alt="بطاقة ملخص الصلوات الأسبوعية" />
       <div class="btn-row-2" style="margin-bottom: 8px;">
         <button type="button" class="btn btn-primary btn-sm" id="downloadCardBtn">حفظ الصورة (PNG)</button>
@@ -2096,6 +2554,43 @@
       <button type="button" class="btn btn-outline btn-sm" style="width:100%;" id="closeSharePreviewBtn">إغلاق</button>
     </div>
   </div>
+
+  <!-- Modal: Parent/Teacher 4-Digit PIN (هـ4) -->
+  <div class="overlay center-modal" id="pinOverlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="sheet" style="padding-bottom: 18px;">
+      <h3 class="sheet-title" id="pinModalTitle">منطقة الولي / المعلّم</h3>
+      <p class="sheet-sub" id="pinModalSub">أدخل رمز الدخول المكون من 4 أرقام.</p>
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="pin-input" id="pinInputMain" placeholder="••••" autocomplete="off" aria-label="رمز من 4 أرقام" />
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="pin-input" id="pinInputConfirm" placeholder="تأكيد الرمز" autocomplete="off" aria-label="تأكيد الرمز" style="display:none;" />
+      <div class="pin-error-msg" id="pinErrorMsg"></div>
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-primary btn-sm" id="pinSubmitBtn">دخول</button>
+        <button type="button" class="btn btn-outline btn-sm" id="pinCancelBtn">إلغاء</button>
+      </div>
+      <button type="button" class="pin-forgot-link" id="pinForgotBtn">نسيت الرمز؟</button>
+    </div>
+  </div>
+
+  <!-- Modal: Forgotten PIN Adult Math Recovery (هـ4) -->
+  <div class="overlay center-modal" id="pinResetOverlay" role="dialog" aria-modal="true" aria-labelledby="pinResetTitle">
+    <div class="sheet" style="padding-bottom: 18px;">
+      <h3 class="sheet-title" id="pinResetTitle">استعادة رمز الولي / المعلّم</h3>
+      <p class="sheet-sub">لإعادة تعيين الرمز دون مسح أي بيانات من سجل الصلوات، أجب عن المسألة التالية:</p>
+      <div class="import-summary-box" id="pinMathQuestion" style="text-align:center; font-size:1.1rem; font-weight:700;"></div>
+      <input type="number" inputmode="numeric" class="pin-input" id="pinMathAnswer" placeholder="الإجابة" style="letter-spacing:normal; font-size:1.1rem;" aria-label="إجابة المسألة" />
+      <div class="pin-error-msg" id="pinResetErrorMsg"></div>
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-primary btn-sm" id="pinResetConfirmBtn">تأكيد وإعادة التعيين</button>
+        <button type="button" class="btn btn-outline btn-sm" id="pinResetCancelBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sparkle Particle Layer (هـ2) -->
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- Screen Reader Live Announcer (هـ2) -->
+  <div class="sr-only" id="srLiveAnnouncer" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Toast / Snackbar -->
   <div class="toast" id="toastEl" role="status" aria-live="polite">
@@ -2108,7 +2603,7 @@
       'use strict';
 
       const STORAGE_KEY = 'weekly_prayer_tracker_v1';
-      const CURRENT_SCHEMA_VERSION = 3;
+      const CURRENT_SCHEMA_VERSION = 4;
       const NOTIF_CHANNEL_ID = 'prayer_reminders';
       const NOTIF_SMALL_ICON = 'ic_stat_prayer';
 
@@ -2126,8 +2621,17 @@
         5: { short: 'جماعة', full: 'في وقتها / جماعة', cls: '5' },
         3: { short: 'منفرداً', full: 'في وقتها منفرداً', cls: '3' },
         1: { short: 'قضاء', full: 'قضاءً بعد الوقت', cls: '1' },
-        0: { short: 'لم تُسجّل', full: 'لم تُسجّل', cls: '0' }
+        0: { short: 'لم تُسجّل', full: 'لم تُسجّل', cls: '0' },
+        x: { short: 'لا تُحتسب', full: 'لا تُحتسب (عذر)', cls: 'x' }
       };
+
+      function isKidsMode() {
+        return !state || !state.settings || state.settings.kidsMode !== false;
+      }
+
+      function isExcusedEnabled() {
+        return Boolean(state && state.settings && state.settings.enableExcused === true);
+      }
 
       function isCongregationDiffEnabled() {
         return !state || !state.settings || state.settings.differentiateCongregation !== false;
@@ -2154,7 +2658,7 @@
         4: '19:35'
       };
 
-      const VALID_SCORES = new Set([null, 0, 1, 3, 5]);
+      const VALID_SCORES = new Set([null, 0, 1, 3, 5, 'x']);
       const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
       const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -2375,6 +2879,17 @@
           }
           copy.schemaVersion = 3;
         }
+        if (Number(copy.schemaVersion || 3) < 4) {
+          if (!copy.settings || typeof copy.settings !== 'object') copy.settings = {};
+          if (typeof copy.settings.kidsMode !== 'boolean') copy.settings.kidsMode = true;
+          if (typeof copy.settings.enableExcused !== 'boolean') copy.settings.enableExcused = false;
+          if (typeof copy.settings.progressModel !== 'string') copy.settings.progressModel = 'garden';
+          if (typeof copy.settings.soundEnabled !== 'boolean') copy.settings.soundEnabled = false;
+          if (typeof copy.settings.hapticsEnabled !== 'boolean') copy.settings.hapticsEnabled = false;
+          if (!copy.profile || typeof copy.profile !== 'object') copy.profile = { firstName: '' };
+          if (!copy.parentPin || typeof copy.parentPin !== 'object') copy.parentPin = null;
+          copy.schemaVersion = 4;
+        }
         return copy;
       }
 
@@ -2416,8 +2931,7 @@
             }
             const cleanRow = [];
             for (let p = 0; p < 5; p++) {
-              const rawV = row[p];
-              const v = rawV === 'x' ? null : rawV;
+              const v = row[p];
               if (!VALID_SCORES.has(v)) {
                 return { ok: false, error: 'توجد قيمة درجة غير صالحة في جدول الصلوات.' };
               }
@@ -2493,12 +3007,12 @@
           ? migrated.currentWeekId
           : dedupedWeeks[dedupedWeeks.length - 1].id;
 
-        const diffCong = migrated.settings && typeof migrated.settings.differentiateCongregation === 'boolean'
-          ? migrated.settings.differentiateCongregation
-          : true;
-        const darkMode = migrated.settings && typeof migrated.settings.darkMode === 'boolean'
-          ? migrated.settings.darkMode
-          : false;
+        const sIn = (migrated.settings && typeof migrated.settings === 'object') ? migrated.settings : {};
+        const validModels = new Set(['garden', 'sky', 'mosque']);
+        const cleanPin = (migrated.parentPin && typeof migrated.parentPin.salt === 'string' && typeof migrated.parentPin.hash === 'string')
+          ? { salt: migrated.parentPin.salt, hash: migrated.parentPin.hash }
+          : null;
+        const rawFirst = migrated.profile && typeof migrated.profile.firstName === 'string' ? migrated.profile.firstName.trim().slice(0, 20) : '';
 
         return {
           ok: true,
@@ -2508,9 +3022,16 @@
             currentWeekId,
             reminders: cleanReminders,
             settings: {
-              differentiateCongregation: diffCong,
-              darkMode: darkMode
+              kidsMode: typeof sIn.kidsMode === 'boolean' ? sIn.kidsMode : true,
+              differentiateCongregation: typeof sIn.differentiateCongregation === 'boolean' ? sIn.differentiateCongregation : true,
+              enableExcused: typeof sIn.enableExcused === 'boolean' ? sIn.enableExcused : false,
+              progressModel: validModels.has(sIn.progressModel) ? sIn.progressModel : 'garden',
+              soundEnabled: typeof sIn.soundEnabled === 'boolean' ? sIn.soundEnabled : false,
+              hapticsEnabled: typeof sIn.hapticsEnabled === 'boolean' ? sIn.hapticsEnabled : false,
+              darkMode: typeof sIn.darkMode === 'boolean' ? sIn.darkMode : false
             },
+            profile: { firstName: rawFirst },
+            parentPin: cleanPin,
             lastFired: cleanLastFired(migrated.lastFired),
             nudgeDismissed: Boolean(migrated.nudgeDismissed),
             lastBackupAt: typeof migrated.lastBackupAt === 'string' ? migrated.lastBackupAt : null
@@ -2526,9 +3047,16 @@
           currentWeekId: firstWeek.id,
           reminders: createDefaultReminders(),
           settings: {
+            kidsMode: true,
             differentiateCongregation: true,
+            enableExcused: false,
+            progressModel: 'garden',
+            soundEnabled: false,
+            hapticsEnabled: false,
             darkMode: false
           },
+          profile: { firstName: '' },
+          parentPin: null,
           lastFired: {},
           nudgeDismissed: false,
           lastBackupAt: null
@@ -2577,6 +3105,10 @@
       let pendingFutureAction = null;
       let nativeNotifChannelReady = false;
       let nativePermState = 'prompt';
+      let parentUnlocked = false;
+      let pinModalMode = 'unlock'; // 'create' | 'unlock' | 'change'
+      let pinMathExpected = 0;
+      let activeSparkles = 0;
 
       function getCurrentWeek() {
         return state.weeks.find(w => w.id === state.currentWeekId) || state.weeks[state.weeks.length - 1];
@@ -2612,25 +3144,33 @@
         return false;
       }
 
-      // Exact Mathematical Logic (175 / 35 / 25)
+      // Exact Mathematical Logic (175/35/25, dynamic when 'x' is used per ب3)
       function computeWeekStats(week) {
         let totalPoints = 0;
         let completedCount = 0; // count of prayers with score > 0
+        let countableSlots = 0;
         const dailyTotals = Array(7).fill(0);
         const dailyOnTimeCount = Array(7).fill(0);
         const dailyQadaCount = Array(7).fill(0);
         const dailyCompleted = Array(7).fill(0);
+        const dailyCountable = Array(7).fill(0);
         const dailyCompletionRate = Array(7).fill(0);
-        const dailyMax = Array(7).fill(25);
+        const dailyMax = Array(7).fill(0);
         const dailyPerf = Array(7).fill(0);
         const dailyOnTimeComplete = Array(7).fill(false);
         const prayerTotals = Array(5).fill(0);
-        const prayerMax = Array(5).fill(35);
+        const prayerCountable = Array(5).fill(0);
+        const prayerMax = Array(5).fill(0);
 
         for (let d = 0; d < 7; d++) {
           let allOnTime = true;
+          let dayCnt = 0;
           for (let p = 0; p < 5; p++) {
             const val = week.scores[d][p];
+            if (val === 'x') continue;
+            countableSlots++;
+            dayCnt++;
+            prayerCountable[p]++;
             if (val !== null && typeof val === 'number') {
               totalPoints += val;
               dailyTotals[d] += val;
@@ -2646,17 +3186,21 @@
               allOnTime = false;
             }
           }
-          // On-time (3 or 5) = 1.0, Qada (1) = 0.5, 0/null = 0
+          dailyCountable[d] = dayCnt;
+          dailyMax[d] = dayCnt * 5;
           const dailyWeighted = dailyOnTimeCount[d] + (dailyQadaCount[d] * 0.5);
-          dailyCompletionRate[d] = Math.round((dailyWeighted / 5) * 100);
-          dailyPerf[d] = Math.round((dailyTotals[d] / 25) * 100);
-          dailyOnTimeComplete[d] = allOnTime;
+          dailyCompletionRate[d] = dayCnt > 0 ? Math.round((dailyWeighted / dayCnt) * 100) : null;
+          dailyPerf[d] = dailyMax[d] > 0 ? Math.round((dailyTotals[d] / dailyMax[d]) * 100) : null;
+          dailyOnTimeComplete[d] = dayCnt > 0 && allOnTime;
         }
 
-        const maxPoints = 175;
-        const countableSlots = 35;
-        const completionRate = Math.round((completedCount / 35) * 100);
-        const performanceLevel = Math.round((totalPoints / 175) * 100);
+        for (let p = 0; p < 5; p++) {
+          prayerMax[p] = prayerCountable[p] * 5;
+        }
+
+        const maxPoints = countableSlots * 5;
+        const completionRate = countableSlots > 0 ? Math.round((completedCount / countableSlots) * 100) : null;
+        const performanceLevel = maxPoints > 0 ? Math.round((totalPoints / maxPoints) * 100) : null;
 
         return {
           totalPoints,
@@ -2669,6 +3213,7 @@
           dailyOnTimeCount,
           dailyQadaCount,
           dailyCompleted,
+          dailyCountable,
           dailyCompletionRate,
           dailyMax,
           dailyPerf,
@@ -2679,11 +3224,525 @@
       }
 
       function isDayCompleteOnTime(week, dayIdx) {
+        let cnt = 0;
         for (let p = 0; p < 5; p++) {
           const v = week.scores[dayIdx][p];
+          if (v === 'x') continue;
+          cnt++;
           if (v === null || typeof v !== 'number' || v < 3) return false;
         }
-        return true;
+        return cnt > 0;
+      }
+
+      // Cumulative Stars & Badges (هـ5): never decreases, computed directly from data
+      function computeStarStats(currentWeek) {
+        let totalStars = 0;
+        for (const wk of state.weeks) {
+          for (let d = 0; d < 7; d++) {
+            for (let p = 0; p < 5; p++) {
+              const v = wk.scores[d][p];
+              if (v === 5 || v === 3) totalStars++;
+            }
+          }
+        }
+        const milestones = [
+          { count: 50, label: 'نجم البداية (50★)' },
+          { count: 100, label: 'المثابر (100★)' },
+          { count: 250, label: 'حافظ الصلوات (250★)' },
+          { count: 500, label: 'قدوة المسجد (500★)' }
+        ];
+        const earnedCumulative = milestones.filter(m => totalStars >= m.count);
+        const topCumulative = earnedCumulative.length > 0 ? earnedCumulative[earnedCumulative.length - 1] : null;
+
+        let completeDaysThisWeek = 0;
+        if (currentWeek) {
+          for (let d = 0; d < 7; d++) {
+            if (isDayCompleteOnTime(currentWeek, d)) completeDaysThisWeek++;
+          }
+        }
+        let weeklyBadge = null;
+        if (completeDaysThisWeek >= 7) weeklyBadge = 'أسبوع كامل منوّر (7 أيام)';
+        else if (completeDaysThisWeek >= 5) weeklyBadge = '5 أيام متألقة';
+        else if (completeDaysThisWeek >= 3) weeklyBadge = '3 أيام مضيئة';
+
+        return { totalStars, topCumulative, earnedCumulative, completeDaysThisWeek, weeklyBadge };
+      }
+
+      // ================================================================
+      // ProgressModels Module (هـ1): 3 pure SVG builders from week.scores
+      // Fixed colors (#4A7C59, #A7C9B0, #E8B93A, #F4C95D), viewBox 380x230
+      // ================================================================
+      const ProgressModels = {
+        garden({ week, stats, changedTarget }) {
+          let onTimeCount = 0;
+          let loggedCount = 0;
+          const leaves = [];
+          const cx = 190;
+          const cy = 112;
+          const goldenAngle = 137.5 * (Math.PI / 180);
+
+          for (let d = 0; d < 7; d++) {
+            for (let p = 0; p < 5; p++) {
+              const idx = d * 5 + p;
+              const val = week.scores[d][p];
+              if (val === 5 || val === 3) onTimeCount++;
+              if (val === 5 || val === 3 || val === 1) loggedCount++;
+
+              const angle = idx * goldenAngle;
+              const r = 12.5 * Math.sqrt(idx + 1);
+              const x = cx + r * Math.cos(angle);
+              const y = cy + r * Math.sin(angle) * 0.88;
+              const deg = (angle * 180 / Math.PI) + 90;
+              const isChanged = changedTarget && changedTarget.dayIdx === d && changedTarget.prayerIdx === p;
+              const popCls = isChanged ? ' class="svg-pop"' : '';
+
+              let styleAttr;
+              if (val === 5 || val === 3) {
+                styleAttr = 'fill="#4A7C59" stroke="#2D5439" stroke-width="0.8"';
+              } else if (val === 1) {
+                styleAttr = 'fill="#A7C9B0" stroke="#4A7C59" stroke-width="0.8"';
+              } else {
+                styleAttr = 'fill="none" stroke="#A7C9B0" stroke-width="1.1" stroke-dasharray="2.5 2" opacity="0.85"';
+              }
+              leaves.push(
+                `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})">` +
+                `<path${popCls} d="M0,-8 C4.5,-4 4.5,4 0,8 C-4.5,4 -4.5,-4 0,-8 Z" ${styleAttr}/></g>`
+              );
+            }
+          }
+
+          const pct = stats.maxPoints > 0 ? (stats.totalPoints / stats.maxPoints) : 0;
+          const fruitCoords = [
+            [152, 82], [228, 86], [188, 146], // 3 fruits at 50%
+            [140, 128], [240, 126], [192, 66] // 3 more fruits at 75%
+          ];
+          const fruitCount = pct >= 0.75 ? 6 : (pct >= 0.50 ? 3 : 0);
+          const fruitsSvg = fruitCoords.slice(0, fruitCount).map(([fx, fy]) =>
+            `<g><circle cx="${fx}" cy="${fy}" r="6.5" fill="#E8B93A" stroke="#C6931B" stroke-width="1"/>` +
+            `<circle cx="${fx - 1.8}" cy="${fy - 1.8}" r="2" fill="#F4C95D"/></g>`
+          ).join('');
+
+          let stage = 'بذرة';
+          if (pct >= 0.50) stage = 'شجرة مثمرة';
+          else if (loggedCount >= 12) stage = 'شجرة';
+          else if (loggedCount >= 1) stage = 'غصن';
+
+          const desc = `نموذج الحديقة: مرحلة ${stage}، ${fmtNum(onTimeCount)} صلاة في وقتها من أصل 35، و${fmtNum(fruitCount)} ثمار ذهبية.`;
+
+          return `
+            <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
+              <desc id="progressModelDesc">${esc(desc)}</desc>
+              <rect x="0" y="0" width="380" height="230" rx="18" fill="#F2F7F3"/>
+              <ellipse cx="190" cy="204" rx="130" ry="16" fill="#DCEADF"/>
+              <path d="M185,204 Q188,165 190,140 Q192,165 195,204 Z" fill="#6D5441"/>
+              ${leaves.join('')}
+              ${fruitsSvg}
+              <rect x="266" y="14" width="100" height="28" rx="14" fill="#FFFFFF" stroke="#A7C9B0" stroke-width="1.2"/>
+              <text x="316" y="33" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="13" font-weight="700" fill="#2C3E50">${esc(stage)}</text>
+              <text x="18" y="32" text-anchor="start" font-family="Tajawal, sans-serif" font-size="12" font-weight="700" fill="#4A7C59">${esc(fmtNum(onTimeCount))} / 35</text>
+            </svg>
+          `;
+        },
+
+        sky({ week, changedTarget }) {
+          // 7x5 grid: days from right (d=0 Sat) to left (d=6 Fri); prayers top to bottom (p=0..4)
+          const startX = 330;
+          const colStep = 44;
+          const startY = 48;
+          const rowStep = 34;
+          let onTimeCount = 0;
+          let fullDays = 0;
+          const lines = [];
+          const stars = [];
+
+          for (let d = 0; d < 7; d++) {
+            const x = startX - d * colStep;
+            const dayFull = isDayCompleteOnTime(week, d);
+            if (dayFull) {
+              fullDays++;
+              lines.push(`<line x1="${x}" y1="${startY}" x2="${x}" y2="${startY + 4 * rowStep}" stroke="#F4C95D" stroke-width="1.4" stroke-opacity="0.6"/>`);
+            }
+            for (let p = 0; p < 5; p++) {
+              const y = startY + p * rowStep;
+              const val = week.scores[d][p];
+              const isChanged = changedTarget && changedTarget.dayIdx === d && changedTarget.prayerIdx === p;
+              const popCls = isChanged ? ' svg-pop' : '';
+
+              if (val === 5 || val === 3) {
+                onTimeCount++;
+                const delay = ((d * 5 + p) % 7) * 0.35;
+                stars.push(
+                  `<g transform="translate(${x} ${y})">` +
+                  `<path class="star-twinkle${popCls}" style="animation-delay:${delay.toFixed(2)}s" d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4 Z" fill="#F4C95D" stroke="#E8B93A" stroke-width="0.7"/>` +
+                  `</g>`
+                );
+              } else if (val === 1) {
+                stars.push(
+                  `<g transform="translate(${x} ${y})">` +
+                  `<path class="${popCls.trim()}" d="M0,-6 L1.6,-1.6 L6,0 L1.6,1.6 L0,6 L-1.6,1.6 L-6,0 L-1.6,-1.6 Z" fill="#A7C9B0" opacity="0.85"/>` +
+                  `</g>`
+                );
+              } else {
+                stars.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="#FFFFFF" opacity="0.22"/>`);
+              }
+            }
+          }
+
+          const dayLabels = DAYS.map((name, d) => {
+            const x = startX - d * colStep;
+            return `<text x="${x}" y="212" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="11" fill="#CBD5E1">${esc(name.replace('ال', ''))}</text>`;
+          }).join('');
+
+          const desc = `نموذج سماء النجوم: ${fmtNum(onTimeCount)} نجمة مضيئة في وقتها، و${fmtNum(fullDays)} أيام مكتملة متصلة.`;
+
+          return `
+            <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
+              <desc id="progressModelDesc">${esc(desc)}</desc>
+              <defs>
+                <linearGradient id="skyBgGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#172436"/>
+                  <stop offset="100%" stop-color="#24374F"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="380" height="230" rx="18" fill="url(#skyBgGrad)"/>
+              <!-- Crescent moon in top-left corner -->
+              <path d="M36,20 A13,13 0 1,0 48,38 A10,10 0 1,1 36,20 Z" fill="#F4C95D"/>
+              ${lines.join('')}
+              ${stars.join('')}
+              ${dayLabels}
+            </svg>
+          `;
+        },
+
+        mosque({ week, stats, dayIdx, todayIdx, isCurrentWeek, changedTarget }) {
+          const dayScores = week.scores[dayIdx];
+          let litWindows = 0;
+          // 5 windows for selected day: Fajr rightmost (p=0) -> Isha leftmost (p=4)
+          const winXs = [258, 224, 190, 156, 122];
+          const windowsSvg = winXs.map((wx, p) => {
+            const val = dayScores[p];
+            const isOnTime = val === 5 || val === 3;
+            if (isOnTime) litWindows++;
+            const fill = isOnTime ? '#F4C95D' : (val === 1 ? '#A7C9B0' : '#3C5064');
+            const stroke = isOnTime ? '#E8B93A' : '#536A80';
+            const isChanged = changedTarget && changedTarget.dayIdx === dayIdx && changedTarget.prayerIdx === p;
+            const popCls = isChanged ? ' class="svg-pop"' : '';
+            return (
+              `<g transform="translate(${wx} 152)">` +
+              `<path${popCls} d="M-11,24 L-11,-4 A11,11 0 0,1 11,-4 L11,24 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>` +
+              `</g>`
+            );
+          }).join('');
+
+          // Left Minaret: 7 bands for the 7 days (d=0 bottom -> d=6 top)
+          const bandBaseY = 178;
+          const bandH = 14;
+          const bandGap = 3;
+          const highlightDay = isCurrentWeek ? todayIdx : dayIdx;
+          const leftBands = [];
+          for (let d = 0; d < 7; d++) {
+            const by = bandBaseY - d * (bandH + bandGap) - bandH;
+            const complete = isDayCompleteOnTime(week, d);
+            const hasPartial = week.scores[d].some(v => v === 5 || v === 3 || v === 1);
+            const fill = complete ? '#E8B93A' : (hasPartial ? '#A7C9B0' : '#94A3B8');
+            const isTodayBand = d === highlightDay;
+            leftBands.push(
+              `<rect x="38" y="${by}" width="26" height="${bandH}" rx="3" fill="${fill}" ` +
+              `stroke="${isTodayBand ? '#FFFFFF' : 'none'}" stroke-width="${isTodayBand ? '2' : '0'}"/>`
+            );
+          }
+
+          // Right Minaret: fills from bottom by weekly points % + star on top at 100%
+          const pct = stats.maxPoints > 0 ? Math.min(1, Math.max(0, stats.totalPoints / stats.maxPoints)) : 0;
+          const shaftTop = 62;
+          const shaftH = 116;
+          const fillH = Math.round(shaftH * pct);
+          const fillY = shaftTop + (shaftH - fillH);
+          const topStar = pct >= 1
+            ? `<path d="M329,22 L332,30 L340,33 L332,36 L329,44 L326,36 L318,33 L326,30 Z" fill="#F4C95D" stroke="#E8B93A" stroke-width="0.8"/>`
+            : '';
+
+          const desc = `نموذج المسجد المنوّر: ${fmtNum(litWindows)} نوافذ مضيئة لصلوات يوم ${DAYS[dayIdx]}، وامتلاء المنارة الأسبوعية بنسبة ${fmtNum(Math.round(pct * 100))} بالمئة.`;
+
+          return `
+            <svg viewBox="0 0 380 230" role="img" aria-labelledby="progressModelDesc" xmlns="http://www.w3.org/2000/svg">
+              <desc id="progressModelDesc">${esc(desc)}</desc>
+              <defs>
+                <linearGradient id="mosqueSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#223447"/>
+                  <stop offset="100%" stop-color="#314960"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="380" height="230" rx="18" fill="url(#mosqueSky)"/>
+              <!-- Ground -->
+              <rect x="0" y="192" width="380" height="38" rx="0" fill="#1B2A38"/>
+              <!-- Main Dome & Mosque Body -->
+              <path d="M120,108 Q190,34 260,108 Z" fill="#4A7C59"/>
+              <path d="M188,42 L192,42 L190,30 Z" fill="#E8B93A"/>
+              <rect x="94" y="108" width="192" height="84" rx="8" fill="#2C3E50" stroke="#4A7C59" stroke-width="1.5"/>
+              ${windowsSvg}
+              <!-- Left Minaret (7 days) -->
+              <path d="M38,62 L51,42 L64,62 Z" fill="#4A7C59"/>
+              <rect x="34" y="62" width="34" height="130" rx="4" fill="#223140" stroke="#4A7C59" stroke-width="1.2"/>
+              ${leftBands.join('')}
+              <!-- Right Minaret (Weekly Fill) -->
+              <path d="M316,62 L329,42 L342,62 Z" fill="#4A7C59"/>
+              ${topStar}
+              <rect x="312" y="62" width="34" height="130" rx="4" fill="#223140" stroke="#4A7C59" stroke-width="1.2"/>
+              <rect x="316" y="${shaftTop}" width="26" height="${shaftH}" rx="3" fill="#334659"/>
+              ${fillH > 0 ? `<rect x="316" y="${fillY}" width="26" height="${fillH}" rx="3" fill="${pct >= 0.75 ? '#E8B93A' : '#4A7C59'}"/>` : ''}
+              <text x="190" y="216" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="12" font-weight="700" fill="#D8E8DC">نوافذ يوم ${esc(DAYS[dayIdx])}: ${esc(fmtNum(litWindows))} / 5</text>
+            </svg>
+          `;
+        }
+      };
+
+      // Render ONLY the Progress Model card (never full renderAll) (هـ1)
+      function renderProgressModel(changedTarget) {
+        const container = document.getElementById('progressSvgContainer');
+        if (!container) return;
+        const week = getCurrentWeek();
+        const stats = computeWeekStats(week);
+        const modelKey = (state.settings && state.settings.progressModel) || 'garden';
+        const isCurrentWeek = week.startDate === getCurrentCalendarWeekISO();
+        const todayIdx = getTodayDayIndex();
+
+        document.querySelectorAll('.model-tab-btn').forEach(btn => {
+          const isAct = btn.dataset.model === modelKey;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', String(isAct));
+        });
+
+        const builder = ProgressModels[modelKey] || ProgressModels.garden;
+        container.innerHTML = builder({
+          week,
+          stats,
+          dayIdx: selectedDayIndex,
+          todayIdx,
+          isCurrentWeek,
+          changedTarget: changedTarget || null
+        });
+      }
+
+      // ================================================================
+      // Sparkles, Optional Chime & Haptics (هـ2)
+      // ================================================================
+      function playGentleChime(big) {
+        if (!state.settings || !state.settings.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = big ? [523.25, 659.25, 783.99] : [587.33, 783.99];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + i * 0.08;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.26);
+          });
+        } catch (_) {}
+      }
+
+      function triggerOptionalHaptics(big) {
+        if (!state.settings || !state.settings.hapticsEnabled) return;
+        try {
+          const Haptics = getCapacitorPlugin('Haptics');
+          if (Haptics && typeof Haptics.impact === 'function') {
+            Haptics.impact({ style: big ? 'MEDIUM' : 'LIGHT' }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function announceForScreenReader(text) {
+        const el = document.getElementById('srLiveAnnouncer');
+        if (!el) return;
+        el.textContent = '';
+        setTimeout(() => { el.textContent = text; }, 30);
+      }
+
+      function celebrateOnTime(sourceEl, options) {
+        const opts = options || {};
+        const big = Boolean(opts.big);
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        playGentleChime(big);
+        triggerOptionalHaptics(big);
+
+        if (reducedMotion) {
+          if (sourceEl && sourceEl.classList) {
+            sourceEl.classList.remove('pulse-ring');
+            void sourceEl.offsetWidth;
+            sourceEl.classList.add('pulse-ring');
+            setTimeout(() => sourceEl.classList.remove('pulse-ring'), 460);
+          }
+          return;
+        }
+
+        const layer = document.getElementById('sparkleLayer');
+        if (!layer) return;
+
+        let originX = window.innerWidth / 2;
+        let originY = window.innerHeight / 2;
+        if (sourceEl && typeof sourceEl.getBoundingClientRect === 'function') {
+          const rect = sourceEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            originX = rect.left + rect.width / 2;
+            originY = rect.top + rect.height / 2;
+          }
+        }
+
+        const desired = big ? 18 : 10;
+        const allowed = Math.max(0, Math.min(desired, 40 - activeSparkles));
+        const colors = ['#E8B93A', '#F4C95D', '#4A7C59', '#A7C9B0'];
+        const duration = big ? 1000 : 800;
+
+        for (let i = 0; i < allowed; i++) {
+          activeSparkles++;
+          const node = document.createElement('div');
+          node.className = 'sparkle-particle';
+          const color = colors[i % colors.length];
+          const size = big ? (14 + (i % 3) * 4) : (12 + (i % 2) * 3);
+          node.style.width = size + 'px';
+          node.style.height = size + 'px';
+          node.style.left = (originX - size / 2) + 'px';
+          node.style.top = (originY - size / 2) + 'px';
+          node.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}"><path d="M10,1 L12.5,7.5 L19,10 L12.5,12.5 L10,19 L7.5,12.5 L1,10 L7.5,7.5 Z" fill="${color}"/></svg>`;
+          layer.appendChild(node);
+
+          const angle = (Math.PI * 2 * i) / Math.max(1, allowed) + (Math.random() * 0.4 - 0.2);
+          const dist = (big ? 58 : 38) + Math.random() * (big ? 44 : 26);
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - (big ? 16 : 8);
+
+          const cleanup = () => {
+            if (node.parentNode) node.parentNode.removeChild(node);
+            activeSparkles = Math.max(0, activeSparkles - 1);
+          };
+
+          if (typeof node.animate === 'function') {
+            const anim = node.animate([
+              { transform: 'translate(0, 0) scale(0.4) rotate(0deg)', opacity: 1 },
+              { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.1) rotate(${(i % 2 ? 90 : -90)}deg)`, opacity: 0 }
+            ], {
+              duration: duration + Math.floor(Math.random() * 140),
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            });
+            anim.onfinish = cleanup;
+            anim.oncancel = cleanup;
+          } else {
+            setTimeout(cleanup, duration);
+          }
+        }
+      }
+
+      // ================================================================
+      // Parent/Teacher 4-Digit PIN (SHA-256 + random salt via crypto.subtle) (هـ4)
+      // ================================================================
+      function generateSaltHex() {
+        const bytes = new Uint8Array(16);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function sha256Hex(text) {
+        const data = new TextEncoder().encode(text);
+        if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+          const hashBuf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuf), b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic hash only if subtle is unavailable in insecure HTTP preview
+        let h = 2166136261;
+        for (let i = 0; i < data.length; i++) {
+          h ^= data[i];
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      async function setParentPin(pin4) {
+        const salt = generateSaltHex();
+        const hash = await sha256Hex(salt + ':' + pin4);
+        state.parentPin = { salt, hash };
+        saveState();
+      }
+
+      async function verifyParentPin(pin4) {
+        if (!state.parentPin || !state.parentPin.salt || !state.parentPin.hash) return false;
+        const hash = await sha256Hex(state.parentPin.salt + ':' + pin4);
+        return hash === state.parentPin.hash;
+      }
+
+      function updateParentAreaUI() {
+        const gate = document.getElementById('parentLockGateCard');
+        const section = document.getElementById('parentProtectedSection');
+        const desc = document.getElementById('parentLockDesc');
+        const openBtn = document.getElementById('openParentAreaBtn');
+        if (!gate || !section) return;
+
+        gate.style.display = parentUnlocked ? 'none' : 'block';
+        section.classList.toggle('unlocked', parentUnlocked);
+
+        if (!state.parentPin) {
+          desc.textContent = 'لم يتم تعيين رمز بعد. أنشئ رمزاً من 4 أرقام لحماية الإعدادات والتذكيرات والمشاركة والتصفير.';
+          openBtn.textContent = 'إنشاء رمز الولي / المعلّم';
+        } else {
+          desc.textContent = 'محمية برمز من 4 أرقام لإدارة الإعدادات والتذكيرات والمشاركة والنسخ الاحتياطي والتصفير.';
+          openBtn.textContent = 'فتح منطقة الولي / المعلّم';
+        }
+      }
+
+      function openPinModal(mode) {
+        pinModalMode = mode;
+        const titleEl = document.getElementById('pinModalTitle');
+        const subEl = document.getElementById('pinModalSub');
+        const mainIn = document.getElementById('pinInputMain');
+        const confIn = document.getElementById('pinInputConfirm');
+        const submitBtn = document.getElementById('pinSubmitBtn');
+        const forgotBtn = document.getElementById('pinForgotBtn');
+        const errEl = document.getElementById('pinErrorMsg');
+
+        mainIn.value = '';
+        confIn.value = '';
+        errEl.textContent = '';
+
+        if (mode === 'create' || mode === 'change') {
+          titleEl.textContent = mode === 'change' ? 'تغيير رمز الولي / المعلّم' : 'إنشاء رمز الولي / المعلّم';
+          subEl.textContent = 'اختر رمزاً من 4 أرقام وأكّده (يُحفظ مشفّراً على جهازك).';
+          confIn.style.display = 'block';
+          submitBtn.textContent = 'حفظ الرمز';
+          forgotBtn.style.display = 'none';
+        } else {
+          titleEl.textContent = 'دخول منطقة الولي / المعلّم';
+          subEl.textContent = 'أدخل الرمز المكون من 4 أرقام.';
+          confIn.style.display = 'none';
+          submitBtn.textContent = 'دخول';
+          forgotBtn.style.display = 'block';
+        }
+        openOverlay('pinOverlay');
+      }
+
+      function openPinMathRecovery() {
+        const a = 12 + Math.floor(Math.random() * 14);
+        const b = 4 + Math.floor(Math.random() * 6);
+        pinMathExpected = a * b;
+        document.getElementById('pinMathQuestion').textContent = `${fmtNum(a)} × ${fmtNum(b)} = ؟`;
+        document.getElementById('pinMathAnswer').value = '';
+        document.getElementById('pinResetErrorMsg').textContent = '';
+        closeOverlay('pinOverlay');
+        openOverlay('pinResetOverlay');
       }
 
       function fmtPct(val) {
@@ -2792,18 +3851,18 @@
         }, duration);
       }
 
-      function applyScoreChange(week, dayIdx, prayerIdx, nextVal) {
+      function applyScoreChange(week, dayIdx, prayerIdx, nextVal, sourceEl) {
         const wasComplete = isDayCompleteOnTime(week, dayIdx);
         const prevVal = week.scores[dayIdx][prayerIdx];
         week.scores[dayIdx][prayerIdx] = nextVal;
         week.updatedAt = Date.now();
         saveState();
-        renderAll();
+        renderAll({ changedTarget: { dayIdx, prayerIdx } });
 
         // Undo snackbar for clearing a cell (ج5)
         if (prevVal !== null && nextVal === null) {
           const weekIdSnap = week.id;
-          showToast('تم مسح الدرجة', {
+          showToast('تم مسح الاختيار', {
             duration: 6000,
             onUndo: () => {
               const targetWk = state.weeks.find(w => w.id === weekIdSnap);
@@ -2812,16 +3871,27 @@
                 targetWk.updatedAt = Date.now();
                 saveState();
                 renderAll();
-                showToast('تم التراجع عن مسح الدرجة');
+                showToast('تم التراجع');
               }
             }
           });
           return;
         }
 
+        // Strict Sparkle Trigger Rule (هـ2):
+        // Fire ONLY when transitioning from (null | 0 | 1 | 'x') -> (5 | 3), never between 5 and 3!
+        const wasOnTime = (prevVal === 5 || prevVal === 3);
+        const isNowOnTime = (nextVal === 5 || nextVal === 3);
         const isNowComplete = isDayCompleteOnTime(week, dayIdx);
-        if (!wasComplete && isNowComplete) {
-          showToast('أتممت صلوات يومك في وقتها، بارك الله في وقتك', { celebrate: true });
+
+        if (!wasOnTime && isNowOnTime) {
+          const bigCelebration = !wasComplete && isNowComplete;
+          celebrateOnTime(sourceEl, { big: bigCelebration });
+          if (bigCelebration) {
+            const msg = 'اكتمل يومك في وقته، بارك الله فيك';
+            announceForScreenReader(msg);
+            showToast(msg, { celebrate: true });
+          }
         }
       }
 
@@ -2843,17 +3913,17 @@
         proceedFn();
       }
 
-      // Update a prayer score with future-day gentle confirmation & celebration check
-      function setPrayerScore(dayIdx, prayerIdx, newVal) {
+      // Update a prayer score with future-day gentle confirmation & sparkle check
+      function setPrayerScore(dayIdx, prayerIdx, newVal, sourceEl) {
         const week = getCurrentWeek();
         const currentVal = week.scores[dayIdx][prayerIdx];
         const nextVal = (currentVal === newVal) ? null : newVal;
-        guardFutureDay(week, dayIdx, nextVal, () => applyScoreChange(week, dayIdx, prayerIdx, nextVal));
+        guardFutureDay(week, dayIdx, nextVal, () => applyScoreChange(week, dayIdx, prayerIdx, nextVal, sourceEl));
       }
 
-      function setPrayerScoreDirect(dayIdx, prayerIdx, newVal) {
+      function setPrayerScoreDirect(dayIdx, prayerIdx, newVal, sourceEl) {
         const week = getCurrentWeek();
-        guardFutureDay(week, dayIdx, newVal, () => applyScoreChange(week, dayIdx, prayerIdx, newVal));
+        guardFutureDay(week, dayIdx, newVal, () => applyScoreChange(week, dayIdx, prayerIdx, newVal, sourceEl));
       }
 
       // Render Past Week Banner (أ5)
@@ -2886,6 +3956,34 @@
         const streak = computeStreak();
         document.getElementById('streakText').textContent = `سلسلة الالتزام: ${formatArabicDays(streak)}`;
 
+        // Kids Mode Greeting, Stars & Badges (هـ5, هـ6)
+        const greetEl = document.getElementById('kidGreetingText');
+        const firstName = state.profile && state.profile.firstName ? state.profile.firstName.trim() : '';
+        if (greetEl) {
+          if (firstName) {
+            greetEl.textContent = `أهلاً يا ${firstName}`;
+            greetEl.style.display = 'block';
+          } else {
+            greetEl.style.display = 'none';
+          }
+        }
+        const starStats = computeStarStats(week);
+        const starsTextEl = document.getElementById('headerStarsText');
+        if (starsTextEl) {
+          starsTextEl.textContent = `${fmtNum(starStats.totalStars)} نجمة`;
+        }
+        const badgesBar = document.getElementById('headerBadgesBar');
+        if (badgesBar) {
+          const chips = [];
+          if (starStats.topCumulative) {
+            chips.push(`<span class="badge-chip">🏅 ${esc(starStats.topCumulative.label)}</span>`);
+          }
+          if (starStats.weeklyBadge) {
+            chips.push(`<span class="badge-chip weekly-badge">✦ ${esc(starStats.weeklyBadge)}</span>`);
+          }
+          badgesBar.innerHTML = chips.join('');
+        }
+
         const pct = stats.maxPoints > 0 ? Math.min(100, Math.max(0, (stats.totalPoints / stats.maxPoints) * 100)) : 0;
         const fill = document.getElementById('progressBarFill');
         const track = document.getElementById('progressBarTrack');
@@ -2904,13 +4002,17 @@
         const todayRealIdx = getTodayDayIndex();
         const isCurrentCalendarWeek = week.startDate === getCurrentCalendarWeekISO();
 
+        const kids = isKidsMode();
+        const diffCong = isCongregationDiffEnabled();
+        const showExcused = isExcusedEnabled();
+
         // Day pills
         const pillsEl = document.getElementById('dayPillsContainer');
         pillsEl.innerHTML = DAYS.map((dayName, idx) => {
           const isSelected = idx === selectedDayIndex;
           const isToday = isCurrentCalendarWeek && idx === todayRealIdx;
           const isComplete = stats.dailyOnTimeComplete[idx];
-          const dayPts = stats.dailyTotals[idx];
+          const subVal = kids ? `${fmtNum(stats.dailyOnTimeCount[idx])}★` : fmtNum(stats.dailyTotals[idx]);
           return `
             <button type="button"
               class="day-pill ${isSelected ? 'selected' : ''} ${isToday ? 'today-mark' : ''} ${isComplete ? 'day-complete' : ''}"
@@ -2919,7 +4021,7 @@
               <span class="day-pill-name">${esc(dayName)}</span>
               <span class="day-pill-sub">
                 ${isComplete ? '<span class="day-complete-star" aria-label="مكتمل في وقته">✓</span>' : ''}
-                <span>${esc(fmtNum(dayPts))}</span>
+                <span>${esc(subVal)}</span>
               </span>
             </button>
           `;
@@ -2928,32 +4030,50 @@
         // Prayer cards
         const cardsEl = document.getElementById('prayerCardsContainer');
         const dayScores = week.scores[selectedDayIndex];
-        const diffCong = isCongregationDiffEnabled();
-        const scoreChoices = diffCong ? [5, 3, 1, 0] : [5, 1, 0];
+        let scoreChoices;
+        if (kids) {
+          scoreChoices = diffCong ? [5, 3, 1] : [5, 1];
+        } else {
+          scoreChoices = diffCong ? [5, 3, 1, 0] : [5, 1, 0];
+        }
+        const gridColsStyle = `grid-template-columns: repeat(${scoreChoices.length}, 1fr);`;
 
         cardsEl.innerHTML = PRAYERS.map((_, pIdx) => {
           const displayName = getPrayerDisplayName(selectedDayIndex, pIdx);
           const val = dayScores[pIdx];
-          const stateCls = val !== null ? `state-${val}` : '';
-          const meta = val !== null ? getScoreMeta(val) : null;
-          const statusChip = val !== null
-            ? `<span class="prayer-status-chip s${esc(val)}">${esc(meta.full)}</span>`
-            : `<span class="prayer-status-chip">بانتظار التسجيل</span>`;
+          const effectiveVal = (kids && val === 0) ? null : val;
+          const stateCls = effectiveVal !== null ? `state-${effectiveVal}` : '';
+          const meta = effectiveVal !== null ? getScoreMeta(effectiveVal) : null;
+          const statusChip = effectiveVal !== null
+            ? `<span class="prayer-status-chip s${esc(effectiveVal)}">${esc(meta.full)}</span>`
+            : `<span class="prayer-status-chip">${kids ? 'لم تُسجَّل' : 'بانتظار التسجيل'}</span>`;
 
           const buttonsHtml = scoreChoices.map(scoreVal => {
-            const activeCls = val === scoreVal ? `active-${scoreVal}` : '';
+            const activeCls = effectiveVal === scoreVal ? `active-${scoreVal}` : '';
             const sm = getScoreMeta(scoreVal);
             return `
               <button type="button"
                 class="score-btn ${activeCls}"
                 data-prayer-idx="${pIdx}"
                 data-score="${scoreVal}"
-                aria-pressed="${val === scoreVal}">
+                aria-pressed="${effectiveVal === scoreVal}">
                 <span class="score-btn-num">${esc(fmtNum(scoreVal))}</span>
                 <span class="score-btn-lbl">${esc(sm.short)}</span>
               </button>
             `;
           }).join('');
+
+          const excusedRow = showExcused ? `
+            <div class="score-excused-row">
+              <button type="button"
+                class="score-btn score-btn-excused ${effectiveVal === 'x' ? 'active-x' : ''}"
+                data-prayer-idx="${pIdx}"
+                data-score="x"
+                aria-pressed="${effectiveVal === 'x'}">
+                <span>لا تُحتسب (عذر)</span>
+              </button>
+            </div>
+          ` : '';
 
           return `
             <article class="prayer-card ${stateCls}">
@@ -2961,20 +4081,26 @@
                 <span class="prayer-name">${esc(displayName)}</span>
                 ${statusChip}
               </div>
-              <div class="score-btn-group ${diffCong ? '' : 'cols-3'}">${buttonsHtml}</div>
+              <div class="score-btn-group" style="${gridColsStyle}">${buttonsHtml}</div>
+              ${excusedRow}
             </article>
           `;
         }).join('');
 
-        // Daily summary (prominent daily completion affected by Qada + secondary points & commitment)
-        const dcPct = fmtNum(stats.dailyCompletionRate[selectedDayIndex]);
+        // Daily summary (Kids: friendly star count; Adult: completion % + points + commitment)
         const onTimeCnt = stats.dailyOnTimeCount[selectedDayIndex];
+        const dayMaxCount = stats.dailyCountable[selectedDayIndex];
+        const kidsDailyEl = document.getElementById('kidsDailyStarsValue');
+        if (kidsDailyEl) {
+          kidsDailyEl.textContent = `★ ${fmtNum(onTimeCnt)} من ${fmtNum(dayMaxCount)}`;
+        }
+        const dcPct = stats.dailyCompletionRate[selectedDayIndex];
         const qadaCnt = stats.dailyQadaCount[selectedDayIndex];
         const subText = qadaCnt > 0
           ? `(${fmtNum(onTimeCnt)} في وقتها · ${fmtNum(qadaCnt)} قضاء)`
-          : `(${fmtNum(onTimeCnt)}/5)`;
+          : `(${fmtNum(onTimeCnt)}/${fmtNum(dayMaxCount)})`;
         document.getElementById('dailyCompletionValue').innerHTML =
-          `${esc(dcPct)}% <span class="daily-completion-sub">${esc(subText)}</span>`;
+          `${esc(fmtPct(dcPct))} <span class="daily-completion-sub">${esc(subText)}</span>`;
         document.getElementById('dailyTotalValue').textContent = `${fmtNum(stats.dailyTotals[selectedDayIndex])} / ${fmtNum(stats.dailyMax[selectedDayIndex])}`;
         document.getElementById('dailyPerfValue').textContent = fmtPct(stats.dailyPerf[selectedDayIndex]);
         document.getElementById('dailyCompleteBanner').style.display =
@@ -2994,13 +4120,17 @@
           </thead>
         `;
 
+        const kids = isKidsMode();
+        const showExcused = isExcusedEnabled();
+
         const bodyRows = PRAYERS.map((prayerName, pIdx) => {
           const cells = DAYS.map((dayName, dIdx) => {
-            const val = week.scores[dIdx][pIdx];
+            const rawVal = week.scores[dIdx][pIdx];
+            const val = (kids && rawVal === 0) ? null : rawVal;
             const cls = val !== null ? `v${val}` : '';
-            const label = val !== null ? fmtNum(val) : '—';
+            const label = val === 'x' ? 'ع' : (val !== null ? fmtNum(val) : '—');
             const pDisplay = getPrayerDisplayName(dIdx, pIdx);
-            const ariaDesc = `${pDisplay} يوم ${dayName}: ${val !== null ? getScoreMeta(val).full : 'غير مسجلة'}`;
+            const ariaDesc = `${pDisplay} يوم ${dayName}: ${val !== null ? getScoreMeta(val).full : 'لم تُسجّل'}`;
             const isFriDhuhr = dIdx === 6 && pIdx === 1;
             return `
               <td class="${isFriDhuhr ? 'fri-dhuhr-cell' : ''}">
@@ -3033,7 +4163,7 @@
           </tr>
         `;
 
-        const dailyPerfRow = `
+        const dailyPerfRow = kids ? '' : `
           <tr class="matrix-summary-row matrix-perf-row">
             <td class="col-prayer">الالتزام اليومي</td>
             ${stats.dailyPerf.map(p => `<td><span class="ltr-num">${esc(fmtPct(p))}</span></td>`).join('')}
@@ -3043,7 +4173,7 @@
 
         table.innerHTML = `${thead}<tbody>${bodyRows}${dailySumRow}${dailyPerfRow}</tbody>`;
 
-        // Update legend based on congregation setting (ب4, ب3)
+        // Update legend based on Kids Mode, Congregation, and Excused settings
         const legendEl = document.getElementById('matrixLegendBar');
         if (legendEl) {
           const diffCong = isCongregationDiffEnabled();
@@ -3051,7 +4181,8 @@
             `<span class="legend-item l5">5 = ${esc(getScoreMeta(5).full)}</span>`,
             diffCong ? `<span class="legend-item l3">3 = في وقتها منفرداً</span>` : '',
             `<span class="legend-item l1">1 = قضاءً بعد الوقت</span>`,
-            `<span class="legend-item l0">0 = لم تُسجّل</span>`
+            !kids ? `<span class="legend-item l0">0 = لم تُسجّل</span>` : '',
+            showExcused ? `<span class="legend-item lx">ع = لا تُحتسب</span>` : ''
           ].join('');
         }
       }
@@ -3077,19 +4208,29 @@
       function applyTheme() {
         const isDark = Boolean(state && state.settings && state.settings.darkMode);
         document.body.classList.toggle('dark-mode', isDark);
+        document.body.classList.toggle('kids-mode', isKidsMode());
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', isDark ? '#16222E' : '#2C3E50');
       }
 
-      // Render Tab 3: Reminders & History
+      // Render Tab 3: Reminders & History & Parent Area
       function renderRemindersTab() {
+        updateParentAreaUI();
+        const kidsToggle = document.getElementById('kidsModeToggle');
+        if (kidsToggle) kidsToggle.checked = isKidsMode();
         const diffToggle = document.getElementById('differentiateCongregationToggle');
-        if (diffToggle) {
-          diffToggle.checked = isCongregationDiffEnabled();
-        }
+        if (diffToggle) diffToggle.checked = isCongregationDiffEnabled();
+        const excToggle = document.getElementById('enableExcusedToggle');
+        if (excToggle) excToggle.checked = isExcusedEnabled();
+        const sndToggle = document.getElementById('soundEnabledToggle');
+        if (sndToggle) sndToggle.checked = Boolean(state.settings && state.settings.soundEnabled);
+        const hapToggle = document.getElementById('hapticsEnabledToggle');
+        if (hapToggle) hapToggle.checked = Boolean(state.settings && state.settings.hapticsEnabled);
         const darkToggle = document.getElementById('darkModeToggle');
-        if (darkToggle) {
-          darkToggle.checked = Boolean(state && state.settings && state.settings.darkMode);
+        if (darkToggle) darkToggle.checked = Boolean(state.settings && state.settings.darkMode);
+        const nameInput = document.getElementById('childFirstNameInput');
+        if (nameInput && document.activeElement !== nameInput) {
+          nameInput.value = (state.profile && state.profile.firstName) || '';
         }
         // Web permission status (hidden on native via CSS)
         const permEl = document.getElementById('notifPermStatus');
@@ -3188,13 +4329,20 @@
       function renderWeeksList(containerId) {
         const container = document.getElementById(containerId);
         const weeksReversed = [...state.weeks].reverse();
-        const canDelete = state.weeks.length > 1;
+        const canDelete = state.weeks.length > 1 && parentUnlocked;
+        const kids = isKidsMode();
         container.innerHTML = weeksReversed.map(wk => {
           const st = computeWeekStats(wk);
           const isActive = wk.id === state.currentWeekId;
           const safeId = esc(wk.id);
           const safeTitle = esc(wk.title);
           const safeRange = esc(formatArabicDateRange(wk.startDate));
+          let onTimeWk = 0;
+          for (let d = 0; d < 7; d++) onTimeWk += st.dailyOnTimeCount[d];
+          const statsHtml = kids
+            ? `<div class="ltr-num">★ ${esc(fmtNum(onTimeWk))}</div><div class="week-h-substats">في وقتها</div>`
+            : `<div class="ltr-num">${esc(fmtNum(st.totalPoints))} / ${esc(fmtNum(st.maxPoints))}</div><div class="week-h-substats">إنجاز ${esc(fmtPct(st.completionRate))} · التزام ${esc(fmtPct(st.performanceLevel))}</div>`;
+
           return `
             <div class="week-history-row">
               <div class="week-history-item ${isActive ? 'active-week' : ''}" data-select-week="${safeId}" role="button" tabindex="0">
@@ -3206,8 +4354,7 @@
                   <div class="week-h-dates">${safeRange}</div>
                 </div>
                 <div class="week-h-stats">
-                  <div class="ltr-num">${esc(fmtNum(st.totalPoints))} / ${esc(fmtNum(st.maxPoints))}</div>
-                  <div class="week-h-substats">إنجاز ${esc(fmtPct(st.completionRate))} · التزام ${esc(fmtPct(st.performanceLevel))}</div>
+                  ${statsHtml}
                 </div>
               </div>
               ${canDelete ? `
@@ -3218,12 +4365,13 @@
         }).join('');
       }
 
-      function renderAll() {
+      function renderAll(opts) {
         applyTheme();
         const week = getCurrentWeek();
         const stats = computeWeekStats(week);
         renderPastWeekBanner(week);
         renderHeader(week, stats);
+        renderProgressModel(opts && opts.changedTarget ? opts.changedTarget : null);
         renderTodayTab(week, stats);
         renderMatrixTab(week, stats);
         renderRemindersTab();
@@ -3999,6 +5147,9 @@
         const diffCong = isCongregationDiffEnabled();
         const hideToggle = document.getElementById('hideCardDetailsToggle');
         const hideDetails = Boolean(hideToggle && hideToggle.checked);
+        const hideNameToggle = document.getElementById('hideCardNameToggle');
+        const hideName = Boolean(hideNameToggle && hideNameToggle.checked);
+        const firstName = (!hideName && state.profile && state.profile.firstName) ? state.profile.firstName.trim() : '';
 
         const W = 1080;
         const H = hideDetails ? 560 : 1240;
@@ -4021,7 +5172,7 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 42px Tajawal, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('متابعة الصلوات الأسبوعية', W - 80, 112);
+        ctx.fillText(firstName ? `متابعة صلوات ${firstName}` : 'متابعة الصلوات الأسبوعية', W - 80, 112);
 
         ctx.fillStyle = '#CBD5E1';
         ctx.font = '500 26px Tajawal, sans-serif';
@@ -4137,7 +5288,8 @@
             5: { bg: '#D8E8DC', tx: '#1E3F2B', bd: '#A7C9B0', bold: true },
             3: { bg: '#EEF5F0', tx: '#334155', bd: '#C5DDD0', bold: false },
             1: { bg: '#F8F4EC', tx: '#64748B', bd: '#E4D8C1', bold: false },
-            0: { bg: '#F9ECEC', tx: '#7F4F4F', bd: '#E5C5C5', bold: false }
+            0: { bg: '#F9ECEC', tx: '#7F4F4F', bd: '#E5C5C5', bold: false },
+            x: { bg: '#F1F5F9', tx: '#475569', bd: '#CBD5E1', bold: true }
           };
 
           // 5 Prayer Rows
@@ -4173,7 +5325,7 @@
                 ctx.stroke();
                 ctx.fillStyle = sc.tx;
                 ctx.font = `${sc.bold ? '700' : '500'} 25px Tajawal, sans-serif`;
-                ctx.fillText(fmtNum(val), bx + bw / 2, by + 33);
+                ctx.fillText(val === 'x' ? 'ع' : fmtNum(val), bx + bw / 2, by + 33);
               } else {
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fill();
@@ -4330,13 +5482,26 @@
           renderAll();
         });
 
+        // Progress Model Switcher (re-renders ONLY the model card, no full renderAll) (هـ1)
+        document.getElementById('progressModelCard').addEventListener('click', e => {
+          const btn = e.target.closest('.model-tab-btn');
+          if (!btn) return;
+          const modelKey = btn.dataset.model;
+          if (!state.settings) state.settings = {};
+          if (state.settings.progressModel === modelKey) return;
+          state.settings.progressModel = modelKey;
+          saveState();
+          renderProgressModel(null);
+        });
+
         // Prayer Score Buttons (Tab 1)
         document.getElementById('prayerCardsContainer').addEventListener('click', e => {
           const btn = e.target.closest('.score-btn');
           if (!btn) return;
           const pIdx = Number(btn.dataset.prayerIdx);
-          const score = Number(btn.dataset.score);
-          setPrayerScore(selectedDayIndex, pIdx, score);
+          const rawScore = btn.dataset.score;
+          const score = rawScore === 'x' ? 'x' : Number(rawScore);
+          setPrayerScore(selectedDayIndex, pIdx, score, btn);
         });
 
         // Matrix Cell Clicks (Tab 2)
@@ -4345,16 +5510,20 @@
           if (!btn) return;
           const dayIdx = Number(btn.dataset.mDay);
           const prayerIdx = Number(btn.dataset.mPrayer);
-          pickerTarget = { dayIdx, prayerIdx };
+          pickerTarget = { dayIdx, prayerIdx, sourceEl: btn };
           const pDisplay = getPrayerDisplayName(dayIdx, prayerIdx);
           document.getElementById('cellPickerTitle').textContent = `صلاة ${pDisplay} — يوم ${DAYS[dayIdx]}`;
           const cur = getCurrentWeek().scores[dayIdx][prayerIdx];
+          const kids = isKidsMode();
+          const effectiveCur = (kids && cur === 0) ? null : cur;
           document.getElementById('cellPickerSub').textContent =
-            cur !== null ? `الحالة الحالية: ${getScoreMeta(cur).full} (${fmtNum(cur)} نقاط)` : 'اختر حالة الصلاة:';
-          // Apply congregation setting to picker sheet (ب4)
-          const diffCong = isCongregationDiffEnabled();
+            effectiveCur === 'x'
+              ? 'الحالة الحالية: لا تُحتسب (عذر)'
+              : (effectiveCur !== null ? `الحالة الحالية: ${getScoreMeta(effectiveCur).full}` : 'اختر حالة الصلاة:');
           document.getElementById('pickerOpt5Label').textContent = getScoreMeta(5).full;
-          document.getElementById('pickerOpt3Btn').style.display = diffCong ? 'flex' : 'none';
+          document.getElementById('pickerOpt3Btn').style.display = isCongregationDiffEnabled() ? 'flex' : 'none';
+          document.getElementById('pickerOpt0Btn').style.display = kids ? 'none' : 'flex';
+          document.getElementById('pickerOptXBtn').style.display = isExcusedEnabled() ? 'flex' : 'none';
           openOverlay('cellPickerOverlay');
         });
 
@@ -4363,35 +5532,132 @@
           const btn = e.target.closest('.picker-opt-btn');
           if (!btn || !pickerTarget) return;
           const pick = btn.dataset.pick;
-          const val = pick === 'clear' ? null : Number(pick);
-          setPrayerScoreDirect(pickerTarget.dayIdx, pickerTarget.prayerIdx, val);
+          const val = pick === 'clear' ? null : (pick === 'x' ? 'x' : Number(pick));
+          const { dayIdx, prayerIdx, sourceEl } = pickerTarget;
           closeOverlay('cellPickerOverlay');
           pickerTarget = null;
+          setPrayerScoreDirect(dayIdx, prayerIdx, val, sourceEl);
         });
 
-        // Settings: Congregation Differentiation Toggle (ب4)
+        // Parent / Teacher Area Gate & PIN Events (هـ4)
+        document.getElementById('openParentAreaBtn').addEventListener('click', () => {
+          openPinModal(state.parentPin ? 'unlock' : 'create');
+        });
+        document.getElementById('lockParentAreaBtn').addEventListener('click', () => {
+          parentUnlocked = false;
+          renderRemindersTab();
+          showToast('تم قفل منطقة الولي / المعلّم');
+        });
+        document.getElementById('changePinBtn').addEventListener('click', () => {
+          openPinModal('change');
+        });
+        document.getElementById('pinCancelBtn').addEventListener('click', () => closeOverlay('pinOverlay'));
+        document.getElementById('pinForgotBtn').addEventListener('click', openPinMathRecovery);
+        document.getElementById('pinResetCancelBtn').addEventListener('click', () => closeOverlay('pinResetOverlay'));
+
+        document.getElementById('pinSubmitBtn').addEventListener('click', async () => {
+          const mainVal = document.getElementById('pinInputMain').value.trim();
+          const confVal = document.getElementById('pinInputConfirm').value.trim();
+          const errEl = document.getElementById('pinErrorMsg');
+
+          if (!/^\d{4}$/.test(mainVal)) {
+            errEl.textContent = 'يرجى إدخال 4 أرقام بالضبط.';
+            return;
+          }
+          if (pinModalMode === 'create' || pinModalMode === 'change') {
+            if (mainVal !== confVal) {
+              errEl.textContent = 'الرمزان غير متطابقين.';
+              return;
+            }
+            await setParentPin(mainVal);
+            parentUnlocked = true;
+            closeOverlay('pinOverlay');
+            renderRemindersTab();
+            showToast(pinModalMode === 'change' ? 'تم تغيير رمز الولي / المعلّم بنجاح' : 'تم حفظ الرمز وفتح منطقة الولي / المعلّم');
+          } else {
+            const ok = await verifyParentPin(mainVal);
+            if (!ok) {
+              errEl.textContent = 'الرمز غير صحيح، حاول مرة أخرى.';
+              return;
+            }
+            parentUnlocked = true;
+            closeOverlay('pinOverlay');
+            renderRemindersTab();
+            showToast('تم فتح منطقة الولي / المعلّم');
+          }
+        });
+
+        document.getElementById('pinResetConfirmBtn').addEventListener('click', () => {
+          const ans = Number(document.getElementById('pinMathAnswer').value.trim());
+          if (ans !== pinMathExpected) {
+            document.getElementById('pinResetErrorMsg').textContent = 'الإجابة غير صحيحة، حاول مرة أخرى.';
+            return;
+          }
+          state.parentPin = null;
+          saveState();
+          closeOverlay('pinResetOverlay');
+          openPinModal('create');
+          showToast('تم تصفير الرمز — يمكنك الآن تعيين رمز جديد');
+        });
+
+        // Protected Settings Toggles
+        document.getElementById('saveChildNameBtn').addEventListener('click', () => {
+          const val = document.getElementById('childFirstNameInput').value.trim().slice(0, 20);
+          if (!state.profile) state.profile = {};
+          state.profile.firstName = val;
+          saveState();
+          renderAll();
+          showToast(val ? `تم حفظ الاسم: ${val}` : 'تم مسح الاسم');
+        });
+
+        document.getElementById('kidsModeToggle').addEventListener('change', e => {
+          state.settings.kidsMode = Boolean(e.target.checked);
+          saveState();
+          renderAll();
+          showToast(state.settings.kidsMode ? 'تم تفعيل وضع الأطفال' : 'تم إيقاف وضع الأطفال');
+        });
+
         document.getElementById('differentiateCongregationToggle').addEventListener('change', e => {
-          if (!state.settings) state.settings = {};
           state.settings.differentiateCongregation = Boolean(e.target.checked);
           saveState();
           renderAll();
           showToast(state.settings.differentiateCongregation ? 'تم تفعيل تفاضل الجماعة' : 'تم تعطيل تفاضل الجماعة');
         });
 
-        // Settings: Optional Manual Dark Mode Toggle (independent of OS)
+        document.getElementById('enableExcusedToggle').addEventListener('change', e => {
+          state.settings.enableExcused = Boolean(e.target.checked);
+          saveState();
+          renderAll();
+          showToast(state.settings.enableExcused ? 'تم إظهار خيار «لا تُحتسب»' : 'تم إخفاء خيار «لا تُحتسب»');
+        });
+
+        document.getElementById('soundEnabledToggle').addEventListener('change', e => {
+          state.settings.soundEnabled = Boolean(e.target.checked);
+          saveState();
+          showToast(state.settings.soundEnabled ? 'تم تفعيل الصوت التشجيعي' : 'تم إيقاف الصوت');
+        });
+
+        document.getElementById('hapticsEnabledToggle').addEventListener('change', e => {
+          state.settings.hapticsEnabled = Boolean(e.target.checked);
+          saveState();
+          showToast(state.settings.hapticsEnabled ? 'تم تفعيل الاهتزاز الخفيف' : 'تم إيقاف الاهتزاز');
+        });
+
         document.getElementById('darkModeToggle').addEventListener('change', e => {
-          if (!state.settings) state.settings = {};
           state.settings.darkMode = Boolean(e.target.checked);
           saveState();
           applyTheme();
           showToast(state.settings.darkMode ? 'تم تفعيل الوضع الداكن' : 'تم العودة للوضع الفاتح');
         });
 
-        // Share Card Button & Hide Details Toggle (أ1, ب7)
+        // Share Card Button & Privacy Toggles (أ1, ب7)
         document.getElementById('shareCardBtn').addEventListener('click', () => {
           generateWeeklyCardImage(true);
         });
         document.getElementById('hideCardDetailsToggle').addEventListener('change', () => {
+          generateWeeklyCardImage(false);
+        });
+        document.getElementById('hideCardNameToggle').addEventListener('change', () => {
           generateWeeklyCardImage(false);
         });
 
@@ -4692,6 +5958,12 @@
 
         // Auto-check current week & refresh permissions on visibilitychange (أ5, أ6)
         document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && parentUnlocked) {
+            parentUnlocked = false;
+            updateParentAreaUI();
+            renderWeeksList('historyWeeksList');
+            return;
+          }
           if (document.visibilityState === 'visible') {
             const created = ensureCurrentCalendarWeek(true);
             if (!created) {
