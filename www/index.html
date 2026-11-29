@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <meta name="theme-color" content="#2C3E50" />
-  <meta name="description" content="تطبيق ويب تقدمي هادئ وبسيط لمتابعة الصلوات الخمس أسبوعياً وحساب نسبة الإنجاز ومستوى الأداء." />
+  <meta name="description" content="تطبيق هادئ وبسيط لمتابعة الصلوات الخمس أسبوعياً وحساب نسبة الإنجاز ومستوى الأداء دون إنترنت." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="متابعة الصلوات" />
   <title>متابعة الصلوات الأسبوعية</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%232C3E50'/%3E%3Cpath d='M96 38C69 38 48 61 48 90v54h96V90c0-29-21-52-48-52z' fill='none' stroke='%234A7C59' stroke-width='10'/%3E%3Ccircle cx='96' cy='78' r='14' fill='%23D8E8DC'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='64' cy='124' r='5'/%3E%3Ccircle cx='80' cy='124' r='5'/%3E%3Ccircle cx='96' cy='124' r='5'/%3E%3Ccircle cx='112' cy='124' r='5'/%3E%3Ccircle cx='128' cy='124' r='5'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232C3E50'/%3E%3Cpath d='M90 34C65 34 45 55 45 83v51h90V83c0-28-20-49-45-49z' fill='none' stroke='%234A7C59' stroke-width='9'/%3E%3Ccircle cx='90' cy='72' r='13' fill='%23D8E8DC'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='60' cy='116' r='4.5'/%3E%3Ccircle cx='75' cy='116' r='4.5'/%3E%3Ccircle cx='90' cy='116' r='4.5'/%3E%3Ccircle cx='105' cy='116' r='4.5'/%3E%3Ccircle cx='120' cy='116' r='4.5'/%3E%3C/g%3E%3C/svg%3E" />
@@ -20,38 +17,75 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 
   <style>
+    /* Local Tajawal Fonts (100% offline) */
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('./fonts/Tajawal-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('./fonts/Tajawal-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('./fonts/Tajawal-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --slate: #2C3E50;
       --slate-deep: #223140;
+      --header-bg: #2C3E50;
       --bg: #F8FAFC;
+      --bg-outer: #EEF2F6;
       --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --surface-muted: #F1F5F9;
       --border: #E2E8F0;
+      --border-soft: #F1F5F9;
       --accent: #4A7C59;
+      --accent-hover: #3F6B4D;
       --accent-soft: #D8E8DC;
       --text-main: #1E293B;
-      --text-muted: #64748B;
-      --text-faint: #94A3B8;
+      --text-muted: #475569;
+      --text-faint: #64748B;
 
-      /* Exact Prayer Score Palette */
+      /* Exact Prayer Score Palette (Light, contrast >= 4.5:1) */
       --s5-bg: #D8E8DC;
-      --s5-tx: #1E3F2B;
+      --s5-tx: #1A3A26;
       --s5-bd: #A7C9B0;
+      --s5-card: #F4FAF6;
 
       --s3-bg: #EEF5F0;
-      --s3-tx: #334155;
+      --s3-tx: #263547;
       --s3-bd: #C5DDD0;
+      --s3-card: #F8FBF9;
 
       --s1-bg: #F8F4EC;
-      --s1-tx: #64748B;
+      --s1-tx: #4B5563;
       --s1-bd: #E4D8C1;
+      --s1-card: #FCF9F4;
 
       --s0-bg: #F9ECEC;
-      --s0-tx: #7F4F4F;
+      --s0-tx: #7A3B3B;
       --s0-bd: #E5C5C5;
+      --s0-card: #FDF6F6;
 
       --sn-bg: #FFFFFF;
-      --sn-tx: #94A3B8;
-      --sn-bd: #E2E8F0;
+      --sn-tx: #64748B;
+      --sn-bd: #CBD5E1;
+
+      --warn-bg: #FEF9E7;
+      --warn-bd: #EBD79A;
+      --warn-tx: #6E5412;
 
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -59,6 +93,76 @@
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Optional Manual Dark Mode (independent of phone OS; verified WCAG >= 4.5:1; Share PNG stays light) */
+    body.dark-mode {
+      --slate: #F1F5F9;
+      --slate-deep: #0B1120;
+      --header-bg: #16222E;
+      --bg: #0F172A;
+      --bg-outer: #0B1120;
+      --surface: #1E293B;
+      --surface-alt: #162032;
+      --surface-muted: #243247;
+      --border: #334155;
+      --border-soft: #293548;
+      --accent: #386B48;
+      --accent-hover: #2E5A3C;
+      --accent-soft: #183926;
+      --text-main: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-faint: #94A3B8;
+
+      --s5-bg: #183926;
+      --s5-tx: #DDF5E5;
+      --s5-bd: #3A7A53;
+      --s5-card: #152D21;
+
+      --s3-bg: #1C3332;
+      --s3-tx: #DCEFEB;
+      --s3-bd: #3D6B67;
+      --s3-card: #172A2B;
+
+      --s1-bg: #3A301A;
+      --s1-tx: #F9EBC8;
+      --s1-bd: #7A673D;
+      --s1-card: #2B2416;
+
+      --s0-bg: #432025;
+      --s0-tx: #FCDADA;
+      --s0-bd: #8A4950;
+      --s0-card: #301A1F;
+
+      --sn-bg: #1E293B;
+      --sn-tx: #CBD5E1;
+      --sn-bd: #475569;
+
+      --warn-bg: #3B3014;
+      --warn-bd: #7A6329;
+      --warn-tx: #FCEAB8;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    body.dark-mode .matrix-perf-row td,
+    body.dark-mode .fri-dhuhr-label,
+    body.dark-mode .nav-btn.active svg {
+      color: #86D19B;
+    }
+
+    body.dark-mode .matrix-perf-row td.col-prayer {
+      color: var(--slate);
+    }
+
+    body.dark-mode .slider {
+      background-color: #475569;
+    }
+
+    body.dark-mode .switch input:checked + .slider {
+      background-color: #4A8B5E;
     }
 
     *, *::before, *::after {
@@ -81,6 +185,28 @@
       font-family: inherit;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body.is-native .web-only {
+      display: none !important;
+    }
+
+    body.is-web .native-only {
+      display: none !important;
+    }
+
     .app-shell {
       max-width: 560px;
       min-height: 100dvh;
@@ -93,7 +219,7 @@
 
     @media (min-width: 600px) {
       body {
-        background: #EEF2F6;
+        background: var(--bg-outer);
       }
       .app-shell {
         box-shadow: 0 0 40px rgba(44, 62, 80, 0.08);
@@ -105,7 +231,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--slate);
+      background: var(--header-bg);
       color: #FFFFFF;
       padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
       border-bottom-left-radius: 20px;
@@ -189,12 +315,71 @@
       flex-shrink: 0;
     }
 
-    /* 3 Balanced Metric Pills */
+    /* Primary Commitment + Points Grid & Secondary Completion/So-Far Line (ج2, ج3) */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.15fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .metric-pill.primary-metric {
+      background: rgba(74, 124, 89, 0.28);
+      border-color: rgba(216, 232, 220, 0.34);
+    }
+
+    .metric-pill.primary-metric .metric-value {
+      font-size: 1.24rem;
+    }
+
+    .header-submetrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .sofar-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.76rem;
+      color: #E8F5EC;
+    }
+
+    .sofar-pill.show {
+      display: inline-flex;
+    }
+
+    .backup-meta-row {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .backup-remind-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .backup-remind-box.show {
+      display: block;
     }
 
     .metric-pill {
@@ -206,7 +391,7 @@
     }
 
     .metric-label {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: rgba(255, 255, 255, 0.8);
       display: block;
       line-height: 1.3;
@@ -253,7 +438,7 @@
       justify-content: space-between;
       align-items: center;
       margin-top: 5px;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       color: rgba(255, 255, 255, 0.64);
       padding: 0 2px;
     }
@@ -271,6 +456,26 @@
     .main-content {
       flex: 1;
       padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    /* Past Week Banner */
+    .past-week-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .past-week-banner.show {
+      display: flex;
     }
 
     .tab-view {
@@ -316,21 +521,21 @@
     }
 
     .day-pill.selected {
-      background: var(--slate);
-      border-color: var(--slate);
+      background: var(--header-bg);
+      border-color: var(--accent);
       color: #FFFFFF;
       box-shadow: 0 3px 10px rgba(44, 62, 80, 0.18);
     }
 
     .day-pill-name {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       line-height: 1.25;
       white-space: nowrap;
     }
 
     .day-pill-sub {
-      font-size: 0.64rem;
+      font-size: 0.75rem;
       margin-top: 3px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
@@ -372,7 +577,7 @@
       border-radius: 50%;
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 0.58rem;
+      font-size: 0.75rem;
       box-shadow: 0 0 8px rgba(74, 124, 89, 0.45);
     }
 
@@ -397,10 +602,10 @@
       transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
-    .prayer-card.state-5 { background: #F4FAF6; border-color: var(--s5-bd); }
-    .prayer-card.state-3 { background: #F8FBF9; border-color: var(--s3-bd); }
-    .prayer-card.state-1 { background: #FCF9F4; border-color: var(--s1-bd); }
-    .prayer-card.state-0 { background: #FDF6F6; border-color: var(--s0-bd); }
+    .prayer-card.state-5 { background: var(--s5-card); border-color: var(--s5-bd); }
+    .prayer-card.state-3 { background: var(--s3-card); border-color: var(--s3-bd); }
+    .prayer-card.state-1 { background: var(--s1-card); border-color: var(--s1-bd); }
+    .prayer-card.state-0 { background: var(--s0-card); border-color: var(--s0-bd); }
 
     .prayer-card-head {
       display: flex;
@@ -421,8 +626,8 @@
       padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text-faint);
+      background: var(--surface);
+      color: var(--text-muted);
     }
 
     .prayer-status-chip.s5 { background: var(--s5-bg); color: var(--s5-tx); border-color: var(--s5-bd); font-weight: 700; }
@@ -436,9 +641,15 @@
       gap: 7px;
     }
 
+    .score-btn-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+
+
     .score-btn {
       border: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--surface);
       border-radius: var(--radius-sm);
       padding: 9px 4px;
       min-height: 48px;
@@ -463,7 +674,7 @@
     }
 
     .score-btn-lbl {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 500;
       line-height: 1.2;
       white-space: nowrap;
@@ -534,6 +745,61 @@
       unicode-bidi: isolate;
     }
 
+    .daily-completion-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      background: var(--s5-bg);
+      border: 1px solid var(--s5-bd);
+    }
+
+    .daily-completion-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--s5-tx);
+    }
+
+    .daily-completion-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--s5-tx);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .daily-completion-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--s5-tx);
+      opacity: 0.85;
+      margin-right: 4px;
+    }
+
+    .daily-secondary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .daily-secondary-row .daily-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .daily-secondary-row .daily-stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     .daily-complete-banner {
       margin-top: 10px;
       padding: 8px 12px;
@@ -576,14 +842,14 @@
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: #FFFFFF;
+      background: var(--surface);
     }
 
     .matrix-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      min-width: 470px;
+      min-width: 530px;
       font-size: 0.82rem;
     }
 
@@ -592,7 +858,7 @@
       padding: 8px 4px;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      border-left: 1px solid #F1F5F9;
+      border-left: 1px solid var(--border-soft);
     }
 
     .matrix-table tr:last-child td {
@@ -600,10 +866,10 @@
     }
 
     .matrix-table thead th {
-      background: var(--slate);
+      background: var(--header-bg);
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       padding: 10px 4px;
       white-space: nowrap;
     }
@@ -613,7 +879,7 @@
       position: sticky;
       right: 0;
       z-index: 2;
-      background: #FFFFFF;
+      background: var(--surface);
       font-weight: 700;
       color: var(--slate);
       text-align: right;
@@ -624,14 +890,14 @@
     }
 
     .matrix-table thead th.col-prayer {
-      background: var(--slate);
+      background: var(--header-bg);
       color: #FFFFFF;
       z-index: 3;
     }
 
     .matrix-table td.col-total,
     .matrix-table th.col-total {
-      background: #F8FAFC;
+      background: var(--surface-alt);
       font-weight: 700;
       color: var(--slate);
       min-width: 58px;
@@ -648,9 +914,11 @@
     }
 
     .matrix-cell-btn {
-      width: 36px;
-      height: 34px;
-      border-radius: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       border: 1px dashed var(--sn-bd);
       background: var(--sn-bg);
       color: var(--sn-tx);
@@ -693,8 +961,21 @@
       border: 1px solid var(--s0-bd);
     }
 
+    .fri-dhuhr-cell {
+      position: relative;
+    }
+
+    .fri-dhuhr-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
     .matrix-summary-row td {
-      background: #F8FAFC !important;
+      background: var(--surface-alt) !important;
       font-weight: 700;
       color: var(--slate);
       font-size: 0.76rem;
@@ -702,12 +983,12 @@
     }
 
     .matrix-summary-row td.col-prayer {
-      background: #F1F5F9 !important;
-      font-size: 0.74rem;
+      background: var(--surface-muted) !important;
+      font-size: 0.75rem;
     }
 
     .matrix-perf-row td {
-      background: #F1F5F9 !important;
+      background: var(--surface-muted) !important;
       color: var(--accent);
       font-weight: 700;
       font-size: 0.75rem;
@@ -736,7 +1017,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -746,6 +1027,82 @@
     .legend-item.l3 { background: var(--s3-bg); color: var(--s3-tx); border-color: var(--s3-bd); }
     .legend-item.l1 { background: var(--s1-bg); color: var(--s1-tx); border-color: var(--s1-bd); }
     .legend-item.l0 { background: var(--s0-bg); color: var(--s0-tx); border-color: var(--s0-bd); }
+
+    .disclaimer-note {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .mosque-hint {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .setting-row + .setting-row {
+      border-top: 1px solid var(--border-soft);
+      margin-top: 6px;
+      padding-top: 12px;
+    }
+
+    .setting-info {
+      min-width: 0;
+    }
+
+    .setting-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .setting-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .share-privacy-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .share-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--slate);
+      font-weight: 500;
+    }
 
     /* Buttons */
     .btn {
@@ -777,7 +1134,7 @@
     }
 
     .btn-slate {
-      background: var(--slate);
+      background: var(--header-bg);
       color: #FFFFFF;
       width: 100%;
     }
@@ -787,13 +1144,13 @@
     }
 
     .btn-outline {
-      background: #FFFFFF;
+      background: var(--surface);
       color: var(--slate);
       border-color: var(--border);
     }
 
     .btn-outline:hover {
-      background: #F8FAFC;
+      background: var(--surface-alt);
     }
 
     .btn-danger-soft {
@@ -814,19 +1171,25 @@
       gap: 8px;
     }
 
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     /* Subtle Reminder Nudge on Tab 1 */
     .nudge-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #EEF5F0;
-      border: 1px solid #C5DDD0;
+      background: var(--s3-bg);
+      border: 1px solid var(--s3-bd);
       border-radius: var(--radius-md);
       padding: 10px 12px;
       margin-top: 12px;
       font-size: 0.82rem;
-      color: #1E3F2B;
+      color: var(--s3-tx);
     }
 
     .nudge-actions {
@@ -847,7 +1210,7 @@
     }
 
     .offline-notif-box {
-      background: #F4FAF6;
+      background: var(--s5-card);
       border: 1px solid var(--s5-bd);
       border-radius: var(--radius-md);
       padding: 13px;
@@ -876,7 +1239,7 @@
     }
 
     .preset-chip {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--slate);
       border-radius: 999px;
@@ -888,15 +1251,15 @@
     }
 
     .preset-chip:hover {
-      background: #EEF5F0;
+      background: var(--s3-bg);
       border-color: var(--s5-bd);
     }
 
     /* Tab 3: Reminders & History */
     .ios-banner {
-      background: #F1F5F9;
-      border: 1px solid #CBD5E1;
-      border-right: 4px solid var(--slate);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
       border-radius: var(--radius-md);
       padding: 11px 13px;
       margin-bottom: 12px;
@@ -917,16 +1280,37 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 12px;
-      background: #F8FAFC;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       margin-bottom: 12px;
       font-size: 0.8rem;
+      flex-wrap: wrap;
     }
 
     .perm-status {
       color: var(--text-muted);
       font-weight: 500;
+    }
+
+    .perm-denied-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--s0-bg);
+      border: 1px solid var(--s0-bd);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      color: var(--s0-tx);
+      line-height: 1.55;
+    }
+
+    .perm-denied-box.show {
+      display: block;
+    }
+
+    .perm-denied-box .btn {
+      margin-top: 8px;
     }
 
     .reminder-list {
@@ -940,13 +1324,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 11px 12px;
-      background: #FFFFFF;
+      background: var(--surface);
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .reminder-item.enabled {
       border-color: var(--s5-bd);
-      background: #FAFDFA;
+      background: var(--s5-card);
     }
 
     .reminder-top {
@@ -973,15 +1357,15 @@
       border-radius: 8px;
       padding: 5px 8px;
       font-size: 0.85rem;
-      color: var(--slate);
-      background: #FFFFFF;
+      color: var(--text-main);
+      background: var(--surface);
       direction: ltr;
     }
 
     .reminder-msg-wrap {
       margin-top: 9px;
       padding-top: 9px;
-      border-top: 1px solid #EEF2F6;
+      border-top: 1px solid var(--border-soft);
     }
 
     .reminder-msg-input {
@@ -991,7 +1375,7 @@
       padding: 7px 10px;
       font-size: 0.82rem;
       color: var(--text-main);
-      background: #FFFFFF;
+      background: var(--surface);
     }
 
     .reminder-msg-input:focus,
@@ -1053,7 +1437,15 @@
       margin-top: 12px;
     }
 
+    .week-history-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
     .week-history-item {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1061,14 +1453,33 @@
       padding: 11px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--surface);
       cursor: pointer;
       transition: border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .week-history-item.active-week {
       border-color: var(--accent);
-      background: #F4FAF6;
+      background: var(--s5-card);
+    }
+
+    .week-delete-btn {
+      flex-shrink: 0;
+      width: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--s0-bd);
+      background: var(--s0-bg);
+      color: var(--s0-tx);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background-color 0.16s ease;
+    }
+
+    .week-delete-btn:hover {
+      background: #F2DEDE;
     }
 
     .week-h-title {
@@ -1081,7 +1492,7 @@
     }
 
     .active-tag {
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       background: var(--accent);
       color: #FFFFFF;
       padding: 1px 7px;
@@ -1103,8 +1514,24 @@
     }
 
     .week-h-substats {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .danger-zone-wrap {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .danger-zone-note {
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -1116,7 +1543,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 560px;
-      background: #FFFFFF;
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1147,13 +1574,13 @@
     }
 
     .nav-btn span {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 500;
     }
 
     .nav-btn.active {
       color: var(--slate);
-      background: #F1F5F9;
+      background: var(--surface-muted);
     }
 
     .nav-btn.active span {
@@ -1189,7 +1616,7 @@
     .sheet {
       width: 100%;
       max-width: 520px;
-      background: #FFFFFF;
+      background: var(--surface);
       border-radius: 20px;
       padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
       box-shadow: var(--shadow-md);
@@ -1231,7 +1658,7 @@
       padding: 12px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: #FFFFFF;
+      background: var(--surface);
       font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
@@ -1242,7 +1669,7 @@
     .picker-opt-btn.opt-3 { background: var(--s3-bg); color: var(--s3-tx); border-color: var(--s3-bd); }
     .picker-opt-btn.opt-1 { background: var(--s1-bg); color: var(--s1-tx); border-color: var(--s1-bd); }
     .picker-opt-btn.opt-0 { background: var(--s0-bg); color: var(--s0-tx); border-color: var(--s0-bd); }
-    .picker-opt-btn.opt-clear { background: #F8FAFC; color: var(--text-muted); }
+    .picker-opt-btn.opt-clear { background: var(--surface-alt); color: var(--text-muted); }
 
     .share-preview-img {
       width: 100%;
@@ -1253,13 +1680,24 @@
       display: block;
     }
 
-    /* Calm Toast */
+    .import-summary-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* Calm Toast / Snackbar */
     .toast {
       position: fixed;
       bottom: calc(80px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--slate);
+      background: var(--header-bg);
       color: #FFFFFF;
       padding: 10px 16px;
       border-radius: 12px;
@@ -1274,6 +1712,9 @@
       width: max-content;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .toast.show {
@@ -1281,9 +1722,30 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .toast.has-action {
+      pointer-events: auto;
+    }
+
     .toast.celebrate {
       background: #1E3F2B;
       border-color: #6EA580;
+    }
+
+    .toast-undo-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast.has-action .toast-undo-btn {
+      display: inline-flex;
     }
 
     .hidden-input {
@@ -1300,31 +1762,31 @@
           <h1 class="app-title">متابعة الصلوات الأسبوعية</h1>
           <div class="week-trigger-row">
             <button type="button" class="week-pill-btn" id="openWeekSwitcherBtn" aria-label="تبديل الأسبوع">
-              <span id="headerWeekTitle">الأسبوع ١</span>
+              <span id="headerWeekTitle">الأسبوع 1</span>
               <span aria-hidden="true">▾</span>
             </button>
             <span class="week-date-range" id="headerDateRange"></span>
           </div>
         </div>
-        <div class="streak-pill" id="streakBadge" title="أيام متتالية دون صلاة فائتة">
+        <div class="streak-pill" id="streakBadge" title="أيام متتالية مكتملة الصلوات الخمس دون درجة 0 (اليوم الجاري غير المكتمل لا يكسر السلسلة)">
           <span class="streak-dot"></span>
           <span id="streakText">سلسلة الالتزام: 0 أيام</span>
         </div>
       </div>
 
       <div class="metrics-grid">
+        <div class="metric-pill primary-metric" title="مستوى الالتزام الأسبوعي من 175 نقطة — الدرجات اصطلاح للمتابعة والتحفيز">
+          <span class="metric-label">مستوى الالتزام</span>
+          <span class="metric-value" id="metricPerformance">0%</span>
+        </div>
         <div class="metric-pill">
           <span class="metric-label">إجمالي النقاط</span>
           <span class="metric-value" id="metricPoints">0 / 175</span>
         </div>
-        <div class="metric-pill" title="نسبة أداء الصلوات الـ 35 (بغض النظر عن الدرجة)">
-          <span class="metric-label">نسبة الإنجاز</span>
-          <span class="metric-value" id="metricCompletion">0%</span>
-        </div>
-        <div class="metric-pill" title="مستوى الأداء والفضل من 175 نقطة">
-          <span class="metric-label">مستوى الأداء</span>
-          <span class="metric-value" id="metricPerformance">0%</span>
-        </div>
+      </div>
+      <div class="header-submetrics">
+        <span id="metricCompletionText" title="نسبة أداء الصلوات الـ 35 (ذات الدرجة أكبر من 0)">الإنجاز الأسبوعي: <strong id="metricCompletion">0%</strong> (<span id="metricCompletionCount">0/35</span>)</span>
+        <span class="sofar-pill" id="soFarPill" title="يُحسب على الأيام المنقضية من هذا الأسبوع + الصلوات المسجّلة اليوم فقط"></span>
       </div>
 
       <div class="progress-wrap">
@@ -1343,22 +1805,33 @@
 
     <!-- Main Views -->
     <main class="main-content">
+      <!-- Past Week Banner -->
+      <div class="past-week-banner" id="pastWeekBanner" role="status">
+        <span>تعرض أسبوعًا سابقًا</span>
+        <button type="button" class="btn btn-outline btn-sm" id="returnCurrentWeekBtn">العودة لهذا الأسبوع</button>
+      </div>
+
       <!-- Tab 1: Today -->
       <section id="tab-today" class="tab-view active" aria-label="تسجيل صلوات اليوم">
         <div class="day-pills-wrap" id="dayPillsContainer"></div>
         <div class="prayer-list" id="prayerCardsContainer"></div>
 
         <div class="daily-summary-card">
-          <div class="daily-summary-row">
+          <div class="daily-completion-hero">
+            <span class="daily-completion-title">نسبة الإنجاز اليومي</span>
+            <span class="daily-completion-val" id="dailyCompletionValue">0% <span class="daily-completion-sub">(0/5)</span></span>
+          </div>
+          <div class="daily-secondary-row">
             <div class="daily-stat">
               <span class="daily-stat-label">مجموع اليوم:</span>
               <span class="daily-stat-value" id="dailyTotalValue">0 / 25</span>
             </div>
             <div class="daily-stat">
-              <span class="daily-stat-label">مستوى الأداء اليومي:</span>
+              <span class="daily-stat-label">مستوى الالتزام:</span>
               <span class="daily-stat-value" id="dailyPerfValue">0%</span>
             </div>
           </div>
+          <p class="disclaimer-note" style="text-align:right; margin-top:8px;">الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.</p>
           <div class="daily-complete-banner" id="dailyCompleteBanner" style="display: none;">
             <span aria-hidden="true">✦</span>
             <span>أتممت صلوات هذا اليوم في وقتها، بارك الله في وقتك.</span>
@@ -1382,12 +1855,8 @@
           <div class="matrix-scroll">
             <table class="matrix-table" id="weeklyMatrixTable"></table>
           </div>
-          <div class="legend-bar">
-            <span class="legend-item l5">5 = في وقتها / جماعة</span>
-            <span class="legend-item l3">3 = في وقتها منفرداً</span>
-            <span class="legend-item l1">1 = قضاءً بعد الوقت</span>
-            <span class="legend-item l0">0 = فائتة</span>
-          </div>
+          <div class="legend-bar" id="matrixLegendBar"></div>
+          <p class="disclaimer-note">الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.</p>
         </div>
 
         <button type="button" class="btn btn-primary" id="shareCardBtn">
@@ -1398,17 +1867,43 @@
 
       <!-- Tab 3: Reminders & History -->
       <section id="tab-reminders" class="tab-view" aria-label="التذكيرات والسجل">
+        <!-- Settings Card (ب4) -->
+        <div class="card">
+          <h2 class="section-title">إعدادات المتابعة</h2>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">تفاضل الجماعة</div>
+              <div class="setting-desc">يُفرّق بين الصلاة جماعة (5) ومنفرداً في وقتها (3). عند تعطيله تصبح الدرجة 5 «في وقتها» وتُخفى درجة 3.</div>
+            </div>
+            <label class="switch" aria-label="تفعيل أو تعطيل تفاضل الجماعة">
+              <input type="checkbox" id="differentiateCongregationToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">الوضع الداكن</div>
+              <div class="setting-desc">خيار يدوي ومستقل عن وضع الهاتف؛ تبقى بطاقة المشاركة فاتحة دائماً.</div>
+            </div>
+            <label class="switch" aria-label="تفعيل أو تعطيل الوضع الداكن">
+              <input type="checkbox" id="darkModeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
         <!-- Reminders Card -->
         <div class="card">
           <h2 class="section-title">تذكيرات الصلوات المخصصة</h2>
-          <p class="section-subtitle">اختر الصلوات والأوقات التي تناسبك، ثم فعّل تنبيهات الهاتف بضغطة واحدة.</p>
+          <p class="section-subtitle">اختر الصلوات والأوقات التي تناسبك، ثم فعّل التنبيهات.</p>
+          <div class="mosque-hint">اضبط الوقت حسب تقويم مسجدك؛ هذه التذكيرات للمتابعة والتذكير وليست أذاناً محسوباً.</div>
 
-          <div class="offline-notif-box">
+          <div class="offline-notif-box web-only">
             <p class="offline-notif-title">تنبيهات مضمونة خارج التطبيق وبدون إنترنت (iOS و Android)</p>
-            <p class="offline-notif-desc">أضف التذكيرات المختارة أدناه إلى تقويم هاتفك بضغطة واحدة ليصلك تنبيه يومي حتى عند إغلاق التطبيق، مع رابط مباشر لفتح التطبيق والتسجيل فوراً.</p>
+            <p class="offline-notif-desc">أضف التذكيرات المختارة أدناه إلى تقويم هاتفك بضغطة واحدة ليصلك تنبيه يومي حتى عند إغلاق التطبيق.</p>
             <button type="button" class="btn btn-primary" id="exportIcsBtn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>تفعيل تنبيهات الهاتف (.ics) — <span id="activeRemCountLabel">1 تذكير</span></span>
+              <span>تفعيل تنبيهات الهاتف (.ics) — <span id="activeRemCountLabel">0 تذكيرات</span></span>
             </button>
           </div>
 
@@ -1420,38 +1915,55 @@
 
           <div class="reminder-list" id="reminderListContainer"></div>
 
-          <div class="ios-banner">
+          <div class="ios-banner web-only">
             <strong>ملاحظة لمستخدمي آيفون (iOS):</strong>
             لتثبيت التطبيق على iPhone، افتح الرابط في Safari ثم اضغط على زر المشاركة ⬆️ واختر «إضافة إلى الشاشة الرئيسية». كما تعمل تنبيهات التقويم (.ics) أعلاه مباشرة على آيفون وأندرويد دون إنترنت.
           </div>
 
-          <div class="perm-row" style="margin-bottom:0;">
+          <!-- Web Notification Status Row -->
+          <div class="perm-row web-only" style="margin-bottom:0;">
             <span class="perm-status" id="notifPermStatus">إشعارات المتصفح: بانتظار التفعيل</span>
-            <button type="button" class="btn btn-outline btn-sm" id="testNotifBtn">تجربة إشعار</button>
+            <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnWeb">تجربة إشعار</button>
+          </div>
+
+          <!-- Native Notification Status Row -->
+          <div class="native-only">
+            <div class="perm-row" style="margin-bottom:0;">
+              <span class="perm-status" id="nativeNotifStatus">تنبيهات التطبيق: بانتظار التفعيل</span>
+              <button type="button" class="btn btn-outline btn-sm" id="testNotifBtnNative">تجربة إشعار</button>
+            </div>
+            <div class="perm-denied-box" id="nativePermDeniedBox">
+              <div>تم رفض إذن الإشعارات من إعدادات الهاتف. لتصلك تذكيرات الصلوات، فعّل الإشعارات للتطبيق من إعدادات جهازك.</div>
+              <button type="button" class="btn btn-outline btn-sm" id="openAppSettingsBtn">فتح إعدادات التطبيق</button>
+            </div>
           </div>
         </div>
 
         <!-- History & Week Management Card -->
         <div class="card">
           <h2 class="section-title">سجل الأسابيع وإدارة الأسبوع</h2>
-          <p class="section-subtitle">تُحفظ جميع الأسابيع تلقائياً على جهازك للعمل دون إنترنت.</p>
+          <p class="section-subtitle">يُنشأ أسبوعك الحالي تلقائياً مع بداية كل أسبوع جديد (السبت)، وتُحفظ الأسابيع السابقة هنا.</p>
 
-          <div class="btn-row-2">
-            <button type="button" class="btn btn-primary btn-sm" id="startNewWeekBtn">بدء أسبوع جديد</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" id="resetWeekBtn">تصفير الأسبوع الحالي</button>
-          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="startNewWeekBtn" style="width:100%;">التحقق من الأسبوع الحالي / الانتقال إليه</button>
 
           <div class="weeks-list" id="historyWeeksList"></div>
+
+          <div class="danger-zone-wrap">
+            <span class="danger-zone-note">إعادة تعيين درجات الأسبوع المعروض فقط:</span>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="resetWeekBtn">تصفير الأسبوع الحالي</button>
+          </div>
         </div>
 
         <!-- Backup & Restore Card -->
         <div class="card">
           <h2 class="section-title">النسخ الاحتياطي والاستعادة</h2>
-          <p class="section-subtitle">احتفظ بنسخة من سجلك عند تغيير الهاتف أو المتصفح.</p>
+          <p class="section-subtitle">احتفظ بنسخة من سجلك عند تغيير الهاتف أو إعادة تثبيت التطبيق.</p>
           <div class="btn-row-2">
             <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">تصدير نسخة احتياطية</button>
             <button type="button" class="btn btn-outline btn-sm" id="importJsonBtn">استعادة نسخة</button>
           </div>
+          <div class="backup-meta-row" id="lastBackupStatus">آخر نسخة احتياطية: لم يتم التصدير بعد</div>
+          <div class="backup-remind-box" id="backupRemindBox">تذكير لطيف: مرّت 4 أسابيع دون حفظ نسخة احتياطية — يُفضّل تصدير نسخة للاحتياط.</div>
           <input type="file" accept="application/json,.json" id="importJsonInput" class="hidden-input" />
         </div>
       </section>
@@ -1481,17 +1993,17 @@
       <h3 class="sheet-title" id="cellPickerTitle">تسجيل الصلاة</h3>
       <p class="sheet-sub" id="cellPickerSub"></p>
       <div class="picker-options" id="cellPickerOptions">
-        <button type="button" class="picker-opt-btn opt-5" data-pick="5">
-          <span>في وقتها / جماعة</span><span>5 نقاط</span>
+        <button type="button" class="picker-opt-btn opt-5" data-pick="5" id="pickerOpt5Btn">
+          <span id="pickerOpt5Label">في وقتها / جماعة</span><span>5 نقاط</span>
         </button>
-        <button type="button" class="picker-opt-btn opt-3" data-pick="3">
+        <button type="button" class="picker-opt-btn opt-3" data-pick="3" id="pickerOpt3Btn">
           <span>في وقتها منفرداً</span><span>3 نقاط</span>
         </button>
         <button type="button" class="picker-opt-btn opt-1" data-pick="1">
           <span>قضاءً بعد الوقت</span><span>1 نقطة</span>
         </button>
         <button type="button" class="picker-opt-btn opt-0" data-pick="0">
-          <span>فائتة</span><span>0 نقطة</span>
+          <span>لم تُسجّل</span><span>0 نقطة</span>
         </button>
         <button type="button" class="picker-opt-btn opt-clear" data-pick="clear">
           <span>مسح الاختيار</span><span>—</span>
@@ -1505,11 +2017,23 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <h3 class="sheet-title" id="weekSwitcherTitle">التنقل بين الأسابيع</h3>
-      <p class="sheet-sub">اختر أسبوعاً لاستعراضه أو ابدأ أسبوعاً جديداً.</p>
+      <p class="sheet-sub">اختر أسبوعاً لاستعراضه، أو عُد إلى الأسبوع الحالي.</p>
       <div class="weeks-list" id="modalWeeksList" style="margin-top:0; margin-bottom:14px;"></div>
       <div class="btn-row-2">
-        <button type="button" class="btn btn-primary btn-sm" id="modalNewWeekBtn">بدء أسبوع جديد</button>
-        <button type="button" class="btn btn-outline btn-sm" id="closeWeekSwitcherBtn">إغلاق</button>
+        <button type="button" class="btn btn-outline btn-sm" id="modalNewWeekBtn">الأسبوع الحالي</button>
+        <button type="button" class="btn btn-slate btn-sm" id="closeWeekSwitcherBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Gentle Future Day Confirmation (ج4) -->
+  <div class="overlay center-modal" id="futureDayConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="futureDayConfirmTitle">
+    <div class="sheet" style="padding-bottom: 18px;">
+      <h3 class="sheet-title" id="futureDayConfirmTitle">تسجيل ليوم قادم</h3>
+      <p class="sheet-sub" id="futureDayConfirmSub">أنت تسجّل صلاة ليوم لم يأتِ بعد. هل تريد المتابعة؟</p>
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-primary btn-sm" id="confirmFutureDayBtn">نعم، سجّل</button>
+        <button type="button" class="btn btn-outline btn-sm" id="cancelFutureDayBtn">إلغاء</button>
       </div>
     </div>
   </div>
@@ -1526,11 +2050,44 @@
     </div>
   </div>
 
+  <!-- Modal: Confirm Delete Week -->
+  <div class="overlay center-modal" id="deleteWeekConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="deleteWeekConfirmTitle">
+    <div class="sheet" style="padding-bottom: 18px;">
+      <h3 class="sheet-title" id="deleteWeekConfirmTitle">حذف الأسبوع؟</h3>
+      <p class="sheet-sub" id="deleteWeekConfirmSub">سيتم حذف هذا الأسبوع من السجل. يمكنك التراجع خلال 6 ثوانٍ بعد الحذف.</p>
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-danger-soft btn-sm" id="confirmDeleteWeekBtn">نعم، حذف الأسبوع</button>
+        <button type="button" class="btn btn-outline btn-sm" id="cancelDeleteWeekBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Import Backup -->
+  <div class="overlay center-modal" id="importConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="importConfirmTitle">
+    <div class="sheet" style="padding-bottom: 18px;">
+      <h3 class="sheet-title" id="importConfirmTitle">تأكيد استعادة النسخة الاحتياطية</h3>
+      <p class="sheet-sub">اختر طريقة تطبيق النسخة الواردة على بياناتك الحالية:</p>
+      <div class="import-summary-box" id="importSummaryText"></div>
+      <div class="btn-stack">
+        <button type="button" class="btn btn-primary btn-sm" id="confirmImportMergeBtn">دمج مع السجل الحالي (يُبقى الأحدث عند التعارض)</button>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="confirmImportReplaceBtn">استبدال السجل الحالي بالكامل</button>
+        <button type="button" class="btn btn-outline btn-sm" id="cancelImportBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Share Weekly Card Preview -->
   <div class="overlay center-modal" id="sharePreviewOverlay" role="dialog" aria-modal="true" aria-labelledby="sharePreviewTitle">
     <div class="sheet" style="padding-bottom: 18px;">
       <h3 class="sheet-title" id="sharePreviewTitle">بطاقة إنجاز الأسبوع</h3>
-      <p class="sheet-sub">جاهزة للحفظ والمشاركة عبر واتساب أو تيليجرام.</p>
+      <div class="share-privacy-notice">تتضمن سجل عبادتك — تأكد من الجهة قبل المشاركة.</div>
+      <div class="share-toggle-row">
+        <span>إخفاء الأرقام التفصيلية للصلوات</span>
+        <label class="switch" aria-label="إخفاء الأرقام التفصيلية في البطاقة">
+          <input type="checkbox" id="hideCardDetailsToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
       <img id="sharePreviewImg" class="share-preview-img" alt="بطاقة ملخص الصلوات الأسبوعية" />
       <div class="btn-row-2" style="margin-bottom: 8px;">
         <button type="button" class="btn btn-primary btn-sm" id="downloadCardBtn">حفظ الصورة (PNG)</button>
@@ -1540,26 +2097,54 @@
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+  <!-- Toast / Snackbar -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn">تراجع</button>
+  </div>
 
   <script>
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'weekly_prayer_tracker_v1';
+      const CURRENT_SCHEMA_VERSION = 3;
+      const NOTIF_CHANNEL_ID = 'prayer_reminders';
+      const NOTIF_SMALL_ICON = 'ic_stat_prayer';
 
       // Exact prayer names (no emojis)
       const PRAYERS = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
       // Exact days Saturday to Friday
       const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+      // Levantine Arabic Gregorian months
+      const LEVANTINE_MONTHS = [
+        'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
+        'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
+      ];
 
       const SCORE_META = {
         5: { short: 'جماعة', full: 'في وقتها / جماعة', cls: '5' },
         3: { short: 'منفرداً', full: 'في وقتها منفرداً', cls: '3' },
         1: { short: 'قضاء', full: 'قضاءً بعد الوقت', cls: '1' },
-        0: { short: 'فائتة', full: 'فائتة', cls: '0' }
+        0: { short: 'لم تُسجّل', full: 'لم تُسجّل', cls: '0' }
       };
+
+      function isCongregationDiffEnabled() {
+        return !state || !state.settings || state.settings.differentiateCongregation !== false;
+      }
+
+      function getScoreMeta(val) {
+        if (val === 5 && !isCongregationDiffEnabled()) {
+          return { short: 'في وقتها', full: 'في وقتها', cls: '5' };
+        }
+        return SCORE_META[val] || { short: '—', full: 'غير مسجلة', cls: '' };
+      }
+
+      // Prayer display name: Friday Dhuhr -> الجمعة/الظهر (ب5)
+      function getPrayerDisplayName(dayIdx, prayerIdx) {
+        if (dayIdx === 6 && prayerIdx === 1) return 'الجمعة/الظهر';
+        return PRAYERS[prayerIdx];
+      }
 
       const DEFAULT_TIMES = {
         0: '04:45',
@@ -1569,9 +2154,45 @@
         4: '19:35'
       };
 
-      // Convert numbers to Arabic-Indic numerals for week titles
-      function toArabicDigits(n) {
-        return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+      const VALID_SCORES = new Set([null, 0, 1, 3, 5]);
+      const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+      const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+      // Platform detection
+      function isNativePlatform() {
+        try {
+          return Boolean(
+            window.Capacitor &&
+            typeof window.Capacitor.isNativePlatform === 'function' &&
+            window.Capacitor.isNativePlatform()
+          );
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getCapacitorPlugin(name) {
+        try {
+          if (isNativePlatform() && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) {
+            return window.Capacitor.Plugins[name];
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      // Unified HTML/attribute sanitization (أ3)
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Normalize digits to Latin 0-9
+      function fmtNum(val) {
+        return String(val == null ? '' : val).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
       }
 
       // Compute Saturday of the week containing `date`
@@ -1583,8 +2204,9 @@
         return d;
       }
 
-      function getTodayDayIndex() {
-        return (new Date().getDay() + 1) % 7; // Sat=0..Fri=6
+      function getTodayDayIndex(date) {
+        const d = date || new Date();
+        return (d.getDay() + 1) % 7; // Sat=0..Fri=6
       }
 
       function toISODate(d) {
@@ -1599,20 +2221,84 @@
         return new Date(y, m - 1, d);
       }
 
+      function isValidISODate(str) {
+        if (typeof str !== 'string' || !ISO_DATE_RE.test(str)) return false;
+        const d = parseISODate(str);
+        return !isNaN(d.getTime()) && toISODate(d) === str;
+      }
+
+      function addDaysISO(iso, days) {
+        const d = parseISODate(iso);
+        d.setDate(d.getDate() + days);
+        return toISODate(d);
+      }
+
+      // Gregorian date range using Levantine Arabic month names and Latin digits
       function formatArabicDateRange(startISO) {
+        if (!isValidISODate(startISO)) return String(startISO || '');
+        const start = parseISODate(startISO);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        const sDay = start.getDate();
+        const sMonth = LEVANTINE_MONTHS[start.getMonth()];
+        const eDay = end.getDate();
+        const eMonth = LEVANTINE_MONTHS[end.getMonth()];
+        const eYear = end.getFullYear();
+        if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
+          return `${sDay} – ${eDay} ${eMonth} ${eYear}`;
+        }
+        return `${sDay} ${sMonth} – ${eDay} ${eMonth} ${eYear}`;
+      }
+
+      function formatArabicSingleDate(isoOrDate) {
         try {
-          const start = parseISODate(startISO);
-          const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
-          const fmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short' });
-          const yearFmt = new Intl.DateTimeFormat('ar-EG', { year: 'numeric' });
-          return `${fmt.format(start)} – ${fmt.format(end)} ${yearFmt.format(end)}`;
+          const d = typeof isoOrDate === 'string' ? new Date(isoOrDate) : isoOrDate;
+          if (isNaN(d.getTime())) return '';
+          return `${fmtNum(d.getDate())} ${LEVANTINE_MONTHS[d.getMonth()]} ${fmtNum(d.getFullYear())}`;
         } catch (_) {
-          return startISO;
+          return '';
         }
       }
 
+      // Check if (week, dayIdx) is strictly after today (ج4)
+      function isFutureDay(week, dayIdx, nowDate) {
+        const now = nowDate || new Date();
+        const todayISO = toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+        const targetISO = addDaysISO(week.startDate, dayIdx);
+        return targetISO > todayISO;
+      }
+
+      // Compute "حتى الآن" stats for current calendar week (ج3):
+      // Past days count full 5 prayers (25 pts/day); today counts ONLY logged prayers so morning % doesn't drop; future days excluded.
+      function computeSoFarStats(week, nowDate) {
+        const now = nowDate || new Date();
+        const thisSatISO = getCurrentCalendarWeekISO(now);
+        if (week.startDate !== thisSatISO) return null;
+        const todayIdx = getTodayDayIndex(now);
+        let points = 0;
+        let maxPoints = 0;
+
+        for (let d = 0; d <= todayIdx; d++) {
+          const row = week.scores[d];
+          if (d < todayIdx) {
+            maxPoints += 25;
+            for (let p = 0; p < 5; p++) {
+              if (typeof row[p] === 'number') points += row[p];
+            }
+          } else {
+            // Today: count only logged prayers
+            for (let p = 0; p < 5; p++) {
+              if (typeof row[p] === 'number') {
+                points += row[p];
+                maxPoints += 5;
+              }
+            }
+          }
+        }
+        const pct = maxPoints > 0 ? Math.round((points / maxPoints) * 100) : null;
+        return { points, maxPoints, pct };
+      }
+
       function createEmptyMatrix() {
-        // 7 days x 5 prayers, initialized to null
         return Array.from({ length: 7 }, () => Array(5).fill(null));
       }
 
@@ -1620,9 +2306,10 @@
         return {
           id: 'wk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           number: number,
-          title: `الأسبوع ${toArabicDigits(number)}`,
+          title: `الأسبوع ${fmtNum(number)}`,
           startDate: startISO,
-          scores: createEmptyMatrix()
+          scores: createEmptyMatrix(),
+          updatedAt: Date.now()
         };
       }
 
@@ -1632,15 +2319,219 @@
           name: name,
           enabled: false,
           time: DEFAULT_TIMES[idx],
-          message: `حان الآن وقت صلاة ${name} — بادر إلى الدرجات الخمس`
+          message: `تذكير بصلاة ${name} — الصلاة على وقتها`
         }));
         return {
           prayers,
           evening: {
-            enabled: true,
+            enabled: false, // Disabled by default (أ6)
             time: '21:30',
             message: 'تذكير هادئ: راجع تسجيل صلوات يومك قبل النوم'
           }
+        };
+      }
+
+      // Clean state.lastFired to keep only the last 3 days (أ6)
+      function cleanLastFired(lastFiredObj, nowDate) {
+        const result = {};
+        if (!lastFiredObj || typeof lastFiredObj !== 'object') return result;
+        const now = nowDate || new Date();
+        const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3);
+        const cutoffISO = toISODate(cutoff);
+        Object.keys(lastFiredObj).forEach(k => {
+          const datePart = k.slice(0, 10);
+          if (ISO_DATE_RE.test(datePart) && datePart >= cutoffISO) {
+            result[k] = Boolean(lastFiredObj[k]);
+          }
+        });
+        return result;
+      }
+
+      // Schema migration (أ11): ensures backward compatibility with v1/unversioned backups
+      function migrate(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object') return rawObj;
+        const copy = JSON.parse(JSON.stringify(rawObj));
+        const version = Number(copy.schemaVersion || 1);
+
+        if (version < 2) {
+          // v1 -> v2: ensure schemaVersion, updatedAt on weeks, preserve existing reminder settings
+          if (Array.isArray(copy.weeks)) {
+            copy.weeks.forEach(wk => {
+              if (wk && typeof wk === 'object') {
+                if (typeof wk.updatedAt !== 'number') {
+                  wk.updatedAt = 0;
+                }
+              }
+            });
+          }
+          copy.schemaVersion = 2;
+        }
+        if (Number(copy.schemaVersion || 2) < 3) {
+          // v2 -> v3: add settings.differentiateCongregation (default true) & support 'x' score
+          if (!copy.settings || typeof copy.settings !== 'object') {
+            copy.settings = { differentiateCongregation: true };
+          } else if (typeof copy.settings.differentiateCongregation !== 'boolean') {
+            copy.settings.differentiateCongregation = true;
+          }
+          copy.schemaVersion = 3;
+        }
+        return copy;
+      }
+
+      // Strict validation & normalization for loadState and import (أ2)
+      function validateAndNormalizeState(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object') {
+          return { ok: false, error: 'بيانات الملف فارغة أو غير صالحة.' };
+        }
+        const migrated = migrate(rawObj);
+
+        if (!Array.isArray(migrated.weeks) || migrated.weeks.length === 0) {
+          return { ok: false, error: 'الملف لا يحتوي على قائمة أسابيع صالحة.' };
+        }
+
+        const normalizedWeeks = [];
+        for (let i = 0; i < migrated.weeks.length; i++) {
+          const wk = migrated.weeks[i];
+          if (!wk || typeof wk !== 'object') {
+            return { ok: false, error: 'أحد الأسابيع في الملف غير صالح.' };
+          }
+          if (typeof wk.id !== 'string' || !wk.id.trim()) {
+            return { ok: false, error: 'أحد الأسابيع يفتقد المعرّف (id).' };
+          }
+          const num = Number(wk.number);
+          if (!Number.isInteger(num) || num < 1) {
+            return { ok: false, error: 'رقم أحد الأسابيع غير صحيح.' };
+          }
+          if (!isValidISODate(wk.startDate)) {
+            return { ok: false, error: 'تاريخ بداية أحد الأسابيع غير صالح (المتوقع YYYY-MM-DD).' };
+          }
+          if (!Array.isArray(wk.scores) || wk.scores.length !== 7) {
+            return { ok: false, error: 'مصفوفة درجات أحد الأسابيع لا تحتوي على 7 أيام.' };
+          }
+          const cleanScores = [];
+          for (let d = 0; d < 7; d++) {
+            const row = wk.scores[d];
+            if (!Array.isArray(row) || row.length !== 5) {
+              return { ok: false, error: 'صف درجات أحد الأيام لا يحتوي على 5 صلوات.' };
+            }
+            const cleanRow = [];
+            for (let p = 0; p < 5; p++) {
+              const rawV = row[p];
+              const v = rawV === 'x' ? null : rawV;
+              if (!VALID_SCORES.has(v)) {
+                return { ok: false, error: 'توجد قيمة درجة غير صالحة في جدول الصلوات.' };
+              }
+              cleanRow.push(v);
+            }
+            cleanScores.push(cleanRow);
+          }
+
+          const titleValid = typeof wk.title === 'string' && wk.title.trim().length > 0;
+          normalizedWeeks.push({
+            id: wk.id.trim(),
+            number: num,
+            title: titleValid ? wk.title.trim() : `الأسبوع ${fmtNum(num)}`,
+            startDate: wk.startDate,
+            scores: cleanScores,
+            updatedAt: typeof wk.updatedAt === 'number' && isFinite(wk.updatedAt) ? wk.updatedAt : 0
+          });
+        }
+
+        // Deduplicate by id (keep last occurrence) and sort by startDate ascending
+        const byId = new Map();
+        normalizedWeeks.forEach(wk => byId.set(wk.id, wk));
+        const dedupedWeeks = Array.from(byId.values()).sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+        // Validate & normalize reminders
+        const defRem = createDefaultReminders();
+        let cleanReminders = defRem;
+        if (migrated.reminders !== undefined) {
+          if (!migrated.reminders || typeof migrated.reminders !== 'object') {
+            return { ok: false, error: 'بنية التذكيرات في الملف غير صالحة.' };
+          }
+          if (!Array.isArray(migrated.reminders.prayers) || migrated.reminders.prayers.length !== 5) {
+            return { ok: false, error: 'قائمة تذكيرات الصلوات يجب أن تحتوي على 5 عناصر.' };
+          }
+          const cleanPrayers = [];
+          for (let i = 0; i < 5; i++) {
+            const pr = migrated.reminders.prayers[i];
+            if (!pr || typeof pr !== 'object') {
+              return { ok: false, error: 'أحد عناصر تذكيرات الصلوات غير صالح.' };
+            }
+            const key = typeof pr.key === 'string' && pr.key.trim() ? pr.key.trim() : 'p' + i;
+            const name = typeof pr.name === 'string' && pr.name.trim() ? pr.name.trim() : PRAYERS[i];
+            const enabled = Boolean(pr.enabled);
+            const time = typeof pr.time === 'string' && TIME_RE.test(pr.time) ? pr.time : null;
+            if (!time) {
+              return { ok: false, error: `صيغة وقت تذكير ${name} غير صالحة (المتوقع HH:MM).` };
+            }
+            const message = typeof pr.message === 'string' ? pr.message : defRem.prayers[i].message;
+            cleanPrayers.push({ key, name, enabled, time, message });
+          }
+          const evIn = migrated.reminders.evening;
+          let cleanEvening = defRem.evening;
+          if (evIn !== undefined) {
+            if (!evIn || typeof evIn !== 'object') {
+              return { ok: false, error: 'بيانات التذكير المسائي غير صالحة.' };
+            }
+            const evTime = typeof evIn.time === 'string' && TIME_RE.test(evIn.time) ? evIn.time : null;
+            if (!evTime) {
+              return { ok: false, error: 'صيغة وقت التذكير المسائي غير صالحة (المتوقع HH:MM).' };
+            }
+            cleanEvening = {
+              enabled: Boolean(evIn.enabled),
+              time: evTime,
+              message: typeof evIn.message === 'string' ? evIn.message : defRem.evening.message
+            };
+          }
+          cleanReminders = { prayers: cleanPrayers, evening: cleanEvening };
+        }
+
+        const hasCurrent = typeof migrated.currentWeekId === 'string' &&
+          dedupedWeeks.some(w => w.id === migrated.currentWeekId);
+        const currentWeekId = hasCurrent
+          ? migrated.currentWeekId
+          : dedupedWeeks[dedupedWeeks.length - 1].id;
+
+        const diffCong = migrated.settings && typeof migrated.settings.differentiateCongregation === 'boolean'
+          ? migrated.settings.differentiateCongregation
+          : true;
+        const darkMode = migrated.settings && typeof migrated.settings.darkMode === 'boolean'
+          ? migrated.settings.darkMode
+          : false;
+
+        return {
+          ok: true,
+          state: {
+            schemaVersion: CURRENT_SCHEMA_VERSION,
+            weeks: dedupedWeeks,
+            currentWeekId,
+            reminders: cleanReminders,
+            settings: {
+              differentiateCongregation: diffCong,
+              darkMode: darkMode
+            },
+            lastFired: cleanLastFired(migrated.lastFired),
+            nudgeDismissed: Boolean(migrated.nudgeDismissed),
+            lastBackupAt: typeof migrated.lastBackupAt === 'string' ? migrated.lastBackupAt : null
+          }
+        };
+      }
+
+      function createFreshState() {
+        const firstWeek = createWeek(1, toISODate(getSaturdayOfWeek(new Date())));
+        return {
+          schemaVersion: CURRENT_SCHEMA_VERSION,
+          weeks: [firstWeek],
+          currentWeekId: firstWeek.id,
+          reminders: createDefaultReminders(),
+          settings: {
+            differentiateCongregation: true,
+            darkMode: false
+          },
+          lastFired: {},
+          nudgeDismissed: false,
+          lastBackupAt: null
         };
       }
 
@@ -1649,30 +2540,21 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.weeks) && parsed.weeks.length > 0) {
-              if (!parsed.reminders || !Array.isArray(parsed.reminders.prayers)) {
-                parsed.reminders = createDefaultReminders();
-              }
-              if (!parsed.currentWeekId || !parsed.weeks.some(w => w.id === parsed.currentWeekId)) {
-                parsed.currentWeekId = parsed.weeks[parsed.weeks.length - 1].id;
-              }
-              return parsed;
+            const validated = validateAndNormalizeState(parsed);
+            if (validated.ok) {
+              return validated.state;
             }
           }
         } catch (_) {
-          // Safe fallback when storage is unavailable
+          // Safe fallback when storage is unavailable or corrupted
         }
-        const firstWeek = createWeek(1, toISODate(getSaturdayOfWeek(new Date())));
-        return {
-          weeks: [firstWeek],
-          currentWeekId: firstWeek.id,
-          reminders: createDefaultReminders(),
-          lastFired: {}
-        };
+        return createFreshState();
       }
 
       function saveState() {
         try {
+          state.schemaVersion = CURRENT_SCHEMA_VERSION;
+          state.lastFired = cleanLastFired(state.lastFired);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_) {
           // Ignore quota or sandboxed storage errors gracefully
@@ -1686,19 +2568,64 @@
       let lastShareDataUrl = null;
       let lastShareBlob = null;
       let toastTimer = null;
+      let undoCallback = null;
+      let pendingImportState = null;
+      let pendingDeleteWeekId = null;
+      let overlayStack = [];
+      let overlayReturnFocus = new Map();
+      let confirmedFutureDays = new Set(); // ISO dates confirmed in this session (ج4)
+      let pendingFutureAction = null;
+      let nativeNotifChannelReady = false;
+      let nativePermState = 'prompt';
 
       function getCurrentWeek() {
         return state.weeks.find(w => w.id === state.currentWeekId) || state.weeks[state.weeks.length - 1];
       }
 
-      // Exact Mathematical Logic
+      function getCurrentCalendarWeekISO(nowDate) {
+        return toISODate(getSaturdayOfWeek(nowDate || new Date()));
+      }
+
+      function resetSelectedDayForCurrentWeek() {
+        const week = getCurrentWeek();
+        const thisSatISO = getCurrentCalendarWeekISO();
+        selectedDayIndex = (week && week.startDate === thisSatISO) ? getTodayDayIndex() : 0;
+      }
+
+      // Auto-create current calendar week on boot & visibilitychange (أ5)
+      function ensureCurrentCalendarWeek(showNotice) {
+        const thisSatISO = getCurrentCalendarWeekISO();
+        const existing = state.weeks.find(w => w.startDate === thisSatISO);
+        if (!existing) {
+          const maxNum = state.weeks.reduce((m, w) => Math.max(m, w.number || 0), 0);
+          const newWk = createWeek(maxNum + 1, thisSatISO);
+          state.weeks.push(newWk);
+          state.weeks.sort((a, b) => a.startDate.localeCompare(b.startDate));
+          state.currentWeekId = newWk.id;
+          selectedDayIndex = getTodayDayIndex();
+          saveState();
+          if (showNotice) {
+            showToast(`تم إنشاء ${newWk.title} تلقائياً لهذا الأسبوع`);
+          }
+          return true;
+        }
+        return false;
+      }
+
+      // Exact Mathematical Logic (175 / 35 / 25)
       function computeWeekStats(week) {
         let totalPoints = 0;
         let completedCount = 0; // count of prayers with score > 0
         const dailyTotals = Array(7).fill(0);
+        const dailyOnTimeCount = Array(7).fill(0);
+        const dailyQadaCount = Array(7).fill(0);
+        const dailyCompleted = Array(7).fill(0);
+        const dailyCompletionRate = Array(7).fill(0);
+        const dailyMax = Array(7).fill(25);
         const dailyPerf = Array(7).fill(0);
         const dailyOnTimeComplete = Array(7).fill(false);
         const prayerTotals = Array(5).fill(0);
+        const prayerMax = Array(5).fill(35);
 
         for (let d = 0; d < 7; d++) {
           let allOnTime = true;
@@ -1708,129 +2635,258 @@
               totalPoints += val;
               dailyTotals[d] += val;
               prayerTotals[p] += val;
-              if (val > 0) completedCount++;
+              if (val > 0) {
+                completedCount++;
+                dailyCompleted[d]++;
+                if (val >= 3) dailyOnTimeCount[d]++;
+                else if (val === 1) dailyQadaCount[d]++;
+              }
               if (val < 3) allOnTime = false;
             } else {
               allOnTime = false;
             }
           }
+          // On-time (3 or 5) = 1.0, Qada (1) = 0.5, 0/null = 0
+          const dailyWeighted = dailyOnTimeCount[d] + (dailyQadaCount[d] * 0.5);
+          dailyCompletionRate[d] = Math.round((dailyWeighted / 5) * 100);
           dailyPerf[d] = Math.round((dailyTotals[d] / 25) * 100);
           dailyOnTimeComplete[d] = allOnTime;
         }
 
+        const maxPoints = 175;
+        const countableSlots = 35;
         const completionRate = Math.round((completedCount / 35) * 100);
         const performanceLevel = Math.round((totalPoints / 175) * 100);
 
         return {
           totalPoints,
+          maxPoints,
+          countableSlots,
           completedCount,
           completionRate,
           performanceLevel,
           dailyTotals,
+          dailyOnTimeCount,
+          dailyQadaCount,
+          dailyCompleted,
+          dailyCompletionRate,
+          dailyMax,
           dailyPerf,
           dailyOnTimeComplete,
-          prayerTotals
+          prayerTotals,
+          prayerMax
         };
       }
 
       function isDayCompleteOnTime(week, dayIdx) {
         for (let p = 0; p < 5; p++) {
           const v = week.scores[dayIdx][p];
-          if (v === null || v < 3) return false;
+          if (v === null || typeof v !== 'number' || v < 3) return false;
         }
         return true;
       }
 
-      // Consecutive logged days without any missed (0) prayer across all weeks
-      function computeStreak() {
-        const dayRecords = [];
-        const sortedWeeks = [...state.weeks].sort((a, b) => a.startDate.localeCompare(b.startDate));
-        for (const wk of sortedWeeks) {
+      function fmtPct(val) {
+        return val === null ? '—' : `${fmtNum(val)}%`;
+      }
+
+      // Rewritten streak calculation backwards from `today` (أ4)
+      function computeStreak(todayInput) {
+        const today = todayInput ? new Date(todayInput.getFullYear(), todayInput.getMonth(), todayInput.getDate()) : (() => {
+          const n = new Date();
+          return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        })();
+        const todayISO = toISODate(today);
+
+        // Build map of ISO date -> 5-prayer row across all weeks
+        const dayMap = new Map();
+        let earliestISO = null;
+        for (const wk of state.weeks) {
+          if (!earliestISO || wk.startDate < earliestISO) earliestISO = wk.startDate;
           for (let d = 0; d < 7; d++) {
-            const row = wk.scores[d];
-            const hasAny = row.some(v => v !== null);
-            const hasMissed = row.some(v => v === 0);
-            dayRecords.push({ hasAny, hasMissed });
+            const iso = addDaysISO(wk.startDate, d);
+            dayMap.set(iso, wk.scores[d]);
           }
         }
-        // Find last logged day index
-        let lastIdx = -1;
-        for (let i = dayRecords.length - 1; i >= 0; i--) {
-          if (dayRecords[i].hasAny) {
-            lastIdx = i;
-            break;
+        if (!earliestISO) return 0;
+
+        function classifyRow(row) {
+          if (!row) return 'gap';
+          let countable = 0;
+          let loggedCountable = 0;
+          let hasMissed = false;
+          for (let p = 0; p < 5; p++) {
+            const v = row[p];
+            if (v === 'x') continue; // Excused slot (ready for ب3)
+            countable++;
+            if (v === 0) hasMissed = true;
+            if (v !== null) loggedCountable++;
           }
+          if (countable === 0) return 'excused';
+          if (hasMissed) return 'missed';
+          if (loggedCountable === countable) return 'complete';
+          return 'incomplete';
         }
-        if (lastIdx === -1) return 0;
 
         let streak = 0;
-        for (let i = lastIdx; i >= 0; i--) {
-          if (!dayRecords[i].hasAny || dayRecords[i].hasMissed) break;
-          streak++;
+        const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        // Evaluate today first
+        const todayStatus = classifyRow(dayMap.get(todayISO));
+        if (todayStatus === 'missed') return 0;
+        if (todayStatus === 'complete') streak++;
+        // If today is incomplete, excused, or gap -> neither counts nor breaks streak
+
+        // Walk backwards from yesterday
+        cursor.setDate(cursor.getDate() - 1);
+        while (toISODate(cursor) >= earliestISO) {
+          const iso = toISODate(cursor);
+          const status = classifyRow(dayMap.get(iso));
+          if (status === 'complete') {
+            streak++;
+          } else if (status === 'excused') {
+            // Excused day neither breaks nor increments streak
+          } else {
+            // gap, missed, or incomplete breaks the streak
+            break;
+          }
+          cursor.setDate(cursor.getDate() - 1);
         }
+
         return streak;
       }
 
       function formatArabicDays(count) {
+        const c = fmtNum(count);
         if (count === 0) return '0 أيام';
         if (count === 1) return 'يوم واحد';
         if (count === 2) return 'يومان';
-        if (count >= 3 && count <= 10) return `${count} أيام`;
-        return `${count} يوماً`;
+        if (count >= 3 && count <= 10) return `${c} أيام`;
+        return `${c} يوماً`;
       }
 
-      // Toast helper
-      function showToast(msg, isCelebrate) {
+      // Toast / Snackbar helper (supports optional Undo action)
+      function showToast(msg, options) {
         const el = document.getElementById('toastEl');
-        el.textContent = msg;
-        el.classList.toggle('celebrate', Boolean(isCelebrate));
+        const msgEl = document.getElementById('toastMsg');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        const opts = typeof options === 'boolean' ? { celebrate: options } : (options || {});
+
+        msgEl.textContent = msg;
+        el.classList.toggle('celebrate', Boolean(opts.celebrate));
+        if (typeof opts.onUndo === 'function') {
+          undoCallback = opts.onUndo;
+          el.classList.add('has-action');
+          undoBtn.textContent = opts.undoLabel || 'تراجع';
+        } else {
+          undoCallback = null;
+          el.classList.remove('has-action');
+        }
+
         el.classList.add('show');
         clearTimeout(toastTimer);
+        const duration = opts.duration || (opts.onUndo ? 6000 : (opts.celebrate ? 3800 : 2500));
         toastTimer = setTimeout(() => {
-          el.classList.remove('show');
-        }, isCelebrate ? 3800 : 2500);
+          el.classList.remove('show', 'has-action');
+          undoCallback = null;
+        }, duration);
       }
 
-      // Update a prayer score with celebration check
-      function setPrayerScore(dayIdx, prayerIdx, newVal) {
-        const week = getCurrentWeek();
+      function applyScoreChange(week, dayIdx, prayerIdx, nextVal) {
         const wasComplete = isDayCompleteOnTime(week, dayIdx);
-        const currentVal = week.scores[dayIdx][prayerIdx];
-        week.scores[dayIdx][prayerIdx] = (currentVal === newVal) ? null : newVal;
+        const prevVal = week.scores[dayIdx][prayerIdx];
+        week.scores[dayIdx][prayerIdx] = nextVal;
+        week.updatedAt = Date.now();
         saveState();
         renderAll();
 
+        // Undo snackbar for clearing a cell (ج5)
+        if (prevVal !== null && nextVal === null) {
+          const weekIdSnap = week.id;
+          showToast('تم مسح الدرجة', {
+            duration: 6000,
+            onUndo: () => {
+              const targetWk = state.weeks.find(w => w.id === weekIdSnap);
+              if (targetWk) {
+                targetWk.scores[dayIdx][prayerIdx] = prevVal;
+                targetWk.updatedAt = Date.now();
+                saveState();
+                renderAll();
+                showToast('تم التراجع عن مسح الدرجة');
+              }
+            }
+          });
+          return;
+        }
+
         const isNowComplete = isDayCompleteOnTime(week, dayIdx);
         if (!wasComplete && isNowComplete) {
-          showToast('أتممت صلوات يومك في وقتها، بارك الله في وقتك', true);
+          showToast('أتممت صلوات يومك في وقتها، بارك الله في وقتك', { celebrate: true });
         }
+      }
+
+      function guardFutureDay(week, dayIdx, nextVal, proceedFn) {
+        if (nextVal !== null && isFutureDay(week, dayIdx)) {
+          const targetISO = addDaysISO(week.startDate, dayIdx);
+          if (!confirmedFutureDays.has(targetISO)) {
+            pendingFutureAction = () => {
+              confirmedFutureDays.add(targetISO);
+              proceedFn();
+            };
+            document.getElementById('futureDayConfirmTitle').textContent = `تسجيل ليوم ${DAYS[dayIdx]} القادم`;
+            document.getElementById('futureDayConfirmSub').textContent =
+              `يوم ${DAYS[dayIdx]} (${formatArabicSingleDate(parseISODate(targetISO))}) لم يأتِ بعد. هل تريد التسجيل فيه؟`;
+            openOverlay('futureDayConfirmOverlay');
+            return;
+          }
+        }
+        proceedFn();
+      }
+
+      // Update a prayer score with future-day gentle confirmation & celebration check
+      function setPrayerScore(dayIdx, prayerIdx, newVal) {
+        const week = getCurrentWeek();
+        const currentVal = week.scores[dayIdx][prayerIdx];
+        const nextVal = (currentVal === newVal) ? null : newVal;
+        guardFutureDay(week, dayIdx, nextVal, () => applyScoreChange(week, dayIdx, prayerIdx, nextVal));
       }
 
       function setPrayerScoreDirect(dayIdx, prayerIdx, newVal) {
         const week = getCurrentWeek();
-        const wasComplete = isDayCompleteOnTime(week, dayIdx);
-        week.scores[dayIdx][prayerIdx] = newVal;
-        saveState();
-        renderAll();
+        guardFutureDay(week, dayIdx, newVal, () => applyScoreChange(week, dayIdx, prayerIdx, newVal));
+      }
 
-        const isNowComplete = isDayCompleteOnTime(week, dayIdx);
-        if (!wasComplete && isNowComplete) {
-          showToast('أتممت صلوات يومك في وقتها، بارك الله في وقتك', true);
-        }
+      // Render Past Week Banner (أ5)
+      function renderPastWeekBanner(week) {
+        const banner = document.getElementById('pastWeekBanner');
+        const thisSatISO = getCurrentCalendarWeekISO();
+        const isPast = week.startDate < thisSatISO;
+        banner.classList.toggle('show', isPast);
       }
 
       // Render Header
       function renderHeader(week, stats) {
         document.getElementById('headerWeekTitle').textContent = week.title;
         document.getElementById('headerDateRange').textContent = formatArabicDateRange(week.startDate);
-        document.getElementById('metricPoints').textContent = `${stats.totalPoints} / 175`;
-        document.getElementById('metricCompletion').textContent = `${stats.completionRate}%`;
-        document.getElementById('metricPerformance').textContent = `${stats.performanceLevel}%`;
+        document.getElementById('metricPoints').textContent = `${fmtNum(stats.totalPoints)} / ${fmtNum(stats.maxPoints)}`;
+        document.getElementById('metricCompletion').textContent = fmtPct(stats.completionRate);
+        document.getElementById('metricCompletionCount').textContent = `${fmtNum(stats.completedCount)}/${fmtNum(stats.countableSlots)}`;
+        document.getElementById('metricPerformance').textContent = fmtPct(stats.performanceLevel);
+
+        // "حتى الآن" badge for current calendar week (ج3)
+        const soFarPill = document.getElementById('soFarPill');
+        const soFar = computeSoFarStats(week);
+        if (soFar && soFar.pct !== null) {
+          soFarPill.textContent = `حتى الآن: ${fmtNum(soFar.pct)}% (${fmtNum(soFar.points)}/${fmtNum(soFar.maxPoints)})`;
+          soFarPill.classList.add('show');
+        } else {
+          soFarPill.classList.remove('show');
+        }
 
         const streak = computeStreak();
         document.getElementById('streakText').textContent = `سلسلة الالتزام: ${formatArabicDays(streak)}`;
 
-        const pct = Math.min(100, Math.max(0, (stats.totalPoints / 175) * 100));
+        const pct = stats.maxPoints > 0 ? Math.min(100, Math.max(0, (stats.totalPoints / stats.maxPoints) * 100)) : 0;
         const fill = document.getElementById('progressBarFill');
         const track = document.getElementById('progressBarTrack');
         fill.style.width = pct.toFixed(1) + '%';
@@ -1846,7 +2902,7 @@
       // Render Tab 1: Today
       function renderTodayTab(week, stats) {
         const todayRealIdx = getTodayDayIndex();
-        const isCurrentCalendarWeek = week.startDate === toISODate(getSaturdayOfWeek(new Date()));
+        const isCurrentCalendarWeek = week.startDate === getCurrentCalendarWeekISO();
 
         // Day pills
         const pillsEl = document.getElementById('dayPillsContainer');
@@ -1860,10 +2916,10 @@
               class="day-pill ${isSelected ? 'selected' : ''} ${isToday ? 'today-mark' : ''} ${isComplete ? 'day-complete' : ''}"
               data-day-idx="${idx}"
               aria-pressed="${isSelected}">
-              <span class="day-pill-name">${dayName}</span>
+              <span class="day-pill-name">${esc(dayName)}</span>
               <span class="day-pill-sub">
                 ${isComplete ? '<span class="day-complete-star" aria-label="مكتمل في وقته">✓</span>' : ''}
-                <span>${dayPts}</span>
+                <span>${esc(fmtNum(dayPts))}</span>
               </span>
             </button>
           `;
@@ -1872,23 +2928,29 @@
         // Prayer cards
         const cardsEl = document.getElementById('prayerCardsContainer');
         const dayScores = week.scores[selectedDayIndex];
-        cardsEl.innerHTML = PRAYERS.map((prayerName, pIdx) => {
+        const diffCong = isCongregationDiffEnabled();
+        const scoreChoices = diffCong ? [5, 3, 1, 0] : [5, 1, 0];
+
+        cardsEl.innerHTML = PRAYERS.map((_, pIdx) => {
+          const displayName = getPrayerDisplayName(selectedDayIndex, pIdx);
           const val = dayScores[pIdx];
           const stateCls = val !== null ? `state-${val}` : '';
+          const meta = val !== null ? getScoreMeta(val) : null;
           const statusChip = val !== null
-            ? `<span class="prayer-status-chip s${val}">${SCORE_META[val].full}</span>`
-            : `<span class="prayer-status-chip">لم تُسجَّل</span>`;
+            ? `<span class="prayer-status-chip s${esc(val)}">${esc(meta.full)}</span>`
+            : `<span class="prayer-status-chip">بانتظار التسجيل</span>`;
 
-          const buttonsHtml = [5, 3, 1, 0].map(scoreVal => {
+          const buttonsHtml = scoreChoices.map(scoreVal => {
             const activeCls = val === scoreVal ? `active-${scoreVal}` : '';
+            const sm = getScoreMeta(scoreVal);
             return `
               <button type="button"
                 class="score-btn ${activeCls}"
                 data-prayer-idx="${pIdx}"
                 data-score="${scoreVal}"
                 aria-pressed="${val === scoreVal}">
-                <span class="score-btn-num">${scoreVal}</span>
-                <span class="score-btn-lbl">${SCORE_META[scoreVal].short}</span>
+                <span class="score-btn-num">${esc(fmtNum(scoreVal))}</span>
+                <span class="score-btn-lbl">${esc(sm.short)}</span>
               </button>
             `;
           }).join('');
@@ -1896,17 +2958,25 @@
           return `
             <article class="prayer-card ${stateCls}">
               <div class="prayer-card-head">
-                <span class="prayer-name">${prayerName}</span>
+                <span class="prayer-name">${esc(displayName)}</span>
                 ${statusChip}
               </div>
-              <div class="score-btn-group">${buttonsHtml}</div>
+              <div class="score-btn-group ${diffCong ? '' : 'cols-3'}">${buttonsHtml}</div>
             </article>
           `;
         }).join('');
 
-        // Daily summary
-        document.getElementById('dailyTotalValue').textContent = `${stats.dailyTotals[selectedDayIndex]} / 25`;
-        document.getElementById('dailyPerfValue').textContent = `${stats.dailyPerf[selectedDayIndex]}%`;
+        // Daily summary (prominent daily completion affected by Qada + secondary points & commitment)
+        const dcPct = fmtNum(stats.dailyCompletionRate[selectedDayIndex]);
+        const onTimeCnt = stats.dailyOnTimeCount[selectedDayIndex];
+        const qadaCnt = stats.dailyQadaCount[selectedDayIndex];
+        const subText = qadaCnt > 0
+          ? `(${fmtNum(onTimeCnt)} في وقتها · ${fmtNum(qadaCnt)} قضاء)`
+          : `(${fmtNum(onTimeCnt)}/5)`;
+        document.getElementById('dailyCompletionValue').innerHTML =
+          `${esc(dcPct)}% <span class="daily-completion-sub">${esc(subText)}</span>`;
+        document.getElementById('dailyTotalValue').textContent = `${fmtNum(stats.dailyTotals[selectedDayIndex])} / ${fmtNum(stats.dailyMax[selectedDayIndex])}`;
+        document.getElementById('dailyPerfValue').textContent = fmtPct(stats.dailyPerf[selectedDayIndex]);
         document.getElementById('dailyCompleteBanner').style.display =
           stats.dailyOnTimeComplete[selectedDayIndex] ? 'flex' : 'none';
       }
@@ -1918,34 +2988,39 @@
           <thead>
             <tr>
               <th class="col-prayer">الصلاة</th>
-              ${DAYS.map(d => `<th>${d}</th>`).join('')}
+              ${DAYS.map(d => `<th>${esc(d)}</th>`).join('')}
               <th class="col-total">مجموع الصلاة</th>
             </tr>
           </thead>
         `;
 
         const bodyRows = PRAYERS.map((prayerName, pIdx) => {
-          const cells = DAYS.map((_, dIdx) => {
+          const cells = DAYS.map((dayName, dIdx) => {
             const val = week.scores[dIdx][pIdx];
             const cls = val !== null ? `v${val}` : '';
-            const label = val !== null ? String(val) : '—';
+            const label = val !== null ? fmtNum(val) : '—';
+            const pDisplay = getPrayerDisplayName(dIdx, pIdx);
+            const ariaDesc = `${pDisplay} يوم ${dayName}: ${val !== null ? getScoreMeta(val).full : 'غير مسجلة'}`;
+            const isFriDhuhr = dIdx === 6 && pIdx === 1;
             return `
-              <td>
+              <td class="${isFriDhuhr ? 'fri-dhuhr-cell' : ''}">
+                ${isFriDhuhr ? '<span class="fri-dhuhr-label">الجمعة/الظهر</span>' : ''}
                 <button type="button"
                   class="matrix-cell-btn ${cls}"
                   data-m-day="${dIdx}"
                   data-m-prayer="${pIdx}"
-                  aria-label="${prayerName} يوم ${DAYS[dIdx]}: ${val !== null ? SCORE_META[val].full : 'غير مسجلة'}">
-                  ${label}
+                  title="${esc(ariaDesc)}"
+                  aria-label="${esc(ariaDesc)}">
+                  ${esc(label)}
                 </button>
               </td>
             `;
           }).join('');
           return `
             <tr>
-              <td class="col-prayer">${prayerName}</td>
+              <td class="col-prayer">${esc(prayerName)}</td>
               ${cells}
-              <td class="col-total">${stats.prayerTotals[pIdx]} / 35</td>
+              <td class="col-total">${esc(fmtNum(stats.prayerTotals[pIdx]))} / ${esc(fmtNum(stats.prayerMax[pIdx]))}</td>
             </tr>
           `;
         }).join('');
@@ -1953,34 +3028,84 @@
         const dailySumRow = `
           <tr class="matrix-summary-row">
             <td class="col-prayer">المجموع اليومي</td>
-            ${stats.dailyTotals.map(t => `<td><span class="ltr-num">${t}/25</span></td>`).join('')}
-            <td class="col-total">${stats.totalPoints} / 175</td>
+            ${stats.dailyTotals.map((t, idx) => `<td><span class="ltr-num">${esc(fmtNum(t))}/${esc(fmtNum(stats.dailyMax[idx]))}</span></td>`).join('')}
+            <td class="col-total">${esc(fmtNum(stats.totalPoints))} / ${esc(fmtNum(stats.maxPoints))}</td>
           </tr>
         `;
 
         const dailyPerfRow = `
           <tr class="matrix-summary-row matrix-perf-row">
-            <td class="col-prayer">الأداء اليومي</td>
-            ${stats.dailyPerf.map(p => `<td><span class="ltr-num">${p}%</span></td>`).join('')}
-            <td class="col-total">${stats.performanceLevel}%</td>
+            <td class="col-prayer">الالتزام اليومي</td>
+            ${stats.dailyPerf.map(p => `<td><span class="ltr-num">${esc(fmtPct(p))}</span></td>`).join('')}
+            <td class="col-total">${esc(fmtPct(stats.performanceLevel))}</td>
           </tr>
         `;
 
         table.innerHTML = `${thead}<tbody>${bodyRows}${dailySumRow}${dailyPerfRow}</tbody>`;
+
+        // Update legend based on congregation setting (ب4, ب3)
+        const legendEl = document.getElementById('matrixLegendBar');
+        if (legendEl) {
+          const diffCong = isCongregationDiffEnabled();
+          legendEl.innerHTML = [
+            `<span class="legend-item l5">5 = ${esc(getScoreMeta(5).full)}</span>`,
+            diffCong ? `<span class="legend-item l3">3 = في وقتها منفرداً</span>` : '',
+            `<span class="legend-item l1">1 = قضاءً بعد الوقت</span>`,
+            `<span class="legend-item l0">0 = لم تُسجّل</span>`
+          ].join('');
+        }
+      }
+
+      // Render native permission status (أ6 & أ10)
+      function updateNativeNotifStatusUI() {
+        const statusEl = document.getElementById('nativeNotifStatus');
+        const deniedBox = document.getElementById('nativePermDeniedBox');
+        if (!statusEl || !deniedBox) return;
+
+        if (nativePermState === 'granted') {
+          statusEl.textContent = 'تنبيهات التطبيق: مفعّلة بنجاح ✓';
+          deniedBox.classList.remove('show');
+        } else if (nativePermState === 'denied') {
+          statusEl.textContent = 'تنبيهات التطبيق: مرفوضة من إعدادات الهاتف';
+          deniedBox.classList.add('show');
+        } else {
+          statusEl.textContent = 'تنبيهات التطبيق: ستُطلب عند تفعيل أول تذكير';
+          deniedBox.classList.remove('show');
+        }
+      }
+
+      function applyTheme() {
+        const isDark = Boolean(state && state.settings && state.settings.darkMode);
+        document.body.classList.toggle('dark-mode', isDark);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#16222E' : '#2C3E50');
       }
 
       // Render Tab 3: Reminders & History
       function renderRemindersTab() {
-        // Permission status
+        const diffToggle = document.getElementById('differentiateCongregationToggle');
+        if (diffToggle) {
+          diffToggle.checked = isCongregationDiffEnabled();
+        }
+        const darkToggle = document.getElementById('darkModeToggle');
+        if (darkToggle) {
+          darkToggle.checked = Boolean(state && state.settings && state.settings.darkMode);
+        }
+        // Web permission status (hidden on native via CSS)
         const permEl = document.getElementById('notifPermStatus');
-        if (!('Notification' in window)) {
-          permEl.textContent = 'حالة الإشعارات: استخدم تصدير التقويم (.ics) على هذا المتصفح';
-        } else if (Notification.permission === 'granted') {
-          permEl.textContent = 'حالة الإشعارات: مفعّلة بنجاح ✓';
-        } else if (Notification.permission === 'denied') {
-          permEl.textContent = 'حالة الإشعارات: مرفوضة من المتصفح (يمكنك استخدام .ics)';
-        } else {
-          permEl.textContent = 'حالة الإشعارات: ستُطلب عند تفعيل أول تذكير';
+        if (permEl && !isNativePlatform()) {
+          if (!('Notification' in window)) {
+            permEl.textContent = 'حالة الإشعارات: استخدم تصدير التقويم (.ics) على هذا المتصفح';
+          } else if (Notification.permission === 'granted') {
+            permEl.textContent = 'حالة الإشعارات: مفعّلة بنجاح ✓';
+          } else if (Notification.permission === 'denied') {
+            permEl.textContent = 'حالة الإشعارات: مرفوضة من المتصفح (يمكنك استخدام .ics)';
+          } else {
+            permEl.textContent = 'حالة الإشعارات: ستُطلب عند تفعيل أول تذكير';
+          }
+        }
+        if (isNativePlatform()) {
+          updateNativeNotifStatusUI();
         }
 
         const listEl = document.getElementById('reminderListContainer');
@@ -1988,17 +3113,17 @@
           <div class="reminder-item ${rem.enabled ? 'enabled' : ''}">
             <div class="reminder-top">
               <div class="reminder-label-group">
-                <label class="switch" aria-label="تفعيل تذكير ${rem.name}">
-                  <input type="checkbox" data-rem-toggle="p${idx}" ${rem.enabled ? 'checked' : ''} />
+                <label class="switch" aria-label="${esc('تفعيل تذكير ' + rem.name)}">
+                  <input type="checkbox" data-rem-toggle="${esc('p' + idx)}" ${rem.enabled ? 'checked' : ''} />
                   <span class="slider"></span>
                 </label>
-                <span class="reminder-name">${rem.name}</span>
+                <span class="reminder-name">${esc(rem.name)}</span>
               </div>
-              <input type="time" class="time-input" data-rem-time="p${idx}" value="${rem.time}" aria-label="وقت تذكير ${rem.name}" />
+              <input type="time" class="time-input" data-rem-time="${esc('p' + idx)}" value="${esc(rem.time)}" aria-label="${esc('وقت تذكير ' + rem.name)}" />
             </div>
             ${rem.enabled ? `
               <div class="reminder-msg-wrap">
-                <input type="text" class="reminder-msg-input" data-rem-msg="p${idx}" value="${escapeAttr(rem.message)}" aria-label="نص تذكير ${rem.name}" />
+                <input type="text" class="reminder-msg-input" data-rem-msg="${esc('p' + idx)}" value="${esc(rem.message)}" aria-label="${esc('نص تذكير ' + rem.name)}" />
               </div>
             ` : ''}
           </div>
@@ -2015,11 +3140,11 @@
                 </label>
                 <span class="reminder-name">تذكير بتسجيل الصلوات مساءً</span>
               </div>
-              <input type="time" class="time-input" data-rem-time="evening" value="${ev.time}" aria-label="وقت التذكير المسائي" />
+              <input type="time" class="time-input" data-rem-time="evening" value="${esc(ev.time)}" aria-label="وقت التذكير المسائي" />
             </div>
             ${ev.enabled ? `
               <div class="reminder-msg-wrap">
-                <input type="text" class="reminder-msg-input" data-rem-msg="evening" value="${escapeAttr(ev.message)}" aria-label="نص التذكير المسائي" />
+                <input type="text" class="reminder-msg-input" data-rem-msg="evening" value="${esc(ev.message)}" aria-label="نص التذكير المسائي" />
               </div>
             ` : ''}
           </div>
@@ -2030,7 +3155,7 @@
         const activeCount = state.reminders.prayers.filter(r => r.enabled).length + (state.reminders.evening.enabled ? 1 : 0);
         const countLabel = document.getElementById('activeRemCountLabel');
         if (countLabel) {
-          countLabel.textContent = activeCount === 1 ? 'تذكير واحد' : (activeCount === 2 ? 'تذكيران' : `${activeCount} تذكيرات`);
+          countLabel.textContent = activeCount === 1 ? 'تذكير واحد' : (activeCount === 2 ? 'تذكيران' : `${fmtNum(activeCount)} تذكيرات`);
         }
         const nudgeEl = document.getElementById('reminderNudgeBanner');
         if (nudgeEl) {
@@ -2039,43 +3164,65 @@
 
         // Render saved weeks list
         renderWeeksList('historyWeeksList');
+
+        // Last backup status & gentle 4-week reminder (ج8)
+        const statusEl = document.getElementById('lastBackupStatus');
+        const remindEl = document.getElementById('backupRemindBox');
+        if (statusEl && remindEl) {
+          const FOUR_WEEKS_MS = 28 * 24 * 60 * 60 * 1000;
+          if (state.lastBackupAt) {
+            const dt = new Date(state.lastBackupAt);
+            const validDate = !isNaN(dt.getTime());
+            statusEl.textContent = validDate
+              ? `آخر نسخة احتياطية: ${formatArabicSingleDate(dt)}`
+              : 'آخر نسخة احتياطية: لم يتم التصدير بعد';
+            const overdue = validDate && (Date.now() - dt.getTime() >= FOUR_WEEKS_MS);
+            remindEl.classList.toggle('show', overdue);
+          } else {
+            statusEl.textContent = 'آخر نسخة احتياطية: لم يتم التصدير بعد';
+            remindEl.classList.toggle('show', state.weeks.length >= 4);
+          }
+        }
       }
 
       function renderWeeksList(containerId) {
         const container = document.getElementById(containerId);
         const weeksReversed = [...state.weeks].reverse();
+        const canDelete = state.weeks.length > 1;
         container.innerHTML = weeksReversed.map(wk => {
           const st = computeWeekStats(wk);
           const isActive = wk.id === state.currentWeekId;
+          const safeId = esc(wk.id);
+          const safeTitle = esc(wk.title);
+          const safeRange = esc(formatArabicDateRange(wk.startDate));
           return `
-            <div class="week-history-item ${isActive ? 'active-week' : ''}" data-select-week="${wk.id}" role="button" tabindex="0">
-              <div>
-                <div class="week-h-title">
-                  <span>${wk.title}</span>
-                  ${isActive ? '<span class="active-tag">الحالي</span>' : ''}
+            <div class="week-history-row">
+              <div class="week-history-item ${isActive ? 'active-week' : ''}" data-select-week="${safeId}" role="button" tabindex="0">
+                <div>
+                  <div class="week-h-title">
+                    <span>${safeTitle}</span>
+                    ${isActive ? '<span class="active-tag">الحالي</span>' : ''}
+                  </div>
+                  <div class="week-h-dates">${safeRange}</div>
                 </div>
-                <div class="week-h-dates">${formatArabicDateRange(wk.startDate)}</div>
+                <div class="week-h-stats">
+                  <div class="ltr-num">${esc(fmtNum(st.totalPoints))} / ${esc(fmtNum(st.maxPoints))}</div>
+                  <div class="week-h-substats">إنجاز ${esc(fmtPct(st.completionRate))} · التزام ${esc(fmtPct(st.performanceLevel))}</div>
+                </div>
               </div>
-              <div class="week-h-stats">
-                <div class="ltr-num">${st.totalPoints} / 175</div>
-                <div class="week-h-substats">إنجاز ${st.completionRate}% · أداء ${st.performanceLevel}%</div>
-              </div>
+              ${canDelete ? `
+                <button type="button" class="week-delete-btn" data-delete-week="${safeId}" aria-label="${esc('حذف ' + wk.title)}" title="${esc('حذف ' + wk.title)}">✕</button>
+              ` : ''}
             </div>
           `;
         }).join('');
       }
 
-      function escapeAttr(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/"/g, '&quot;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-      }
-
       function renderAll() {
+        applyTheme();
         const week = getCurrentWeek();
         const stats = computeWeekStats(week);
+        renderPastWeekBanner(week);
         renderHeader(week, stats);
         renderTodayTab(week, stats);
         renderMatrixTab(week, stats);
@@ -2093,89 +3240,352 @@
         });
       }
 
-      // Open / Close Overlays
-      function openOverlay(id) {
-        document.getElementById(id).classList.add('open');
-      }
-      function closeOverlay(id) {
-        document.getElementById(id).classList.remove('open');
+      function getFocusableIn(container) {
+        return Array.from(container.querySelectorAll(
+          'button:not([disabled]):not([style*="display: none"]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
       }
 
-      // Start New Week
-      function startNewWeek() {
-        const latest = state.weeks[state.weeks.length - 1];
-        const nextNum = latest ? latest.number + 1 : 1;
-        const latestStart = latest ? parseISODate(latest.startDate) : getSaturdayOfWeek(new Date());
-        const nextStart = new Date(latestStart.getFullYear(), latestStart.getMonth(), latestStart.getDate() + 7);
-        const newWk = createWeek(nextNum, toISODate(nextStart));
-        state.weeks.push(newWk);
-        state.currentWeekId = newWk.id;
-        selectedDayIndex = 0; // Saturday
+      // Open / Close Overlays with stack tracking & focus management (أ9, ج7)
+      function openOverlay(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (document.activeElement && typeof document.activeElement.focus === 'function') {
+          overlayReturnFocus.set(id, document.activeElement);
+        }
+        el.classList.add('open');
+        overlayStack = overlayStack.filter(x => x !== id);
+        overlayStack.push(id);
+        const focusables = getFocusableIn(el);
+        if (focusables.length > 0) {
+          setTimeout(() => focusables[0].focus(), 10);
+        }
+      }
+
+      function closeOverlay(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        overlayStack = overlayStack.filter(x => x !== id);
+        const ret = overlayReturnFocus.get(id);
+        overlayReturnFocus.delete(id);
+        if (ret && typeof ret.focus === 'function' && document.contains(ret)) {
+          setTimeout(() => ret.focus(), 10);
+        }
+      }
+
+      function closeTopOverlay() {
+        while (overlayStack.length > 0) {
+          const topId = overlayStack[overlayStack.length - 1];
+          const el = document.getElementById(topId);
+          if (el && el.classList.contains('open')) {
+            closeOverlay(topId);
+            return true;
+          }
+          overlayStack.pop();
+        }
+        const openEls = document.querySelectorAll('.overlay.open');
+        if (openEls.length > 0) {
+          closeOverlay(openEls[openEls.length - 1].id);
+          return true;
+        }
+        return false;
+      }
+
+      // Go to / Ensure Current Calendar Week (no future weeks, no double-click duplicates) (أ5)
+      function goToOrCreateCurrentWeek() {
+        const thisSatISO = getCurrentCalendarWeekISO();
+        let target = state.weeks.find(w => w.startDate === thisSatISO);
+        if (!target) {
+          const maxNum = state.weeks.reduce((m, w) => Math.max(m, w.number || 0), 0);
+          target = createWeek(maxNum + 1, thisSatISO);
+          state.weeks.push(target);
+          state.weeks.sort((a, b) => a.startDate.localeCompare(b.startDate));
+          state.currentWeekId = target.id;
+          selectedDayIndex = getTodayDayIndex();
+          saveState();
+          renderAll();
+          closeOverlay('weekSwitcherOverlay');
+          showToast(`تم بدء ${target.title} بنجاح`);
+          return;
+        }
+        const alreadyViewing = state.currentWeekId === target.id;
+        state.currentWeekId = target.id;
+        selectedDayIndex = getTodayDayIndex();
         saveState();
         renderAll();
         closeOverlay('weekSwitcherOverlay');
-        showToast(`تم بدء ${newWk.title} بنجاح`);
+        showToast(alreadyViewing ? `أنت بالفعل في الأسبوع الحالي (${target.title})` : `تم الانتقال إلى ${target.title}`);
       }
 
-      // Reset Current Week
+      // Delete Week with confirmation + 6-second Undo (أ5)
+      function requestDeleteWeek(weekId) {
+        if (state.weeks.length <= 1) {
+          showToast('لا يمكن حذف الأسبوع الوحيد في السجل');
+          return;
+        }
+        const wk = state.weeks.find(w => w.id === weekId);
+        if (!wk) return;
+        pendingDeleteWeekId = weekId;
+        document.getElementById('deleteWeekConfirmTitle').textContent = `حذف ${wk.title}؟`;
+        document.getElementById('deleteWeekConfirmSub').textContent =
+          `سيتم حذف ${wk.title} (${formatArabicDateRange(wk.startDate)}) من السجل. يمكنك التراجع خلال 6 ثوانٍ.`;
+        openOverlay('deleteWeekConfirmOverlay');
+      }
+
+      function confirmDeleteWeek() {
+        if (!pendingDeleteWeekId || state.weeks.length <= 1) {
+          closeOverlay('deleteWeekConfirmOverlay');
+          pendingDeleteWeekId = null;
+          return;
+        }
+        const idx = state.weeks.findIndex(w => w.id === pendingDeleteWeekId);
+        if (idx === -1) {
+          closeOverlay('deleteWeekConfirmOverlay');
+          pendingDeleteWeekId = null;
+          return;
+        }
+
+        const deletedWeek = JSON.parse(JSON.stringify(state.weeks[idx]));
+        const prevCurrentId = state.currentWeekId;
+        state.weeks.splice(idx, 1);
+        if (state.currentWeekId === deletedWeek.id) {
+          state.currentWeekId = state.weeks[state.weeks.length - 1].id;
+          resetSelectedDayForCurrentWeek();
+        }
+        saveState();
+        renderAll();
+        if (document.getElementById('weekSwitcherOverlay').classList.contains('open')) {
+          renderWeeksList('modalWeeksList');
+        }
+        closeOverlay('deleteWeekConfirmOverlay');
+        pendingDeleteWeekId = null;
+
+        showToast(`تم حذف ${deletedWeek.title}`, {
+          duration: 6000,
+          onUndo: () => {
+            if (!state.weeks.some(w => w.id === deletedWeek.id)) {
+              state.weeks.push(deletedWeek);
+              state.weeks.sort((a, b) => a.startDate.localeCompare(b.startDate));
+              state.currentWeekId = prevCurrentId;
+              resetSelectedDayForCurrentWeek();
+              saveState();
+              renderAll();
+              showToast(`تم استرجاع ${deletedWeek.title}`);
+            }
+          }
+        });
+      }
+
+      // Reset Current Week with 6-second Undo (ج5)
       function resetCurrentWeek() {
         const week = getCurrentWeek();
+        const prevScores = JSON.parse(JSON.stringify(week.scores));
+        const prevUpdatedAt = week.updatedAt || 0;
+        const weekIdSnap = week.id;
+        const weekTitleSnap = week.title;
+
         week.scores = createEmptyMatrix();
+        week.updatedAt = Date.now();
         saveState();
         renderAll();
         closeOverlay('resetConfirmOverlay');
-        showToast(`تم تصفير ${week.title}`);
-      }
 
-      // Native Capacitor LocalNotifications Bridge (100% offline outside-the-app alarms)
-      function getNativeLocalNotifications() {
-        try {
-          if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' &&
-              window.Capacitor.isNativePlatform() && window.Capacitor.Plugins &&
-              window.Capacitor.Plugins.LocalNotifications) {
-            return window.Capacitor.Plugins.LocalNotifications;
+        showToast(`تم تصفير ${weekTitleSnap}`, {
+          duration: 6000,
+          onUndo: () => {
+            const targetWk = state.weeks.find(w => w.id === weekIdSnap);
+            if (targetWk) {
+              targetWk.scores = prevScores;
+              targetWk.updatedAt = prevUpdatedAt;
+              saveState();
+              renderAll();
+              showToast(`تم التراجع عن تصفير ${weekTitleSnap}`);
+            }
           }
-        } catch (_) {}
-        return null;
+        });
       }
 
-      async function syncNativeLocalNotifications(showFeedback) {
+      // Unified Save & Share File helper (أ1)
+      async function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = String(reader.result || '');
+            const idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          reader.onerror = () => reject(new Error('تعذّر قراءة بيانات الملف'));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function saveAndShareFile({ filename, mime, data, title, text, preferWebShare }) {
+        try {
+          if (isNativePlatform()) {
+            const Filesystem = getCapacitorPlugin('Filesystem');
+            const Share = getCapacitorPlugin('Share');
+            if (!Filesystem || !Share) {
+              return { ok: false, error: 'إضافتا الحفظ والمشاركة غير مثبّتتين في نسخة التطبيق بعد' };
+            }
+
+            let writeOpts;
+            if (typeof data === 'string' && !data.startsWith('data:')) {
+              writeOpts = { path: filename, data: data, directory: 'CACHE', encoding: 'utf8' };
+            } else {
+              let b64;
+              if (typeof data === 'string' && data.startsWith('data:')) {
+                b64 = data.slice(data.indexOf(',') + 1);
+              } else if (data instanceof Blob) {
+                b64 = await blobToBase64(data);
+              } else {
+                return { ok: false, error: 'صيغة بيانات الملف غير مدعومة' };
+              }
+              writeOpts = { path: filename, data: b64, directory: 'CACHE' };
+            }
+
+            const written = await Filesystem.writeFile(writeOpts);
+            let fileUri = written && written.uri ? written.uri : null;
+            if (!fileUri && typeof Filesystem.getUri === 'function') {
+              const uriRes = await Filesystem.getUri({ path: filename, directory: 'CACHE' });
+              fileUri = uriRes && uriRes.uri ? uriRes.uri : null;
+            }
+            if (!fileUri) {
+              return { ok: false, error: 'تعذّر تحديد مسار الملف المؤقت للحفظ' };
+            }
+
+            await Share.share({
+              title: title || filename,
+              text: text || undefined,
+              files: [fileUri],
+              dialogTitle: title || 'حفظ أو مشاركة الملف'
+            });
+            return { ok: true, mode: 'native-share' };
+          }
+
+          // Web path: convert to Blob
+          let blob;
+          if (data instanceof Blob) {
+            blob = data;
+          } else if (typeof data === 'string' && data.startsWith('data:')) {
+            const resp = await fetch(data);
+            blob = await resp.blob();
+          } else {
+            blob = new Blob([data], { type: mime || 'application/octet-stream' });
+          }
+
+          if (preferWebShare && navigator.share && typeof File === 'function') {
+            const file = new File([blob], filename, { type: mime || blob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: title || filename,
+                text: text || undefined,
+                files: [file]
+              });
+              return { ok: true, mode: 'web-share' };
+            }
+          }
+
+          triggerDownload(blob, filename);
+          return { ok: true, mode: 'web-download' };
+        } catch (err) {
+          const msg = String((err && err.message) || err || '');
+          if (/cancel|abort|dismiss/i.test(msg)) {
+            return { ok: false, cancelled: true };
+          }
+          return { ok: false, error: msg || 'حدث خطأ غير متوقع أثناء الحفظ أو المشاركة' };
+        }
+      }
+
+      // Native Capacitor LocalNotifications Bridge (أ6)
+      function getNativeLocalNotifications() {
+        return getCapacitorPlugin('LocalNotifications');
+      }
+
+      async function ensureNativeChannel(LN) {
+        if (nativeNotifChannelReady || !LN || typeof LN.createChannel !== 'function') return;
+        try {
+          await LN.createChannel({
+            id: NOTIF_CHANNEL_ID,
+            name: 'تذكيرات الصلاة',
+            description: 'تذكيرات يومية لمتابعة الصلوات الخمس',
+            importance: 4,
+            visibility: 1
+          });
+          nativeNotifChannelReady = true;
+        } catch (_) {
+          // Ignore on platforms where channels are unsupported (e.g. iOS)
+        }
+      }
+
+      async function refreshNativePermissionState() {
+        const LN = getNativeLocalNotifications();
+        if (!LN) return;
+        try {
+          const perm = await LN.checkPermissions();
+          nativePermState = perm && perm.display ? perm.display : 'prompt';
+          updateNativeNotifStatusUI();
+        } catch (_) {}
+      }
+
+      async function syncNativeLocalNotifications(showFeedback, options) {
         const LN = getNativeLocalNotifications();
         if (!LN) return false;
+        const opts = options || {};
+        const requestIfNeeded = Boolean(opts.requestIfNeeded);
+
         try {
           let perm = await LN.checkPermissions();
-          if (perm.display !== 'granted') {
+          nativePermState = perm && perm.display ? perm.display : 'prompt';
+
+          if (nativePermState !== 'granted' && requestIfNeeded) {
             perm = await LN.requestPermissions();
+            nativePermState = perm && perm.display ? perm.display : 'denied';
           }
-          if (perm.display !== 'granted') {
-            if (showFeedback) showToast('يرجى السماح بالإشعارات من إعدادات الهاتف');
+          updateNativeNotifStatusUI();
+
+          if (nativePermState !== 'granted') {
+            if (showFeedback && requestIfNeeded) {
+              showToast('لم يُمنح إذن الإشعارات؛ يمكنك تفعيله من إعدادات التطبيق');
+            }
             return false;
           }
 
-          // Cancel previously scheduled prayer reminders (IDs 100..110)
+          await ensureNativeChannel(LN);
+
+          // Cancel ONLY IDs 101..110 (not all pending notifications) (أ6)
           const pending = await LN.getPending();
-          if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
-            await LN.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+          if (pending && Array.isArray(pending.notifications)) {
+            const toCancel = pending.notifications
+              .filter(n => Number(n.id) >= 101 && Number(n.id) <= 110)
+              .map(n => ({ id: n.id }));
+            if (toCancel.length > 0) {
+              await LN.cancel({ notifications: toCancel });
+            }
           }
 
           const toSchedule = [];
           state.reminders.prayers.forEach((rem, idx) => {
-            if (rem.enabled && rem.time) {
+            if (rem.enabled && rem.time && TIME_RE.test(rem.time)) {
               const [h, m] = rem.time.split(':').map(Number);
               toSchedule.push({
                 id: 101 + idx,
                 title: `تذكير صلاة ${rem.name}`,
                 body: rem.message,
+                channelId: NOTIF_CHANNEL_ID,
+                smallIcon: NOTIF_SMALL_ICON,
                 schedule: { on: { hour: h, minute: m }, repeats: true, allowWhileIdle: true }
               });
             }
           });
-          if (state.reminders.evening.enabled && state.reminders.evening.time) {
+          if (state.reminders.evening.enabled && state.reminders.evening.time && TIME_RE.test(state.reminders.evening.time)) {
             const [h, m] = state.reminders.evening.time.split(':').map(Number);
             toSchedule.push({
               id: 110,
               title: 'متابعة الصلوات الأسبوعية',
               body: state.reminders.evening.message,
+              channelId: NOTIF_CHANNEL_ID,
+              smallIcon: NOTIF_SMALL_ICON,
               schedule: { on: { hour: h, minute: m }, repeats: true, allowWhileIdle: true }
             });
           }
@@ -2183,19 +3593,32 @@
           if (toSchedule.length > 0) {
             await LN.schedule({ notifications: toSchedule });
             if (showFeedback) {
-              showToast(`تمت جدولة ${toSchedule.length} تنبيه يومي على جهازك بدون إنترنت`, true);
+              showToast(`تم تحديث التذكيرات (${fmtNum(toSchedule.length)})`);
             }
           } else if (showFeedback) {
-            showToast('تم إيقاف جميع التنبيهات المجدولة');
+            showToast('تم إيقاف التذكيرات');
           }
           return true;
         } catch (_) {
+          if (showFeedback) showToast('تعذّر تحديث التذكيرات على الجهاز');
           return false;
         }
       }
 
-      // Notifications & Service Worker Helper
-      async function ensureNotificationPermission() {
+      async function openNativeAppSettings() {
+        const AppPlugin = getCapacitorPlugin('App');
+        try {
+          if (AppPlugin && typeof AppPlugin.openUrl === 'function') {
+            await AppPlugin.openUrl({ url: 'app-settings:' });
+            return;
+          }
+        } catch (_) {}
+        showToast('افتح إعدادات الهاتف ← التطبيقات ← متابعة الصلوات ← الإشعارات', { duration: 4500 });
+      }
+
+      // Web Notifications Helper (Web-only) (أ6)
+      async function ensureWebNotificationPermission() {
+        if (isNativePlatform()) return false;
         if (!('Notification' in window)) {
           showToast('الإشعارات المباشرة غير مدعومة هنا؛ استخدم زر التقويم (.ics)');
           return false;
@@ -2220,6 +3643,7 @@
       }
 
       function dispatchNotification(title, body) {
+        if (isNativePlatform()) return false;
         try {
           if ('Notification' in window && Notification.permission === 'granted') {
             if (navigator.serviceWorker && navigator.serviceWorker.controller) {
@@ -2244,12 +3668,13 @@
         return false;
       }
 
-      // Background timer checking reminders every 30s while app is open
+      // Background timer checking reminders every 30s while app is open (Web-only) (أ6)
       function checkScheduledReminders() {
+        if (isNativePlatform()) return;
         const now = new Date();
         const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
         const todayKey = toISODate(now);
-        if (!state.lastFired) state.lastFired = {};
+        state.lastFired = cleanLastFired(state.lastFired, now);
 
         state.reminders.prayers.forEach(rem => {
           if (rem.enabled && rem.time === hhmm) {
@@ -2273,7 +3698,46 @@
         }
       }
 
-      // Generate RFC 5545 .ics file for enabled reminders only
+      // RFC 5545 UTF-8 75-byte line folding (أ10)
+      function foldICSLine(line) {
+        const encoder = new TextEncoder();
+        const maxBytes = 75;
+        if (encoder.encode(line).length <= maxBytes) return line;
+        const chunks = [];
+        let current = '';
+        let currentBytes = 0;
+        let limit = maxBytes;
+
+        for (const ch of line) {
+          const chBytes = encoder.encode(ch).length;
+          if (currentBytes + chBytes > limit) {
+            chunks.push(current);
+            current = ch;
+            currentBytes = chBytes;
+            limit = maxBytes - 1; // Leading space takes 1 byte on continuation lines
+          } else {
+            current += ch;
+            currentBytes += chBytes;
+          }
+        }
+        if (current) chunks.push(current);
+        return chunks.join('\r\n ');
+      }
+
+      function getPublicAppUrl() {
+        try {
+          if (!location || !/^https?:$/.test(location.protocol)) return '';
+          const host = (location.hostname || '').toLowerCase();
+          if (!host || host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '[::1]' || host.endsWith('.local')) {
+            return '';
+          }
+          return location.href.split('#')[0];
+        } catch (_) {
+          return '';
+        }
+      }
+
+      // Generate RFC 5545 .ics file for enabled reminders (Web-only) (أ10)
       function exportRemindersICS() {
         const activeItems = [];
         state.reminders.prayers.forEach(rem => {
@@ -2301,21 +3765,34 @@
         }
 
         const now = new Date();
+        // True UTC DTSTAMP per RFC 5545
+        const dtStamp =
+          `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}` +
+          `T${String(now.getUTCHours()).padStart(2, '0')}${String(now.getUTCMinutes()).padStart(2, '0')}${String(now.getUTCSeconds()).padStart(2, '0')}Z`;
+
         const y = now.getFullYear();
         const m = String(now.getMonth() + 1).padStart(2, '0');
         const d = String(now.getDate()).padStart(2, '0');
-        const dtStamp = `${y}${m}${d}T${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}00Z`;
+        const appUrl = getPublicAppUrl();
 
-        const escICS = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+        const escICS = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
-        const events = activeItems.map(item => {
+        const allLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Weekly Prayer Tracker//AR//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH'
+        ];
+
+        activeItems.forEach(item => {
           const [hh, mm] = (item.time || '12:00').split(':');
           const dtStart = `${y}${m}${d}T${hh}${mm}00`;
           const endDate = new Date(y, now.getMonth(), now.getDate(), Number(hh), Number(mm) + 10);
           const dtEnd = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, '0')}${String(endDate.getDate()).padStart(2, '0')}T${String(endDate.getHours()).padStart(2, '0')}${String(endDate.getMinutes()).padStart(2, '0')}00`;
-          const appUrl = (location && /^https?:\/\//.test(location.href)) ? location.href.split('#')[0] : '';
           const fullDesc = appUrl ? `${item.description}\nافتح التطبيق للتسجيل: ${appUrl}` : item.description;
-          const lines = [
+
+          allLines.push(
             'BEGIN:VEVENT',
             `UID:${item.uid}`,
             `DTSTAMP:${dtStamp}`,
@@ -2324,9 +3801,9 @@
             'RRULE:FREQ=DAILY',
             `SUMMARY:${escICS(item.summary)}`,
             `DESCRIPTION:${escICS(fullDesc)}`
-          ];
-          if (appUrl) lines.push(`URL:${appUrl}`);
-          lines.push(
+          );
+          if (appUrl) allLines.push(`URL:${appUrl}`);
+          allLines.push(
             'BEGIN:VALARM',
             'ACTION:DISPLAY',
             `DESCRIPTION:${escICS(item.description)}`,
@@ -2334,38 +3811,53 @@
             'END:VALARM',
             'END:VEVENT'
           );
-          return lines.join('\r\n');
-        }).join('\r\n');
+        });
 
-        const icsContent = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Weekly Prayer Tracker//AR//EN',
-          'CALSCALE:GREGORIAN',
-          'METHOD:PUBLISH',
-          events,
-          'END:VCALENDAR'
-        ].join('\r\n');
+        allLines.push('END:VCALENDAR');
+        const icsContent = allLines.map(foldICSLine).join('\r\n') + '\r\n';
 
         const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
         state.nudgeDismissed = true;
         saveState();
         renderRemindersTab();
         triggerDownload(blob, 'prayer-reminders.ics');
-        showToast(`تم تجهيز تنبيهات الهاتف (${activeItems.length}) — افتح الملف واختر "إضافة الكل"`, true);
+        showToast(`تم تجهيز تنبيهات الهاتف (${fmtNum(activeItems.length)}) — افتح الملف واختر "إضافة الكل"`, { celebrate: true });
       }
 
-      // Backup & Restore JSON
-      function exportBackupJSON() {
+      // Backup & Restore JSON (أ1, أ2, أ11)
+      async function exportBackupJSON() {
         const payload = {
           app: 'متابعة الصلوات الأسبوعية',
-          version: 1,
+          schemaVersion: CURRENT_SCHEMA_VERSION,
+          version: CURRENT_SCHEMA_VERSION,
           exportedAt: new Date().toISOString(),
           data: state
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        triggerDownload(blob, `prayer-tracker-backup-${toISODate(new Date())}.json`);
-        showToast('تم تصدير النسخة الاحتياطية بنجاح');
+        const filename = `prayer-tracker-backup-${toISODate(new Date())}.json`;
+        const res = await saveAndShareFile({
+          filename,
+          mime: 'application/json;charset=utf-8',
+          data: JSON.stringify(payload, null, 2),
+          title: 'نسخة احتياطية — متابعة الصلوات'
+        });
+        if (res.ok) {
+          state.lastBackupAt = new Date().toISOString();
+          saveState();
+          renderRemindersTab();
+          showToast(res.mode === 'native-share' ? 'تم تجهيز النسخة الاحتياطية للمشاركة/الحفظ' : 'تم تصدير النسخة الاحتياطية بنجاح');
+        } else if (!res.cancelled) {
+          showToast(`تعذّر تصدير النسخة الاحتياطية: ${res.error}`);
+        }
+      }
+
+      function countLoggedSlots(wk) {
+        let c = 0;
+        for (let d = 0; d < 7; d++) {
+          for (let p = 0; p < 5; p++) {
+            if (wk.scores[d][p] !== null) c++;
+          }
+        }
+        return c;
       }
 
       function importBackupJSON(file) {
@@ -2373,32 +3865,88 @@
         reader.onload = function (e) {
           try {
             const parsed = JSON.parse(e.target.result);
-            const incoming = parsed && parsed.data ? parsed.data : parsed;
-            if (!incoming || !Array.isArray(incoming.weeks) || incoming.weeks.length === 0) {
-              showToast('ملف النسخة الاحتياطية غير صالح');
+            const incomingRaw = parsed && parsed.data ? parsed.data : parsed;
+            if (parsed && parsed.schemaVersion && !incomingRaw.schemaVersion) {
+              incomingRaw.schemaVersion = parsed.schemaVersion;
+            }
+            const validated = validateAndNormalizeState(incomingRaw);
+            if (!validated.ok) {
+              showToast(`تعذّرت الاستعادة: ${validated.error}`);
               return;
             }
-            // Basic structure validation
-            for (const wk of incoming.weeks) {
-              if (!Array.isArray(wk.scores) || wk.scores.length !== 7) {
-                showToast('بنية بيانات الأسابيع في الملف غير مكتملة');
-                return;
-              }
-            }
-            state = {
-              weeks: incoming.weeks,
-              currentWeekId: incoming.currentWeekId || incoming.weeks[incoming.weeks.length - 1].id,
-              reminders: incoming.reminders || createDefaultReminders(),
-              lastFired: incoming.lastFired || {}
-            };
-            saveState();
-            renderAll();
-            showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+            pendingImportState = validated.state;
+            const summaryEl = document.getElementById('importSummaryText');
+            summaryEl.innerHTML =
+              `عدد الأسابيع الحالية لديك: <strong>${esc(fmtNum(state.weeks.length))}</strong><br>` +
+              `عدد الأسابيع في الملف الوارد: <strong>${esc(fmtNum(pendingImportState.weeks.length))}</strong>`;
+            openOverlay('importConfirmOverlay');
           } catch (_) {
             showToast('تعذّرت قراءة الملف، تأكد أنه بصيغة JSON صحيحة');
           }
         };
+        reader.onerror = function () {
+          showToast('تعذّرت قراءة الملف المحدد');
+        };
         reader.readAsText(file);
+      }
+
+      async function applyPendingImport(mode) {
+        if (!pendingImportState) {
+          closeOverlay('importConfirmOverlay');
+          return;
+        }
+        const prevStateSnapshot = JSON.parse(JSON.stringify(state));
+        if (mode === 'replace') {
+          state = pendingImportState;
+        } else if (mode === 'merge') {
+          const byStart = new Map();
+          state.weeks.forEach(wk => byStart.set(wk.startDate, wk));
+          pendingImportState.weeks.forEach(inWk => {
+            const existing = byStart.get(inWk.startDate);
+            if (!existing) {
+              byStart.set(inWk.startDate, inWk);
+            } else {
+              // Keep newer by updatedAt; if equal/missing, keep one with more logged entries (tie -> incoming)
+              const inTime = inWk.updatedAt || 0;
+              const exTime = existing.updatedAt || 0;
+              if (inTime > exTime || (inTime === exTime && countLoggedSlots(inWk) >= countLoggedSlots(existing))) {
+                byStart.set(inWk.startDate, inWk);
+              }
+            }
+          });
+          // Deduplicate by id as well and sort by startDate
+          const byId = new Map();
+          Array.from(byStart.values()).forEach(wk => byId.set(wk.id, wk));
+          const mergedWeeks = Array.from(byId.values()).sort((a, b) => a.startDate.localeCompare(b.startDate));
+          state.weeks = mergedWeeks;
+          if (!state.weeks.some(w => w.id === state.currentWeekId)) {
+            state.currentWeekId = state.weeks[state.weeks.length - 1].id;
+          }
+        }
+
+        pendingImportState = null;
+        ensureCurrentCalendarWeek(false);
+        resetSelectedDayForCurrentWeek();
+        saveState();
+        renderAll();
+        closeOverlay('importConfirmOverlay');
+
+        if (isNativePlatform()) {
+          await syncNativeLocalNotifications(false, { requestIfNeeded: false });
+        }
+        showToast(mode === 'merge' ? 'تم دمج النسخة الاحتياطية بنجاح' : 'تمت استعادة النسخة الاحتياطية بنجاح', {
+          duration: 6000,
+          onUndo: async () => {
+            state = prevStateSnapshot;
+            resetSelectedDayForCurrentWeek();
+            saveState();
+            renderAll();
+            if (isNativePlatform()) {
+              await syncNativeLocalNotifications(false, { requestIfNeeded: false });
+            }
+            showToast('تم التراجع عن الاستعادة');
+          }
+        });
       }
 
       function triggerDownload(blob, filename) {
@@ -2412,7 +3960,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
-      // Render High-Res Weekly Summary Card via Native Canvas
+      // Render High-Res Weekly Summary Card via Native Canvas (أ8: await document.fonts.load)
       function drawRoundedRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -2427,20 +3975,40 @@
         ctx.closePath();
       }
 
-      function generateWeeklyCardImage() {
+      async function waitForTajawalFonts() {
+        try {
+          if (document.fonts && typeof document.fonts.load === 'function') {
+            await Promise.race([
+              Promise.all([
+                document.fonts.load('400 20px Tajawal'),
+                document.fonts.load('500 24px Tajawal'),
+                document.fonts.load('700 32px Tajawal')
+              ]),
+              new Promise(resolve => setTimeout(resolve, 1500))
+            ]);
+          }
+        } catch (_) {}
+      }
+
+      async function generateWeeklyCardImage(openModal) {
+        await waitForTajawalFonts();
+
         const week = getCurrentWeek();
         const stats = computeWeekStats(week);
         const streak = computeStreak();
+        const diffCong = isCongregationDiffEnabled();
+        const hideToggle = document.getElementById('hideCardDetailsToggle');
+        const hideDetails = Boolean(hideToggle && hideToggle.checked);
 
         const W = 1080;
-        const H = 1220;
+        const H = hideDetails ? 560 : 1240;
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
         ctx.direction = 'rtl';
 
-        // Background
+        // Background (always light)
         ctx.fillStyle = '#F8FAFC';
         ctx.fillRect(0, 0, W, H);
 
@@ -2471,15 +4039,21 @@
         ctx.textAlign = 'center';
         ctx.fillText(`سلسلة الالتزام: ${formatArabicDays(streak)}`, 225, 108);
 
-        // 3 Metric Pills
+        // 3 Metric Pills (or summary-only pills when hiding details)
         const pillW = 286;
         const pillH = 92;
         const pillY = 190;
-        const pills = [
-          { label: 'إجمالي النقاط', val: `${stats.totalPoints} / 175`, x: W - 80 - pillW },
-          { label: 'نسبة الإنجاز', val: `${stats.completionRate}%`, x: W / 2 - pillW / 2 },
-          { label: 'مستوى الأداء', val: `${stats.performanceLevel}%`, x: 80 }
-        ];
+        const pills = hideDetails
+          ? [
+              { label: 'مستوى الالتزام', val: fmtPct(stats.performanceLevel), x: W - 80 - pillW },
+              { label: 'نسبة الإنجاز', val: fmtPct(stats.completionRate), x: W / 2 - pillW / 2 },
+              { label: 'سلسلة الالتزام', val: formatArabicDays(streak), x: 80 }
+            ]
+          : [
+              { label: 'إجمالي النقاط', val: `${fmtNum(stats.totalPoints)} / ${fmtNum(stats.maxPoints)}`, x: W - 80 - pillW },
+              { label: 'نسبة الإنجاز', val: fmtPct(stats.completionRate), x: W / 2 - pillW / 2 },
+              { label: 'مستوى الالتزام', val: fmtPct(stats.performanceLevel), x: 80 }
+            ];
         pills.forEach(p => {
           drawRoundedRect(ctx, p.x, pillY, pillW, pillH, 16);
           ctx.fillStyle = 'rgba(255,255,255,0.11)';
@@ -2501,197 +4075,231 @@
         drawRoundedRect(ctx, barX, barY, barW, barH, 9);
         ctx.fillStyle = 'rgba(255,255,255,0.18)';
         ctx.fill();
-        const fillW = Math.max(0, (stats.totalPoints / 175) * barW);
+        const fillW = stats.maxPoints > 0 ? Math.max(0, (stats.totalPoints / stats.maxPoints) * barW) : 0;
         if (fillW > 0) {
           drawRoundedRect(ctx, barX + (barW - fillW), barY, fillW, barH, 9);
           ctx.fillStyle = '#4A7C59';
           ctx.fill();
         }
 
-        // Matrix Card
-        const cardX = 40;
-        const cardY = 380;
-        const cardW = W - 80;
-        const cardH = 690;
-        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 24);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Columns from Right to Left:
-        // Col 0 (rightmost): Prayer (140px)
-        // Col 1..7: Sat..Fri (98px each = 686px)
-        // Col 8 (leftmost): Prayer Total (134px)
-        // Total = 960px inside 1000px card (20px padding each side)
-        const tableLeft = cardX + 20;
-        const tableRight = cardX + cardW - 20;
-        const colPrayerW = 140;
-        const colDayW = 98;
-        const colTotalW = 134;
-        const rowH = 74;
-        const headerY = cardY + 24;
-
-        // Table Header Row
-        drawRoundedRect(ctx, tableLeft, headerY, tableRight - tableLeft, 64, 14);
-        ctx.fillStyle = '#2C3E50';
-        ctx.fill();
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 22px Tajawal, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('الصلاة', tableRight - colPrayerW / 2, headerY + 40);
-        for (let d = 0; d < 7; d++) {
-          const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
-          ctx.fillText(DAYS[d], cx, headerY + 40);
-        }
-        ctx.fillText('المجموع', tableLeft + colTotalW / 2, headerY + 40);
-
-        const SCORE_COLORS = {
-          5: { bg: '#D8E8DC', tx: '#1E3F2B', bd: '#A7C9B0', bold: true },
-          3: { bg: '#EEF5F0', tx: '#334155', bd: '#C5DDD0', bold: false },
-          1: { bg: '#F8F4EC', tx: '#64748B', bd: '#E4D8C1', bold: false },
-          0: { bg: '#F9ECEC', tx: '#7F4F4F', bd: '#E5C5C5', bold: false }
-        };
-
-        // 5 Prayer Rows
-        for (let p = 0; p < 5; p++) {
-          const ry = headerY + 74 + p * rowH;
-          if (p > 0) {
-            ctx.beginPath();
-            ctx.moveTo(tableLeft, ry);
-            ctx.lineTo(tableRight, ry);
-            ctx.strokeStyle = '#F1F5F9';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          }
-
-          ctx.fillStyle = '#2C3E50';
-          ctx.font = '700 25px Tajawal, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(PRAYERS[p], tableRight - colPrayerW / 2, ry + 45);
-
-          for (let d = 0; d < 7; d++) {
-            const val = week.scores[d][p];
-            const bx = tableRight - colPrayerW - (d + 1) * colDayW + 17;
-            const by = ry + 13;
-            const bw = colDayW - 34;
-            const bh = 48;
-            drawRoundedRect(ctx, bx, by, bw, bh, 12);
-            if (val !== null) {
-              const sc = SCORE_COLORS[val];
-              ctx.fillStyle = sc.bg;
-              ctx.fill();
-              ctx.strokeStyle = sc.bd;
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-              ctx.fillStyle = sc.tx;
-              ctx.font = `${sc.bold ? '700' : '500'} 25px Tajawal, sans-serif`;
-              ctx.fillText(String(val), bx + bw / 2, by + 33);
-            } else {
-              ctx.fillStyle = '#FFFFFF';
-              ctx.fill();
-              ctx.strokeStyle = '#E2E8F0';
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-              ctx.fillStyle = '#94A3B8';
-              ctx.font = '500 24px Tajawal, sans-serif';
-              ctx.fillText('—', bx + bw / 2, by + 32);
-            }
-          }
-
-          ctx.fillStyle = '#2C3E50';
-          ctx.font = '700 23px Tajawal, sans-serif';
-          ctx.fillText(`${stats.prayerTotals[p]} / 35`, tableLeft + colTotalW / 2, ry + 45);
-        }
-
-        // Daily Totals Row
-        const sumY = headerY + 74 + 5 * rowH + 8;
-        drawRoundedRect(ctx, tableLeft, sumY, tableRight - tableLeft, 58, 12);
-        ctx.fillStyle = '#F8FAFC';
-        ctx.fill();
-        ctx.fillStyle = '#2C3E50';
-        ctx.font = '700 20px Tajawal, sans-serif';
-        ctx.fillText('المجموع اليومي', tableRight - colPrayerW / 2, sumY + 37);
-        for (let d = 0; d < 7; d++) {
-          const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
-          ctx.fillText(`${stats.dailyTotals[d]}/25`, cx, sumY + 37);
-        }
-        ctx.fillText(`${stats.totalPoints}/175`, tableLeft + colTotalW / 2, sumY + 37);
-
-        // Daily Performance Row
-        const perfY = sumY + 66;
-        drawRoundedRect(ctx, tableLeft, perfY, tableRight - tableLeft, 54, 12);
-        ctx.fillStyle = '#EEF5F0';
-        ctx.fill();
-        ctx.fillStyle = '#2C3E50';
-        ctx.font = '700 20px Tajawal, sans-serif';
-        ctx.fillText('الأداء اليومي', tableRight - colPrayerW / 2, perfY + 35);
-        ctx.fillStyle = '#4A7C59';
-        for (let d = 0; d < 7; d++) {
-          const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
-          ctx.fillText(`${stats.dailyPerf[d]}%`, cx, perfY + 35);
-        }
-        ctx.fillText(`${stats.performanceLevel}%`, tableLeft + colTotalW / 2, perfY + 35);
-
-        // Legend & Footer
-        const legY = 1110;
-        const legends = [
-          { txt: '5 = في وقتها / جماعة', bg: '#D8E8DC', tx: '#1E3F2B' },
-          { txt: '3 = في وقتها منفرداً', bg: '#EEF5F0', tx: '#334155' },
-          { txt: '1 = قضاءً بعد الوقت', bg: '#F8F4EC', tx: '#64748B' },
-          { txt: '0 = فائتة', bg: '#F9ECEC', tx: '#7F4F4F' }
-        ];
-        const legW = 228;
-        const legGap = 16;
-        let curX = W - 60 - legW;
-        legends.forEach(lg => {
-          drawRoundedRect(ctx, curX, legY, legW, 44, 22);
-          ctx.fillStyle = lg.bg;
+        if (hideDetails) {
+          drawRoundedRect(ctx, 40, 380, W - 80, 96, 20);
+          ctx.fillStyle = '#FFFFFF';
           ctx.fill();
-          ctx.fillStyle = lg.tx;
-          ctx.font = '700 18px Tajawal, sans-serif';
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 22px Tajawal, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(lg.txt, curX + legW / 2, legY + 28);
-          curX -= (legW + legGap);
-        });
+          ctx.fillText('الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.', W / 2, 438);
 
-        ctx.fillStyle = '#94A3B8';
-        ctx.font = '500 20px Tajawal, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('تطبيق متابعة الصلوات الأسبوعية', W / 2, 1192);
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '500 20px Tajawal, sans-serif';
+          ctx.fillText('تطبيق متابعة الصلوات الأسبوعية', W / 2, 522);
+        } else {
+          // Matrix Card
+          const cardX = 40;
+          const cardY = 380;
+          const cardW = W - 80;
+          const cardH = 690;
+          drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 24);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          const tableLeft = cardX + 20;
+          const tableRight = cardX + cardW - 20;
+          const colPrayerW = 140;
+          const colDayW = 98;
+          const colTotalW = 134;
+          const rowH = 74;
+          const headerY = cardY + 24;
+
+          // Table Header Row
+          drawRoundedRect(ctx, tableLeft, headerY, tableRight - tableLeft, 64, 14);
+          ctx.fillStyle = '#2C3E50';
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 22px Tajawal, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('الصلاة', tableRight - colPrayerW / 2, headerY + 40);
+          for (let d = 0; d < 7; d++) {
+            const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
+            ctx.fillText(DAYS[d], cx, headerY + 40);
+          }
+          ctx.fillText('المجموع', tableLeft + colTotalW / 2, headerY + 40);
+
+          const SCORE_COLORS = {
+            5: { bg: '#D8E8DC', tx: '#1E3F2B', bd: '#A7C9B0', bold: true },
+            3: { bg: '#EEF5F0', tx: '#334155', bd: '#C5DDD0', bold: false },
+            1: { bg: '#F8F4EC', tx: '#64748B', bd: '#E4D8C1', bold: false },
+            0: { bg: '#F9ECEC', tx: '#7F4F4F', bd: '#E5C5C5', bold: false }
+          };
+
+          // 5 Prayer Rows
+          for (let p = 0; p < 5; p++) {
+            const ry = headerY + 74 + p * rowH;
+            if (p > 0) {
+              ctx.beginPath();
+              ctx.moveTo(tableLeft, ry);
+              ctx.lineTo(tableRight, ry);
+              ctx.strokeStyle = '#F1F5F9';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = '#2C3E50';
+            ctx.font = '700 25px Tajawal, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(PRAYERS[p], tableRight - colPrayerW / 2, ry + 45);
+
+            for (let d = 0; d < 7; d++) {
+              const val = week.scores[d][p];
+              const bx = tableRight - colPrayerW - (d + 1) * colDayW + 17;
+              const by = ry + 13;
+              const bw = colDayW - 34;
+              const bh = 48;
+              drawRoundedRect(ctx, bx, by, bw, bh, 12);
+              if (val !== null) {
+                const sc = SCORE_COLORS[val] || SCORE_COLORS[0];
+                ctx.fillStyle = sc.bg;
+                ctx.fill();
+                ctx.strokeStyle = sc.bd;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.fillStyle = sc.tx;
+                ctx.font = `${sc.bold ? '700' : '500'} 25px Tajawal, sans-serif`;
+                ctx.fillText(fmtNum(val), bx + bw / 2, by + 33);
+              } else {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '500 24px Tajawal, sans-serif';
+                ctx.fillText('—', bx + bw / 2, by + 32);
+              }
+            }
+
+            ctx.fillStyle = '#2C3E50';
+            ctx.font = '700 23px Tajawal, sans-serif';
+            ctx.fillText(`${fmtNum(stats.prayerTotals[p])} / ${fmtNum(stats.prayerMax[p])}`, tableLeft + colTotalW / 2, ry + 45);
+          }
+
+          // Daily Totals Row
+          const sumY = headerY + 74 + 5 * rowH + 8;
+          drawRoundedRect(ctx, tableLeft, sumY, tableRight - tableLeft, 58, 12);
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fill();
+          ctx.fillStyle = '#2C3E50';
+          ctx.font = '700 20px Tajawal, sans-serif';
+          ctx.fillText('المجموع اليومي', tableRight - colPrayerW / 2, sumY + 37);
+          for (let d = 0; d < 7; d++) {
+            const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
+            ctx.fillText(`${fmtNum(stats.dailyTotals[d])}/${fmtNum(stats.dailyMax[d])}`, cx, sumY + 37);
+          }
+          ctx.fillText(`${fmtNum(stats.totalPoints)}/${fmtNum(stats.maxPoints)}`, tableLeft + colTotalW / 2, sumY + 37);
+
+          // Daily Commitment Row
+          const perfY = sumY + 66;
+          drawRoundedRect(ctx, tableLeft, perfY, tableRight - tableLeft, 54, 12);
+          ctx.fillStyle = '#EEF5F0';
+          ctx.fill();
+          ctx.fillStyle = '#2C3E50';
+          ctx.font = '700 20px Tajawal, sans-serif';
+          ctx.fillText('الالتزام اليومي', tableRight - colPrayerW / 2, perfY + 35);
+          ctx.fillStyle = '#4A7C59';
+          for (let d = 0; d < 7; d++) {
+            const cx = tableRight - colPrayerW - d * colDayW - colDayW / 2;
+            ctx.fillText(fmtPct(stats.dailyPerf[d]), cx, perfY + 35);
+          }
+          ctx.fillText(fmtPct(stats.performanceLevel), tableLeft + colTotalW / 2, perfY + 35);
+
+          // Legend & Footer
+          const legY = 1096;
+          const legends = [
+            { txt: `5 = ${getScoreMeta(5).full}`, bg: '#D8E8DC', tx: '#1E3F2B' },
+            ...(diffCong ? [{ txt: '3 = في وقتها منفرداً', bg: '#EEF5F0', tx: '#334155' }] : []),
+            { txt: '1 = قضاءً بعد الوقت', bg: '#F8F4EC', tx: '#64748B' },
+            { txt: '0 = لم تُسجّل', bg: '#F9ECEC', tx: '#7F4F4F' }
+          ];
+          const legGap = 12;
+          const legW = Math.floor((W - 120 - legGap * (legends.length - 1)) / legends.length);
+          let curX = W - 60 - legW;
+          legends.forEach(lg => {
+            drawRoundedRect(ctx, curX, legY, legW, 42, 21);
+            ctx.fillStyle = lg.bg;
+            ctx.fill();
+            ctx.fillStyle = lg.tx;
+            ctx.font = '700 17px Tajawal, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(lg.txt, curX + legW / 2, legY + 27);
+            curX -= (legW + legGap);
+          });
+
+          ctx.fillStyle = '#64748B';
+          ctx.font = '500 18px Tajawal, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('الدرجات اصطلاح للمتابعة والتحفيز، وليست ميزاناً للقبول.', W / 2, 1174);
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '500 19px Tajawal, sans-serif';
+          ctx.fillText('تطبيق متابعة الصلوات الأسبوعية', W / 2, 1212);
+        }
 
         lastShareDataUrl = canvas.toDataURL('image/png');
         document.getElementById('sharePreviewImg').src = lastShareDataUrl;
-        canvas.toBlob(blob => { lastShareBlob = blob; }, 'image/png');
-        openOverlay('sharePreviewOverlay');
+        lastShareBlob = await new Promise(resolve => canvas.toBlob(b => resolve(b), 'image/png'));
+        if (openModal !== false) {
+          openOverlay('sharePreviewOverlay');
+        }
       }
 
-      // PWA Manifest & Service Worker Setup
-      function initPWA() {
+      // Service Worker Registration (Web-only; never inside Capacitor) (أ7)
+      function registerWebServiceWorker() {
+        if (isNativePlatform()) return;
         try {
-          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232C3E50'/%3E%3Cpath d='M256 96C184 96 128 158 128 236v148h256V236c0-78-56-140-128-140z' fill='none' stroke='%234A7C59' stroke-width='26'/%3E%3Ccircle cx='256' cy='204' r='36' fill='%23D8E8DC'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='168' cy='326' r='13'/%3E%3Ccircle cx='212' cy='326' r='13'/%3E%3Ccircle cx='256' cy='326' r='13'/%3E%3Ccircle cx='300' cy='326' r='13'/%3E%3Ccircle cx='344' cy='326' r='13'/%3E%3C/g%3E%3C/svg%3E";
-          const manifest = {
-            name: 'متابعة الصلوات الأسبوعية',
-            short_name: 'متابعة الصلوات',
-            description: 'تطبيق هادئ وبسيط لمتابعة الصلوات الخمس أسبوعياً',
-            lang: 'ar',
-            dir: 'rtl',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#F8FAFC',
-            theme_color: '#2C3E50',
-            icons: [
-              { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-              { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-            ]
-          };
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
           }
-        } catch (_) {
-          // Safe no-op in restricted preview environments
+        } catch (_) {}
+      }
+
+      // Native Hardware Back Button & Notification Tap Listeners (أ6, أ9)
+      function bindNativeListeners() {
+        if (!isNativePlatform()) return;
+
+        const AppPlugin = getCapacitorPlugin('App');
+        if (AppPlugin && typeof AppPlugin.addListener === 'function') {
+          AppPlugin.addListener('backButton', () => {
+            if (closeTopOverlay()) return;
+            if (activeTab !== 'today') {
+              switchTab('today');
+              return;
+            }
+            if (typeof AppPlugin.exitApp === 'function') {
+              AppPlugin.exitApp();
+            }
+          });
+        }
+
+        const LN = getNativeLocalNotifications();
+        if (LN && typeof LN.addListener === 'function') {
+          LN.addListener('localNotificationActionPerformed', () => {
+            ensureCurrentCalendarWeek(false);
+            const thisSatISO = getCurrentCalendarWeekISO();
+            const curWk = state.weeks.find(w => w.startDate === thisSatISO);
+            if (curWk) state.currentWeekId = curWk.id;
+            selectedDayIndex = getTodayDayIndex();
+            saveState();
+            switchTab('today');
+            renderAll();
+          });
         }
       }
 
@@ -2701,6 +4309,18 @@
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
+
+        // Toast Undo button
+        document.getElementById('toastUndoBtn').addEventListener('click', () => {
+          const cb = undoCallback;
+          undoCallback = null;
+          clearTimeout(toastTimer);
+          document.getElementById('toastEl').classList.remove('show', 'has-action');
+          if (typeof cb === 'function') cb();
+        });
+
+        // Past week banner return button
+        document.getElementById('returnCurrentWeekBtn').addEventListener('click', goToOrCreateCurrentWeek);
 
         // Day Pills (event delegation)
         document.getElementById('dayPillsContainer').addEventListener('click', e => {
@@ -2726,10 +4346,15 @@
           const dayIdx = Number(btn.dataset.mDay);
           const prayerIdx = Number(btn.dataset.mPrayer);
           pickerTarget = { dayIdx, prayerIdx };
-          document.getElementById('cellPickerTitle').textContent = `صلاة ${PRAYERS[prayerIdx]} — يوم ${DAYS[dayIdx]}`;
+          const pDisplay = getPrayerDisplayName(dayIdx, prayerIdx);
+          document.getElementById('cellPickerTitle').textContent = `صلاة ${pDisplay} — يوم ${DAYS[dayIdx]}`;
           const cur = getCurrentWeek().scores[dayIdx][prayerIdx];
           document.getElementById('cellPickerSub').textContent =
-            cur !== null ? `الحالة الحالية: ${SCORE_META[cur].full} (${cur} نقاط)` : 'اختر درجة أداء الصلاة:';
+            cur !== null ? `الحالة الحالية: ${getScoreMeta(cur).full} (${fmtNum(cur)} نقاط)` : 'اختر حالة الصلاة:';
+          // Apply congregation setting to picker sheet (ب4)
+          const diffCong = isCongregationDiffEnabled();
+          document.getElementById('pickerOpt5Label').textContent = getScoreMeta(5).full;
+          document.getElementById('pickerOpt3Btn').style.display = diffCong ? 'flex' : 'none';
           openOverlay('cellPickerOverlay');
         });
 
@@ -2744,40 +4369,80 @@
           pickerTarget = null;
         });
 
-        // Share Card Button
-        document.getElementById('shareCardBtn').addEventListener('click', generateWeeklyCardImage);
-        document.getElementById('downloadCardBtn').addEventListener('click', () => {
-          if (lastShareBlob) {
-            triggerDownload(lastShareBlob, `weekly-prayers-${getCurrentWeek().startDate}.png`);
-            showToast('تم حفظ صورة إنجاز الأسبوع');
-          } else if (lastShareDataUrl) {
-            const a = document.createElement('a');
-            a.href = lastShareDataUrl;
-            a.download = `weekly-prayers-${getCurrentWeek().startDate}.png`;
-            a.click();
+        // Settings: Congregation Differentiation Toggle (ب4)
+        document.getElementById('differentiateCongregationToggle').addEventListener('change', e => {
+          if (!state.settings) state.settings = {};
+          state.settings.differentiateCongregation = Boolean(e.target.checked);
+          saveState();
+          renderAll();
+          showToast(state.settings.differentiateCongregation ? 'تم تفعيل تفاضل الجماعة' : 'تم تعطيل تفاضل الجماعة');
+        });
+
+        // Settings: Optional Manual Dark Mode Toggle (independent of OS)
+        document.getElementById('darkModeToggle').addEventListener('change', e => {
+          if (!state.settings) state.settings = {};
+          state.settings.darkMode = Boolean(e.target.checked);
+          saveState();
+          applyTheme();
+          showToast(state.settings.darkMode ? 'تم تفعيل الوضع الداكن' : 'تم العودة للوضع الفاتح');
+        });
+
+        // Share Card Button & Hide Details Toggle (أ1, ب7)
+        document.getElementById('shareCardBtn').addEventListener('click', () => {
+          generateWeeklyCardImage(true);
+        });
+        document.getElementById('hideCardDetailsToggle').addEventListener('change', () => {
+          generateWeeklyCardImage(false);
+        });
+
+        document.getElementById('downloadCardBtn').addEventListener('click', async () => {
+          const data = lastShareBlob || lastShareDataUrl;
+          if (!data) {
+            showToast('تعذّر تجهيز الصورة، حاول مرة أخرى');
+            return;
+          }
+          const filename = `weekly-prayers-${getCurrentWeek().startDate}.png`;
+          const res = await saveAndShareFile({
+            filename,
+            mime: 'image/png',
+            data,
+            title: 'بطاقة إنجاز الأسبوع',
+            text: `إنجاز ${getCurrentWeek().title}`,
+            preferWebShare: false
+          });
+          if (res.ok) {
+            showToast(res.mode === 'native-share' ? 'تم تجهيز الصورة للحفظ أو المشاركة' : 'تم حفظ صورة إنجاز الأسبوع');
+          } else if (!res.cancelled) {
+            showToast(`تعذّر حفظ الصورة: ${res.error}`);
           }
         });
+
         document.getElementById('nativeShareCardBtn').addEventListener('click', async () => {
-          try {
-            if (navigator.share && lastShareBlob) {
-              const file = new File([lastShareBlob], `weekly-prayers-${getCurrentWeek().startDate}.png`, { type: 'image/png' });
-              if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                await navigator.share({
-                  title: 'متابعة الصلوات الأسبوعية',
-                  text: `إنجاز ${getCurrentWeek().title}`,
-                  files: [file]
-                });
-                return;
-              }
-            }
-          } catch (_) {
-            // User cancelled or unsupported
+          const data = lastShareBlob || lastShareDataUrl;
+          if (!data) {
+            showToast('تعذّر تجهيز الصورة، حاول مرة أخرى');
+            return;
           }
-          if (lastShareBlob) {
-            triggerDownload(lastShareBlob, `weekly-prayers-${getCurrentWeek().startDate}.png`);
-            showToast('تم حفظ الصورة؛ يمكنك إرسالها عبر واتساب أو تيليجرام');
+          const filename = `weekly-prayers-${getCurrentWeek().startDate}.png`;
+          const res = await saveAndShareFile({
+            filename,
+            mime: 'image/png',
+            data,
+            title: 'متابعة الصلوات الأسبوعية',
+            text: `إنجاز ${getCurrentWeek().title}`,
+            preferWebShare: true
+          });
+          if (res.ok) {
+            if (res.mode === 'web-download') {
+              showToast('تم حفظ الصورة؛ يمكنك إرسالها عبر واتساب أو تيليجرام');
+            } else {
+              showToast('تمت مشاركة الصورة بنجاح');
+            }
+          } else if (!res.cancelled) {
+            showToast(`تعذّرت مشاركة الصورة: ${res.error}`);
           }
         });
+
         document.getElementById('closeSharePreviewBtn').addEventListener('click', () => closeOverlay('sharePreviewOverlay'));
 
         // Week Switcher Modal
@@ -2786,26 +4451,71 @@
           openOverlay('weekSwitcherOverlay');
         });
         document.getElementById('closeWeekSwitcherBtn').addEventListener('click', () => closeOverlay('weekSwitcherOverlay'));
-        document.getElementById('modalNewWeekBtn').addEventListener('click', startNewWeek);
+        document.getElementById('modalNewWeekBtn').addEventListener('click', goToOrCreateCurrentWeek);
 
-        // Select week from either list
+        // Select or delete week from either list (click + keyboard Enter/Space for role=button) (ج7)
         ['modalWeeksList', 'historyWeeksList'].forEach(listId => {
-          document.getElementById(listId).addEventListener('click', e => {
-            const item = e.target.closest('.week-history-item');
-            if (!item) return;
+          const listEl = document.getElementById(listId);
+          const selectWeekItem = item => {
             state.currentWeekId = item.dataset.selectWeek;
+            resetSelectedDayForCurrentWeek();
             saveState();
             renderAll();
             closeOverlay('weekSwitcherOverlay');
             showToast(`تم الانتقال إلى ${getCurrentWeek().title}`);
+          };
+          listEl.addEventListener('click', e => {
+            const delBtn = e.target.closest('[data-delete-week]');
+            if (delBtn) {
+              e.stopPropagation();
+              requestDeleteWeek(delBtn.dataset.deleteWeek);
+              return;
+            }
+            const item = e.target.closest('.week-history-item');
+            if (item) selectWeekItem(item);
+          });
+          listEl.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              const item = e.target.closest('.week-history-item');
+              if (item) {
+                e.preventDefault();
+                selectWeekItem(item);
+              }
+            }
           });
         });
 
-        // New Week & Reset Week (Tab 3)
-        document.getElementById('startNewWeekBtn').addEventListener('click', startNewWeek);
+        // Gentle Future Day Confirmation Modal buttons (ج4)
+        document.getElementById('confirmFutureDayBtn').addEventListener('click', () => {
+          const fn = pendingFutureAction;
+          pendingFutureAction = null;
+          closeOverlay('futureDayConfirmOverlay');
+          if (typeof fn === 'function') fn();
+        });
+        document.getElementById('cancelFutureDayBtn').addEventListener('click', () => {
+          pendingFutureAction = null;
+          closeOverlay('futureDayConfirmOverlay');
+        });
+
+        // Week Management & Delete Confirm
+        document.getElementById('startNewWeekBtn').addEventListener('click', goToOrCreateCurrentWeek);
         document.getElementById('resetWeekBtn').addEventListener('click', () => openOverlay('resetConfirmOverlay'));
         document.getElementById('confirmResetBtn').addEventListener('click', resetCurrentWeek);
         document.getElementById('cancelResetBtn').addEventListener('click', () => closeOverlay('resetConfirmOverlay'));
+
+        document.getElementById('confirmDeleteWeekBtn').addEventListener('click', confirmDeleteWeek);
+        document.getElementById('cancelDeleteWeekBtn').addEventListener('click', () => {
+          pendingDeleteWeekId = null;
+          closeOverlay('deleteWeekConfirmOverlay');
+        });
+
+        // Import Confirm Modal
+        document.getElementById('confirmImportMergeBtn').addEventListener('click', () => applyPendingImport('merge'));
+        document.getElementById('confirmImportReplaceBtn').addEventListener('click', () => applyPendingImport('replace'));
+        document.getElementById('cancelImportBtn').addEventListener('click', () => {
+          pendingImportState = null;
+          closeOverlay('importConfirmOverlay');
+        });
 
         // Reminders Controls
         document.getElementById('reminderListContainer').addEventListener('change', async e => {
@@ -2821,10 +4531,10 @@
             }
             saveState();
             renderRemindersTab();
-            if (getNativeLocalNotifications()) {
-              await syncNativeLocalNotifications(true);
+            if (isNativePlatform()) {
+              await syncNativeLocalNotifications(true, { requestIfNeeded: checked });
             } else if (checked) {
-              await ensureNotificationPermission();
+              await ensureWebNotificationPermission();
             }
             return;
           }
@@ -2832,14 +4542,15 @@
           const timeInput = e.target.closest('[data-rem-time]');
           if (timeInput) {
             const key = timeInput.dataset.remTime;
+            if (!TIME_RE.test(timeInput.value)) return;
             if (key === 'evening') {
               state.reminders.evening.time = timeInput.value;
             } else {
               state.reminders.prayers[Number(key.slice(1))].time = timeInput.value;
             }
             saveState();
-            if (getNativeLocalNotifications()) {
-              await syncNativeLocalNotifications(false);
+            if (isNativePlatform()) {
+              await syncNativeLocalNotifications(false, { requestIfNeeded: false });
             }
             return;
           }
@@ -2853,40 +4564,62 @@
               state.reminders.prayers[Number(key.slice(1))].message = msgInput.value;
             }
             saveState();
+            if (isNativePlatform()) {
+              await syncNativeLocalNotifications(false, { requestIfNeeded: false });
+            }
           }
         });
 
-        document.getElementById('testNotifBtn').addEventListener('click', async () => {
-          const LN = getNativeLocalNotifications();
-          if (LN) {
-            try {
-              const perm = await LN.requestPermissions();
-              if (perm.display === 'granted') {
-                await LN.schedule({
-                  notifications: [{
-                    id: 199,
-                    title: 'متابعة الصلوات الأسبوعية',
-                    body: 'حان الآن وقت صلاة العصر — بادر إلى الدرجات الخمس',
-                    schedule: { at: new Date(Date.now() + 1500), allowWhileIdle: true }
-                  }]
-                });
-                showToast('سيصلك إشعار تجريبي خلال ثانيتين');
-                return;
-              }
-            } catch (_) {}
-          }
-          const granted = await ensureNotificationPermission();
+        // Test notification (Web)
+        document.getElementById('testNotifBtnWeb').addEventListener('click', async () => {
+          const granted = await ensureWebNotificationPermission();
           if (granted) {
-            dispatchNotification('متابعة الصلوات الأسبوعية', 'حان الآن وقت صلاة العصر — بادر إلى الدرجات الخمس');
+            dispatchNotification('متابعة الصلوات الأسبوعية', 'تذكير تجريبي بمتابعة صلواتك اليومية');
           } else {
-            showToast('معاينة التذكير: حان الآن وقت صلاة العصر — بادر إلى الدرجات الخمس');
+            showToast('معاينة التذكير: تذكير تجريبي بمتابعة صلواتك اليومية');
           }
         });
 
+        // Test notification (Native)
+        document.getElementById('testNotifBtnNative').addEventListener('click', async () => {
+          const LN = getNativeLocalNotifications();
+          if (!LN) {
+            showToast('إضافة الإشعارات غير متوفرة');
+            return;
+          }
+          try {
+            let perm = await LN.checkPermissions();
+            if (perm.display !== 'granted') {
+              perm = await LN.requestPermissions();
+            }
+            nativePermState = perm && perm.display ? perm.display : 'denied';
+            updateNativeNotifStatusUI();
+            if (nativePermState === 'granted') {
+              await ensureNativeChannel(LN);
+              await LN.schedule({
+                notifications: [{
+                  id: 199,
+                  title: 'متابعة الصلوات الأسبوعية',
+                  body: 'تذكير تجريبي بمتابعة صلواتك اليومية',
+                  channelId: NOTIF_CHANNEL_ID,
+                  smallIcon: NOTIF_SMALL_ICON,
+                  schedule: { at: new Date(Date.now() + 1500), allowWhileIdle: true }
+                }]
+              });
+              showToast('سيصلك إشعار تجريبي خلال ثانيتين');
+            } else {
+              showToast('يرجى السماح بالإشعارات من إعدادات التطبيق');
+            }
+          } catch (_) {
+            showToast('تعذّر إرسال الإشعار التجريبي');
+          }
+        });
+
+        document.getElementById('openAppSettingsBtn').addEventListener('click', openNativeAppSettings);
         document.getElementById('exportIcsBtn').addEventListener('click', exportRemindersICS);
 
         document.querySelectorAll('.preset-chip').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const p = btn.dataset.preset;
             state.reminders.prayers.forEach((rem, idx) => {
               if (p === 'all') rem.enabled = true;
@@ -2896,8 +4629,8 @@
             state.reminders.evening.enabled = true;
             saveState();
             renderRemindersTab();
-            if (getNativeLocalNotifications()) {
-              syncNativeLocalNotifications(true);
+            if (isNativePlatform()) {
+              await syncNativeLocalNotifications(true, { requestIfNeeded: true });
             } else {
               showToast('تم تحديث التذكيرات — اضغط «تفعيل تنبيهات الهاتف» لحفظها');
             }
@@ -2929,19 +4662,66 @@
         // Close overlays on backdrop click
         document.querySelectorAll('.overlay').forEach(ov => {
           ov.addEventListener('click', e => {
-            if (e.target === ov) ov.classList.remove('open');
+            if (e.target === ov) closeOverlay(ov.id);
           });
+        });
+
+        // Close topmost overlay on Escape & trap Tab focus inside active overlay (أ9, ج7)
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            closeTopOverlay();
+            return;
+          }
+          if (e.key === 'Tab' && overlayStack.length > 0) {
+            const topEl = document.getElementById(overlayStack[overlayStack.length - 1]);
+            if (topEl && topEl.classList.contains('open')) {
+              const focusables = getFocusableIn(topEl);
+              if (focusables.length === 0) return;
+              const first = focusables[0];
+              const last = focusables[focusables.length - 1];
+              if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+              } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+              }
+            }
+          }
+        });
+
+        // Auto-check current week & refresh permissions on visibilitychange (أ5, أ6)
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            const created = ensureCurrentCalendarWeek(true);
+            if (!created) {
+              renderAll();
+            } else {
+              renderAll();
+            }
+            if (isNativePlatform()) {
+              refreshNativePermissionState();
+            }
+          }
         });
       }
 
       // Initialize
-      initPWA();
+      document.body.classList.add(isNativePlatform() ? 'is-native' : 'is-web');
+      registerWebServiceWorker();
+      ensureCurrentCalendarWeek(true);
+      resetSelectedDayForCurrentWeek();
       bindEvents();
+      bindNativeListeners();
       renderAll();
-      if (getNativeLocalNotifications()) {
-        syncNativeLocalNotifications(false);
+
+      if (isNativePlatform()) {
+        refreshNativePermissionState();
+        // Sync only if already granted; NEVER request permission on boot (أ6)
+        syncNativeLocalNotifications(false, { requestIfNeeded: false });
+      } else {
+        setInterval(checkScheduledReminders, 30000);
       }
-      setInterval(checkScheduledReminders, 30000);
     })();
   </script>
 </body>
