@@ -1,0 +1,51 @@
+name: Deploy iPhone Web App
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bundle local Tajawal woff2 fonts into www/fonts
+        run: |
+          npm install --no-save @fontsource/tajawal
+          mkdir -p www/fonts
+          cp node_modules/@fontsource/tajawal/files/tajawal-arabic-400-normal.woff2 www/fonts/Tajawal-Regular.woff2
+          cp node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2 www/fonts/Tajawal-Medium.woff2
+          cp node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2 www/fonts/Tajawal-Bold.woff2
+          touch www/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload www folder for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'www'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
